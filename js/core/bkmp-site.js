@@ -6361,7 +6361,24 @@
       [1, 'Erste Nachricht'], [3, 'Vielschreiber'], [5, 'Kommunikativ'], [10, 'Vielredner'], [20, 'Feedback-Legende']
     ];
 
+    /* 30.11.2026: Idle-Dorf offline - seine Erfolge leben als Archiv weiter
+       (js/ui/bkmp-drachendorf-archiv.js). check() ist immer false, sichtbar
+       "erreicht" sind sie nur ueber die gespeicherten Freischaltungen
+       (bkmpAchievementUnlocked -> achievement_unlocks). Keine Popups, weil
+       bkmpCheckForNewAchievementUnlocks() nur check() ansieht. */
     function bkmpBuildAchievementsList() {
+      const archiv = (window.BKMP_DRACHENDORF_ARCHIV && window.BKMP_DRACHENDORF_ARCHIV.erfolge) || [];
+      const archivIds = new Set(archiv.map(a => a.id));
+      return [
+        ...bkmpBuildAchievementsListBase().filter(a => !archivIds.has(a.id)),
+        ...archiv.map(a => ({ id: a.id, category: '🐉 Drachendorf (Archiv)', title: a.name, desc: a.desc, archivBereich: a.bereich, archiv: true, check: () => false }))
+      ];
+    }
+    /* Zahl fuer "X von Y": nicht mehr erreichbare Archiv-Erfolge zaehlen nicht mit. */
+    function bkmpAchievementVisibleTotal(ctx) {
+      return BKMP_ACHIEVEMENTS.filter(a => !a.archiv || bkmpAchievementUnlocked(a, ctx)).length;
+    }
+    function bkmpBuildAchievementsListBase() {
     return [
       { id: 'name_set', category: 'Sonstiges', title: 'Angekommen', desc: 'Trag deinen Minecraft-Namen ein.', check: ctx => ctx.hasName },
       ...bkmpTieredAchievements('card', 'Karten', 'cardCount', BKMP_CARD_TIERS, n => `Reiche ${n} Karte${n === 1 ? '' : 'n'} in der Kartendatenbank ein.`),
@@ -6693,7 +6710,8 @@
         desc: `Besitzt das ${p.name}.`,
         unlockAchievement: `plushie_${p.id}`
       })),
-      ...(Array.isArray(window.BKMP_IDLE_TITLES) ? window.BKMP_IDLE_TITLES : []),
+      /* 30.11.2026: Titel aus dem Idle-Dorf (Archiv, siehe bkmpTitleUnlocked). */
+      ...((window.BKMP_DRACHENDORF_ARCHIV && window.BKMP_DRACHENDORF_ARCHIV.titel) || []).map(t => ({ id: t.id, name: t.name, desc: t.desc, unlockAchievement: t.erfolg, archiv: true })),
       /* Jake's Feldfahrt (07.08.) - je ein Titel pro Punkte-Meilenstein
          (siehe die gleichnamigen jakefeld_*-Erfolge oben in
          bkmpBuildAchievementsList()). Ab 1000 Punkten mit steigend kraeftigem
@@ -6722,6 +6740,14 @@
     }
     function bkmpTitleUnlocked(title, unlockedCount, ctx) {
       if (title.unlockAlways) return true;
+      /* Archiv-Titel (Idle-Dorf offline): frei, wenn der verknuepfte Erfolg
+         gespeichert ist - oder wenn man ihn gerade traegt (manche Spiel-Titel
+         hatten keinen eigenen Erfolg, z. B. "DragonBall Herrscher"). */
+      if (title.archiv) {
+        if (bkmpGetActiveTitle() === title.id) return true;
+        const ach = title.unlockAchievement ? BKMP_ACHIEVEMENTS.find(a => a.id === title.unlockAchievement) : null;
+        return ach ? bkmpAchievementUnlocked(ach, ctx) : false;
+      }
       /* Bug-Fix 18.07. (Spieler-Meldung Kaledoss - siehe bkmpIdleTitleUnlockedSticky
          in idledorf.js fuer den vollen Kommentar): nicht-monotone unlockCustom-
          Bedingungen (z.B. "alle 6 Runen-Plaetze gleiche Raritaet ausgeruestet")
@@ -6748,7 +6774,7 @@
       const active = bkmpGetActiveTitle() || 'none';
       const el = document.getElementById('titlesList');
       const newBadge = bkmpNewBadgeChecker('titles');
-      el.innerHTML = BKMP_TITLES.map(t => {
+      el.innerHTML = BKMP_TITLES.filter(t => !t.archiv || bkmpTitleUnlocked(t, unlockedCount, ctx)).map(t => {
         const unlocked = bkmpTitleUnlocked(t, unlockedCount, ctx);
         const isActive = active === t.id;
         const lockedHint = t.unlockAchievement ? bkmpUnlockAchievementHint(t.unlockAchievement) : (t.unlockCustom ? 'Noch nicht freigeschaltet.' : `Ab ${t.unlockAt} Erfolgen`);
@@ -7458,7 +7484,7 @@
             ? `<span class="title-gradient-${escapeHtml(activeTitleObj.titleGradient)}">${escapeHtml(activeTitleName)}</span>`
             : escapeHtml(activeTitleName))
         : '';
-      badgeText.innerHTML = `${escapeHtml(name)}${activeTitleHtml} · ${unlockedCount}/${BKMP_ACHIEVEMENTS.length}`;
+      badgeText.innerHTML = `${escapeHtml(name)}${activeTitleHtml} · ${unlockedCount}/${bkmpAchievementVisibleTotal(ctx)}`;
       badge.title = 'Deine Erfolge ansehen';
       const activeCosmetic = bkmpGetActiveCosmetic();
       if (!activeCosmetic || activeCosmetic === 'default') {
@@ -7495,7 +7521,7 @@
     // dieselbe Bugklasse wie am 25.07.2026: "Jake's Feldfahrt" wird von
     // echten Erfolgen als category genutzt, war aber nie hier eingetragen -
     // die betroffenen Erfolge liessen sich dadurch im Panel nie einsehen.
-    const BKMP_ACHIEVEMENT_CATEGORY_ORDER = ['Karten', 'Kartenideen', 'BK-Mod & Shops', 'Zeit & Treue', 'Vielfalt', 'Bonk', "Jake's Feldfahrt", 'Idle Dorf', 'Runen', 'Weltboss', 'Arena', 'Gilde', 'Drachenzucht', 'Plüshies', 'Meilensteine', 'Easter Eggs', 'Feedback', 'Sonstiges'];
+    const BKMP_ACHIEVEMENT_CATEGORY_ORDER = ['Karten', 'Kartenideen', 'BK-Mod & Shops', 'Zeit & Treue', 'Vielfalt', 'Bonk', "Jake's Feldfahrt", 'Idle Dorf', 'Runen', 'Weltboss', 'Arena', 'Gilde', 'Drachenzucht', 'Plüshies', 'Meilensteine', 'Easter Eggs', 'Feedback', 'Sonstiges', '🐉 Drachendorf (Archiv)'];
     const bkmpAchievementCategoryOpen = {};
 
     function bkmpFormatRelativeTime(iso) {
@@ -7548,16 +7574,33 @@
       const unlockedAtMap = bkmpGetAchievementUnlockedAtMap();
       const latestUnlockIso = Object.values(unlockedAtMap).sort().pop();
       const latestSuffix = latestUnlockIso ? ` Zuletzt freigeschaltet: ${bkmpFormatRelativeTime(latestUnlockIso)}.` : '';
-      document.getElementById('achievementsSummary').textContent = `${unlockedCount} von ${BKMP_ACHIEVEMENTS.length} Erfolgen freigeschaltet.${latestSuffix}`;
+      document.getElementById('achievementsSummary').textContent = `${unlockedCount} von ${bkmpAchievementVisibleTotal(ctx)} Erfolgen freigeschaltet.${latestSuffix}`;
 
       const newAchievementBadge = bkmpNewBadgeChecker('achievements');
       list.innerHTML = BKMP_ACHIEVEMENT_CATEGORY_ORDER.map(category => {
-        const items = BKMP_ACHIEVEMENTS.filter(a => a.category === category);
+        let items = BKMP_ACHIEVEMENTS.filter(a => a.category === category);
         if (items.length === 0) return '';
         const unlockedInCategory = items.filter(a => bkmpAchievementUnlocked(a, ctx)).length;
+        const isArchiv = items[0].archiv === true;
+        /* Archiv: erreichte zuerst, die nicht erreichten ausgegraut dahinter. */
+        if (isArchiv) items = [...items.filter(a => bkmpAchievementUnlocked(a, ctx)), ...items.filter(a => !bkmpAchievementUnlocked(a, ctx))];
         const isOpen = bkmpAchievementCategoryOpen[category] || false;
         const rows = items.map(a => {
           const unlocked = bkmpAchievementUnlocked(a, ctx);
+          if (a.archiv) {
+            const archivAt = unlocked ? (bkmpFormatAchievementUnlockedAt(a.id) || 'Datum unbekannt') : '';
+            return `
+            <div class="achievement-row achievement-archiv ${unlocked ? 'unlocked' : 'locked'}">
+              <span class="achievement-icon">${unlocked ? '✅' : '🔒'}</span>
+              <div class="achievement-body">
+                <div class="achievement-title">${escapeHtml(a.title)}<span class="achievement-archiv-tag">${escapeHtml(a.archivBereich || 'Idle Dorf')}</span></div>
+                <div class="achievement-desc">${escapeHtml(a.desc)}</div>
+                ${unlocked
+                  ? `<div class="achievement-unlocked-at">Freigeschaltet am ${escapeHtml(archivAt)}</div>`
+                  : '<div class="achievement-archiv-note">Nicht mehr erreichbar – das Drachendorf macht Pause.</div>'}
+              </div>
+            </div>`;
+          }
           const progress = a.progress ? a.progress(ctx) : null;
           /* Bug gefunden 25.07.2026 (Phase 6 QA): bei progress[1]===0 (z.B.
              "Streaming-Marathon", wenn aktuell kein Streamer konfiguriert
@@ -7595,7 +7638,7 @@
             <button type="button" class="achievement-category-head" data-category="${escapeHtml(category)}">
               <span class="achievement-category-toggle">${isOpen ? '▾' : '▸'}</span>
               <span class="achievement-category-title">${escapeHtml(category)}</span>
-              <span class="achievement-category-count">${unlockedInCategory}/${items.length}</span>
+              <span class="achievement-category-count">${isArchiv ? `${unlockedInCategory} erreicht` : `${unlockedInCategory}/${items.length}`}</span>
             </button>
             <div class="achievement-category-body" ${isOpen ? '' : 'style="display:none;"'}>${rows}</div>
           </div>`;

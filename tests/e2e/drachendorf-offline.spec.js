@@ -85,4 +85,50 @@ test.describe('Drachendorf offline', () => {
 
     expect(errors).toEqual([]);
   });
+
+  /* Archiv: gespeicherte Spiel-Erfolge bleiben sichtbar, der Rest ist
+     ausgegraut und zaehlt nicht zur Gesamtzahl; ein getragener Spiel-Titel
+     ohne eigenen Erfolg bleibt erhalten. */
+  test('Archiv: Spiel-Erfolge und Spiel-Titel bleiben erhalten', async ({ page, qaBaseURL, store, fixtureData }) => {
+    const errors = collectErrors(page);
+    const stats = table(store, 'player_stats');
+    let row = stats.find(r => r.name_key === fixtureData.nameKey);
+    if (!row) { row = { name_key: fixtureData.nameKey, display_name: fixtureData.displayName, auth_user_id: fixtureData.authUserId }; stats.push(row); }
+    row.achievement_unlocks = { ...(row.achievement_unlocks || {}), idledragon_10: '2026-08-01T12:00:00.000Z', runefuse_1: '2026-08-02T12:00:00.000Z' };
+    row.active_title = 'DragonBall Herrscher';
+
+    await page.goto(qaBaseURL + '/');
+    await expect(page.locator('#mcNameOverlay')).toHaveClass(/visible/, { timeout: 15000 });
+    await page.locator('#mcAuthName').fill(fixtureData.displayName);
+    await page.locator('#mcAuthPassword').fill(fixtureData.password);
+    await page.locator('#mcAuthSubmit').click();
+    await expect(page.locator('#mcNameOverlay')).not.toHaveClass(/visible/, { timeout: 15000 });
+    await expect(page.locator('#mcNameBadgeText')).toContainText('DragonBall Herrscher', { timeout: 15000 });
+
+    await page.locator('#mcNameBadge').click();
+    await expect(page.locator('#achievementsOverlay')).toHaveClass(/visible/);
+    const head = page.locator('.achievement-category-head', { hasText: 'Drachendorf (Archiv)' });
+    await expect(head).toContainText('2 erreicht');
+    await head.click();
+    const archiv = page.locator('.achievement-row.achievement-archiv');
+    await expect(archiv.first()).toHaveClass(/unlocked/);
+    await expect(page.locator('.achievement-row.achievement-archiv.unlocked')).toHaveCount(2);
+    await expect(page.locator('.achievement-row.achievement-archiv.unlocked', { hasText: 'Drachenschreck' })).toContainText('Freigeschaltet am');
+    await expect(page.locator('.achievement-row.achievement-archiv.locked').first()).toContainText('Nicht mehr erreichbar');
+
+    /* Gesamtzahl ohne die nicht erreichten Archiv-Erfolge */
+    const counts = await page.evaluate(() => {
+      const m = /(\d+) von (\d+) Erfolgen/.exec(document.getElementById('achievementsSummary').textContent);
+      return {
+        unlocked: Number(m[1]), total: Number(m[2]),
+        allRows: document.querySelectorAll('#achievementsList .achievement-row').length,
+        archivRows: document.querySelectorAll('.achievement-row.achievement-archiv').length,
+        archivLocked: document.querySelectorAll('.achievement-row.achievement-archiv.locked').length
+      };
+    });
+    expect(counts.archivRows).toBe(200);
+    expect(counts.total).toBe(counts.allRows - counts.archivLocked);
+    expect(counts.unlocked).toBeGreaterThanOrEqual(2);
+    expect(errors).toEqual([]);
+  });
 });

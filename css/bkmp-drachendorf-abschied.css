@@ -74,3 +74,26 @@
   .drachendorf-abschied-card h3 { font-size: 1.4rem; }
   .joke-card.drachendorf-abschied-card p { font-size: 0.93rem; }
 }
+
+/* Archiv-Erfolge des Drachendorfs (Erfolge-Fenster), siehe js/ui/bkmp-drachendorf-archiv.js */
+.achievement-archiv-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  vertical-align: middle;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.achievement-row.achievement-archiv.locked {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.achievement-archiv-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.25rem;
+}
