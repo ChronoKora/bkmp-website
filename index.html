@@ -35,7 +35,9 @@
        #idleDorfOverlay in der Seite) UND global im App-Modus, wo ohnehin
        nichts als das Idle-Dorf sichtbar ist. Hier statt erst nach dem Laden
        gesetzt, damit kein falscher Stimmungs-Ton kurz aufblitzt. */
-    document.documentElement.classList.add(isApp ? 'zone-game' : 'zone-site');
+    /* 30.11.2026: Idle-Dorf offline - auch /app ist jetzt die normale Seite
+       (mit dem Abschieds-Fenster), deshalb immer zone-site. */
+    document.documentElement.classList.add('zone-site');
   })();
 </script>
 <script>
@@ -129,14 +131,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest" id="bkmpManifestLink">
-<script>
-  // App-Modus bekommt sein eigenes Manifest (eigener Name/Icon/Start-URL
-  // fuer "Zum Startbildschirm hinzufuegen" bzw. die TWA-Verpackung) statt
-  // des Investment-Dashboard-Manifests.
-  if (window.BKMP_APP_MODE) {
-    document.getElementById('bkmpManifestLink').setAttribute('href', 'idledorf.webmanifest');
-  }
-</script>
 <title>BKMP – Minecraft Server Investment Dashboard</title>
 <meta name="description" content="Transparente Einblicke in Einnahmen, Investoren, News, Kartenideen und PartnerShops rund um den BKMP Minecraft-Server.">
 <link rel="canonical" href="https://bkinvestment.de/">
@@ -176,20 +170,10 @@
      komplett getrennt vom Idle-Dorf-Spiel, siehe js/easter-eggs/jakes-
      feldfahrt.js Datei-Kopf-Kommentar. -->
 <link rel="stylesheet" href="css/jakes-feldfahrt.css?v=20260807-jakesfeldfahrt3">
-<link rel="stylesheet" href="css/bkmp-chronicle.css?v=20261003-chronik4">
-<link rel="stylesheet" href="css/bkmp-drachendorf.css?v=20261004-skillqol1">
-<link rel="stylesheet" href="css/bkmp-event-announce.css?v=20261004-announce1">
+<link rel="stylesheet" href="css/bkmp-drachendorf-abschied.css?v=20261130-offline1">
 </head>
 <body>
 
-  <!-- App-Modus-Ladebildschirm: deckt den kurzen Moment ab, bis das
-       Idle-Dorf (oder bei ausgeloggten Spielern der Login) tatsaechlich
-       offen ist - siehe App-Modus-Bootstrap-Skript am Seitenende. Auf der
-       normalen Investment-Seite per CSS unsichtbar/wirkungslos. -->
-  <div id="bkmpAppSplash" aria-hidden="true">
-    <img src="assets/android-chrome-192.png" width="84" height="84" alt="">
-    <p>Idle Drachen Dorf</p>
-  </div>
 
   <div class="site-top-bar" aria-hidden="true"></div>
 
@@ -251,10 +235,6 @@
   </div>
 
   <div class="top-actions">
-    <button class="pill-btn idle-dorf-btn" id="idleDorfButton" data-testid="idle-dorf-open-button" type="button" aria-label="Idle Drachen Dorf öffnen">
-      <span aria-hidden="true">🏰</span><span class="idle-dorf-btn-label"> Idle Drachen Dorf</span><span class="raid-btn-countdown" id="raidBtnCountdown" style="display:none;"></span>
-    </button>
-
     <button class="pill-btn" id="themeToggle" type="button" aria-label="Zwischen Hell- und Dunkelmodus wechseln">
       <span class="toggle-icon">
         <svg class="icon-sun" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -291,7 +271,7 @@
   <div class="joke-overlay zone-game" id="mcNameOverlay">
     <div class="joke-card auth-card">
       <h3 id="mcAuthTitle">Wer bist du?</h3>
-      <p id="mcAuthSubtitle">Erstelle einen Account, damit dein Fortschritt (Erfolge, Idle-Dorf, Pl&uuml;schies) auf Handy, Laptop und PC gleich bleibt.</p>
+      <p id="mcAuthSubtitle">Erstelle einen Account, damit dein Fortschritt (Erfolge, Pl&uuml;schies) auf Handy, Laptop und PC gleich bleibt.</p>
 
       <div class="auth-field">
         <label for="mcAuthName">Ingame-Name</label>
@@ -510,72 +490,6 @@
     </div>
   </div>
 
-  <div class="joke-overlay zone-game" id="idleBuyFrameOverlay">
-    <div class="joke-card">
-      <h3>💳 <span id="idleBuyFrameName">Artikel</span> kaufen</h3>
-      <p>Einmaliger Kauf über Stripe. Nach der Zahlung wird der Artikel sofort freigeschaltet - danach im Dorf-Skins-Tab ausrüstbar.</p>
-      <label class="admin-checkbox-label" style="justify-content:flex-start; text-align:left; gap:0.6rem;">
-        <input type="checkbox" id="idleBuyFrameConsent">
-        Ich bin einverstanden, dass die Lieferung dieses digitalen Inhalts sofort nach Zahlung beginnt, und weiß, dass ich dadurch mein 14-tägiges Widerrufsrecht verliere.
-      </label>
-      <div class="joke-buttons">
-        <button class="btn-nein" id="idleBuyFrameCancelBtn" type="button">Abbrechen</button>
-        <button class="btn-ja" id="idleBuyFrameConfirmBtn" type="button" disabled>Weiter zu Stripe</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay zone-game" id="idleSkinPreviewOverlay">
-    <div class="joke-card idle-skin-preview-card">
-      <h3 id="idleSkinPreviewName">Dorf-Skin</h3>
-      <div class="idle-skin-preview-stage" id="idleSkinPreviewStage"></div>
-      <p class="idle-skin-desc" id="idleSkinPreviewDesc"></p>
-      <div class="joke-buttons">
-        <button class="btn-nein" id="idleSkinPreviewCloseBtn" type="button">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay zone-game" id="idleDragonDetailOverlay">
-    <div class="joke-card idle-dragon-detail-card">
-      <img id="idleDragonDetailImg" class="idle-dragon-detail-img" alt="">
-      <h3 id="idleDragonDetailName"></h3>
-      <p class="idle-skin-desc"><strong id="idleDragonDetailRarity"></strong></p>
-      <p class="idle-skin-desc">Nahrungsvorliebe: <span id="idleDragonDetailFood"></span></p>
-      <p class="idle-skin-desc">Geschlüpft am: <span id="idleDragonDetailHatched"></span></p>
-      <div id="idleDragonDetailStats" class="idle-dragon-stats"></div>
-      <p class="idle-skin-desc" id="idleDragonDetailCompanion"></p>
-      <div class="idle-skin-desc dd-detail-extra" id="idleDragonDetailTraits"></div>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleDragonDetailCloseBtn" type="button">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay zone-game" id="idleDragonDexOverlay">
-    <div class="joke-card idle-dragon-detail-card idle-dragon-dex-detail-card">
-      <div class="idle-dragon-dex-pager">
-        <button type="button" class="idle-dragon-dex-nav" id="idleDragonDexPrevBtn" aria-label="Vorherige Stufe">‹</button>
-        <img id="idleDragonDexImg" class="idle-dragon-detail-img idle-dragon-dex-img" alt="">
-        <button type="button" class="idle-dragon-dex-nav" id="idleDragonDexNextBtn" aria-label="Nächste Stufe">›</button>
-      </div>
-      <div class="idle-dragon-dex-dots">
-        <span class="idle-dragon-dex-dot" data-stage="egg" title="Ei"></span>
-        <span class="idle-dragon-dex-dot" data-stage="baby" title="Baby"></span>
-        <span class="idle-dragon-dex-dot" data-stage="teen" title="Jugendlich"></span>
-        <span class="idle-dragon-dex-dot" data-stage="adult" title="Erwachsen"></span>
-      </div>
-      <span class="idle-dragon-dex-stage-label" id="idleDragonDexStage"></span>
-      <h3 id="idleDragonDexName"></h3>
-      <p class="idle-skin-desc"><strong id="idleDragonDexRarity"></strong></p>
-      <p class="idle-skin-desc" id="idleDragonDexDesc"></p>
-      <div class="idle-skin-desc dd-dex-info" id="idleDragonDexInfo"></div>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleDragonDexCloseBtn" type="button">Schließen</button>
-      </div>
-    </div>
-  </div>
-
   <div class="joke-overlay zone-game" id="adFreePopup1">
     <div class="joke-card">
       <h3>🎉 Überraschung!</h3>
@@ -607,38 +521,6 @@
     </div>
   </div>
 
-  <div class="joke-overlay zone-game" id="idleMaintenanceOverlay">
-    <div class="joke-card">
-      <h3>🔧 Wartungsarbeiten</h3>
-      <p id="idleMaintenanceMessage">Das Idle Drachen Dorf ist gerade kurz für Wartungsarbeiten pausiert. Es geht bald weiter, bitte versuch es später nochmal.</p>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleMaintenanceClose" type="button">Verstanden</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay zone-game" id="idleSkillHelpOverlay">
-    <div class="joke-card achievements-card skillhelp-card">
-      <h3>❓ Skilltree-Hilfe</h3>
-      <p class="achievements-summary">Was jeder Skill wirklich bringt, pro Rang und bei Max-Rang.</p>
-      <div class="skillhelp-list" id="idleSkillHelpList"></div>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleSkillHelpClose" type="button">Schlie&szlig;en</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay zone-game" id="idleRunenHelpOverlay">
-    <div class="joke-card achievements-card skillhelp-card">
-      <h3>❓ Runen-Hilfe</h3>
-      <p class="achievements-summary">Wie Runen droppen, wirken, aufgewertet und verschmolzen werden.</p>
-      <div class="skillhelp-list" id="idleRunenHelpList"></div>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleRunenHelpClose" type="button">Schlie&szlig;en</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Spieler-Profil-Popup (Community-Feedback von "Fightmaria", 14.07.:
        "sehr geile Option... Profil anschauen... Anzahl der Bonks, die Zeit,
        das Profilbild etc") - nutzt die ohnehin schon geladenen
@@ -662,592 +544,21 @@
     </div>
   </div>
 
-  <!-- Arena-Kampfanimation (Spieler-Wunsch 14.07.: "Bei der Arena irgendeine
-       Animation? Dorf gegen Dorf?" + Nachbesserung: "unser normales Dorf
-       gegen Drache Design nur mit Dorf gegen Dorf mit Animation und Jeder
-       mit seinem Dorfskin was er ausgerüstet hat") - wiederverwendet exakt
-       dieselben .idle-battlefield/.idle-village/.idle-village-sprite/
-       .idle-hp-bar-Klassen wie der normale Kampf-Tab (rein klassenbasiert,
-       nicht ID-gebunden - siehe style.css), nur mit neuen Element-IDs fuer
-       zwei GLEICHZEITIG unterschiedliche Dorf-Skins (eigenes + gegnerisches,
-       siehe bkmpApplyVillageSkinToElement in idledorf.js). Das Ergebnis
-       steht serverseitig schon fest (arena_attack() ist eine einzelne,
-       bereits entschiedene RPC, kein Mehrfach-Tick-Kampf wie beim
-       Weltboss-Raid) - die Animation spielt nur eine plausible Annaeherung
-       daran ab. -->
-  <div class="joke-overlay zone-game" id="arenaBattleOverlay">
-    <div class="joke-card arena-battle-card">
-      <h3>⚔️ Arena-Kampf</h3>
-      <div class="idle-battlefield arena-battle-field">
-        <div class="idle-village" id="arenaBattleMe">
-          <div class="idle-village-sprite" id="arenaBattleMeSprite"></div>
-          <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-village" id="arenaBattleMeHpFill" style="width:100%"></div></div>
-          <div class="arena-battle-name" id="arenaBattleMeName"></div>
-        </div>
-        <div class="idle-village" id="arenaBattleOpponent">
-          <div class="idle-village-sprite" id="arenaBattleOpponentSprite"></div>
-          <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-dragon" id="arenaBattleOpponentHpFill" style="width:100%"></div></div>
-          <div class="arena-battle-name" id="arenaBattleOpponentName"></div>
-        </div>
-      </div>
-      <p class="arena-battle-result" id="arenaBattleResult">&nbsp;</p>
-    </div>
-  </div>
-
-  <!-- Clan-Arena-Kampfanimation (Spieler-Wunsch 30.07.2026, Nachbesserung nach
-       Nutzer-Frage "Hatte kein Angriffs Animation?" - die Spieler-Arena hat
-       schon laenger eine, siehe #arenaBattleOverlay oben). Identisches Muster
-       (idle-battlefield/idle-village/idle-hp-bar wiederverwendet), aber KEIN
-       Dorf-Skin-Sprite - eine Gilde hat viele Mitglieder, kein einzelnes
-       "eigenes" Dorf. Stattdessen ein rundes Gilden-Abzeichen mit Tag/Name. -->
-  <div class="joke-overlay zone-game" id="clanArenaBattleOverlay">
-    <div class="joke-card arena-battle-card">
-      <h3>⚔️ Gilden-Arena-Kampf</h3>
-      <div class="idle-battlefield arena-battle-field">
-        <div class="idle-village" id="clanArenaBattleMe">
-          <div class="clan-arena-battle-badge" id="clanArenaBattleMeBadge">
-            <span class="clan-arena-battle-badge-icon">🏰</span>
-            <span class="clan-arena-battle-badge-tag" id="clanArenaBattleMeTag"></span>
-          </div>
-          <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-village" id="clanArenaBattleMeHpFill" style="width:100%"></div></div>
-          <div class="arena-battle-name" id="clanArenaBattleMeName"></div>
-        </div>
-        <div class="idle-village" id="clanArenaBattleOpponent">
-          <div class="clan-arena-battle-badge" id="clanArenaBattleOpponentBadge">
-            <span class="clan-arena-battle-badge-icon">🏰</span>
-            <span class="clan-arena-battle-badge-tag" id="clanArenaBattleOpponentTag"></span>
-          </div>
-          <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-dragon" id="clanArenaBattleOpponentHpFill" style="width:100%"></div></div>
-          <div class="arena-battle-name" id="clanArenaBattleOpponentName"></div>
-        </div>
-      </div>
-      <p class="arena-battle-result" id="clanArenaBattleResult">&nbsp;</p>
-    </div>
-  </div>
-
-  <!-- Nutzerwunsch (15.07.): "brauche eine Einbettung für die Streamer... +
-       1 Anleitung was sie machen müssen", danach explizit bestätigt: "Ja
-       gerne" auf die Nachfrage, das auch sichtbar auf der Seite selbst
-       einzubauen (statt nur im Chat), damit Streamer es ohne Rückfrage beim
-       Admin selbst finden. Gleiches Muster wie idleSkillHelpOverlay/
-       idleRunenHelpOverlay - statischer Inhalt (haengt nicht vom
-       Spielstand ab), deshalb direkt als HTML statt ueber eine JS-
-       Renderfunktion befuellt. -->
-  <div class="joke-overlay zone-game" id="idleStreamHelpOverlay">
-    <div class="joke-card achievements-card skillhelp-card">
-      <h3>📡 Twitch-Einbindung für Streamer</h3>
-      <p class="achievements-summary">So bindest du dein Idle-Dorf als Overlay in OBS ein.</p>
-      <div class="skillhelp-list">
-        <div>
-          <div class="skillhelp-branch-title">1. Die Adresse</div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">🐉</span>
-            <div class="skillhelp-body">
-              <div class="skillhelp-name">bkinvestment.de/idle-stream-mini</div>
-              <div class="skillhelp-desc">Rein visuelles Overlay: zeigt live mit, welchen Drachen du gerade auf der normalen Website bekämpfst - Dorf/Drache/HP-Balken, kompakt und transparent. Gesteuert/geklickt wird ausschließlich auf der Hauptseite.</div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="skillhelp-branch-title">2. In OBS einrichten</div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">1️⃣</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc">Quellen → <strong>+</strong> → <strong>Browser-Quelle</strong> → neue Quelle erstellen.</div></div>
-          </div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">2️⃣</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc">Die Adresse oben als <strong>URL</strong> eintragen.</div></div>
-          </div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">3️⃣</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc"><strong>Breite/Höhe</strong> nach Geschmack anpassen, z. B. 900×350 - die Seite passt sich automatisch an.</div></div>
-          </div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">4️⃣</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc">Haken bei „Quelle herunterfahren, wenn nicht sichtbar" <strong>nicht</strong> setzen - sonst pausiert die Anzeige, sobald die Szene nicht aktiv ist.</div></div>
-          </div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">5️⃣</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc"><strong>Einmalig einloggen:</strong> OBS hat einen eigenen, von deinem normalen Browser getrennten Speicher. Rechtsklick auf die Quelle → <strong>Interagieren</strong> → dort mit deinem BKMP-Account (Ingame-Name + Passwort) anmelden. Danach bleibst du eingeloggt.</div></div>
-          </div>
-        </div>
-        <div>
-          <div class="skillhelp-branch-title">3. Fertig!</div>
-          <div class="skillhelp-row">
-            <span class="skillhelp-icon">✅</span>
-            <div class="skillhelp-body"><div class="skillhelp-desc">Gekämpft/geklickt wird ganz normal auf der Hauptseite - das Overlay zeigt nur live mit, ohne dass man dort etwas anklicken kann.</div></div>
-          </div>
-        </div>
-      </div>
+  <!-- 30.11.2026: Idle Drachen Dorf vom Netz genommen (Kosten, zu wenige
+       Spieler). Einmaliger Abschied beim ersten Besuch danach, siehe
+       js/ui/bkmp-drachendorf-abschied.js. Alle Spielstaende sind gesichert. -->
+  <div class="joke-overlay drachendorf-abschied-overlay" id="drachendorfAbschiedOverlay" role="dialog" aria-modal="true" aria-labelledby="drachendorfAbschiedTitle">
+    <div class="joke-card drachendorf-abschied-card">
+      <div class="drachendorf-abschied-icon" aria-hidden="true">🐉</div>
+      <h3 id="drachendorfAbschiedTitle">Das Drachendorf macht Pause</h3>
+      <p class="drachendorf-abschied-lead">Wir haben uns entschieden, das <strong>Idle Drachen Dorf</strong> vom Netz zu nehmen. Das ist uns nicht leichtgefallen.</p>
+      <p>Der Grund ist ganz ehrlich: Die Server für das Dorf kosten uns jeden Monat genauso viel, als würde es noch voll laufen – nur spielen inzwischen nur noch wenige von euch. Günstiger machen lässt es sich bei dieser Spielerzahl leider nicht.</p>
+      <p>Wir hatten mit euch unglaublich viel Spaß: Drachen, Runen, Raids, Gilden, Dracheneier und eure vielen Ideen auf dem Feedback-Board. Danke, dass ihr dabei wart!</p>
+      <p class="drachendorf-abschied-safe"><span aria-hidden="true">💾</span> <span><strong>Eure Spielstände sind nicht gelöscht.</strong> Wir haben alles vollständig gesichert. Falls das Dorf irgendwann in irgendeiner Form zurückkommt, ist nichts verloren.</span></p>
+      <p class="drachendorf-abschied-rest">Alles andere auf BKInvestment bleibt wie gewohnt: Investoren, Kartendatenbank, PartnerShops, Erfolge und ChronoKit.</p>
+      <p class="drachendorf-abschied-sign">– Euer BK-Team</p>
       <div class="joke-buttons">
-        <button class="btn-ja" id="idleStreamHelpClose" type="button">Schlie&szlig;en</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay idle-dorf-overlay zone-game" id="idleDorfOverlay">
-    <div class="joke-card idle-dorf-card">
-      <!-- Rein dekorative Hintergrund-Ambience (Sterne/Funken/Nebel) - nur
-           im App-Modus sichtbar (siehe style.css html.bkmp-app-mode
-           .app-bg-fx), auf der normalen Website komplett unsichtbar/
-           wirkungslos. Statische Elemente, werden NIE von idledorf.js
-           angefasst (kein render()/innerHTML zielt hierauf), daher
-           sicher als handgeschriebenes Markup. -->
-      <div class="app-bg-fx" aria-hidden="true">
-        <div class="app-bg-fx-nebula"></div>
-        <div class="app-bg-fx-stars"></div>
-        <div class="app-bg-fx-embers">
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-      <!-- Ladebildschirm (05.10.2026, Nutzerwunsch: "dieses Ladebildschirm-
-           Prinzip erst auf den Klick ins Drachen-Idle-Game"). Rein
-           dekorativ und komplett an die BESTEHENDE Klasse
-           "idle-dorf-loading" gekoppelt (siehe bkmpIdleOpenModal in
-           idledorf.js: wird beim Klick gesetzt, am Ende des Ladens - auch
-           bei einem Ladefehler - wieder entfernt). Per CSS nur sichtbar,
-           solange diese Klasse gesetzt ist, und erst nach 250 ms (schnelles
-           Wiederoeffnen zeigt gar nichts). pointer-events:none -> blockiert
-           nie einen Klick (Tableiste/Schliessen-Knopf bleiben bedienbar).
-           Statisches Markup, wird von keinem render()/innerHTML angefasst. -->
-      <div class="idle-dorf-loader" id="idleDorfLoader" role="status" aria-live="polite">
-        <div class="idle-dorf-loader-badge" aria-hidden="true"><span class="idle-dorf-loader-icon">🐲</span></div>
-        <div class="idle-dorf-loader-title">Dein Dorf wird geladen…</div>
-        <div class="idle-dorf-loader-bar" aria-hidden="true"><span></span></div>
-        <div class="idle-dorf-loader-slow">Das dauert länger als sonst – bitte prüfe deine Verbindung.</div>
-      </div>
-      <!-- Bug-Fix 18.07. (Spieler-Meldung: Feedback-Button funktioniert bei
-           einigen Spielern nicht zuverlaessig): Ursache war, dass der
-           EINZIGE Feedback-Zugang (#feedbackButton in .top-actions-left)
-           im echten App-Modus per "html.bkmp-app-mode.zone-game
-           .top-actions-left { display:none !important }" komplett
-           unsichtbar/unerreichbar ist (siehe style.css) - Spieler, die die
-           installierte App (/app) nutzen, hatten dadurch ueberhaupt keinen
-           Weg, Feedback zu geben. Dieser Button lebt direkt im
-           #idleDorfOverlay (nicht in .top-actions-left) und ist dadurch in
-           JEDEM Kontext sichtbar: normale Website (Idle-Dorf-Modal) UND
-           echter App-Modus. Oeffnet denselben #feedbackOverlay wie der
-           bestehende Button, keine eigene Logik. -->
-      <button type="button" class="idle-dorf-feedback-btn" id="idleDorfFeedbackBtn" aria-label="Feedback geben" title="Feedback geben">💬</button>
-      <button type="button" class="idle-dorf-close" id="idleDorfCloseX" aria-label="Schlie&szlig;en">&times;</button>
-
-      <!-- PROTOTYP 2 (18.07., isoliert & vollstaendig entfernbar): kompaktes
-           HUD/Nav/Stufenleiste-Layout, siehe
-           js/prototype/bkmp-proto-compact-hud.js (BKMP_PROTO_COMPACT_HUD_
-           ENABLED). Ersetzt NUR die ANZEIGE von #idleDorfHud/#idleDorfTabs/
-           #idleStageBar/#idleFxModeBtn (werden bei aktivem Prototyp per JS
-           versteckt, nie geloescht) - alle Werte kommen aus denselben
-           bestehenden Render-Funktionen (per additivem Hook gespiegelt),
-           alle Klicks rufen dieselben bestehenden globalen Funktionen /
-           Buttons auf (Proxy-Klick), keine neue Spiellogik. -->
-      <div class="bkmp-proto-chud" id="bkmpProtoCompactHud" style="display:none;">
-        <div class="bkmp-proto-chud-row">
-          <div class="bkmp-proto-chud-level" id="bkmpProtoChudLevel"></div>
-          <div class="bkmp-proto-chud-xp">
-            <div class="idle-xp-bar"><div class="idle-xp-fill" id="bkmpProtoChudXpFill" style="width:0%"></div></div>
-            <div class="bkmp-proto-chud-xp-label" id="bkmpProtoChudXpLabel"></div>
-          </div>
-          <div class="bkmp-proto-chud-resources" id="bkmpProtoChudResources"></div>
-          <button type="button" class="bkmp-proto-chud-icon-btn" id="bkmpProtoChudDetailsBtn" aria-expanded="false" title="Kampfwerte anzeigen">ⓘ</button>
-          <button type="button" class="bkmp-proto-chud-icon-btn" id="bkmpProtoChudFxBtn" title="Effektmodus"></button>
-          <button type="button" class="bkmp-proto-chud-icon-btn bkmp-chronicle-hud-btn" id="bkmpProtoChudChronicleBtn" data-chronicle-open="quests" data-testid="chronicle-hud-btn" title="Chronik: Aufträge, Login-Kalender, Bestiarium, Ziele" aria-label="Chronik öffnen">📜<span class="bkmp-chronicle-badge" data-chronicle-badge hidden></span></button>
-        </div>
-        <div class="bkmp-proto-chud-details" id="bkmpProtoChudDetails" style="display:none;"></div>
-        <div class="bkmp-proto-chud-fx-menu" id="bkmpProtoChudFxMenu" style="display:none;"></div>
-      </div>
-
-      <nav class="bkmp-proto-nav" id="bkmpProtoCompactNav" data-testid="idle-compact-nav" style="display:none;">
-        <div class="bkmp-proto-nav-primary" id="bkmpProtoNavPrimary" data-testid="idle-compact-nav-primary"></div>
-        <div class="bkmp-proto-nav-more-wrap">
-          <button type="button" class="bkmp-proto-nav-more-btn" id="bkmpProtoNavMoreBtn" aria-haspopup="true" aria-expanded="false">⋯ Mehr</button>
-          <div class="bkmp-proto-nav-more-menu" id="bkmpProtoNavMoreMenu" style="display:none;"></div>
-        </div>
-      </nav>
-
-      <div class="bkmp-proto-stagebar" id="bkmpProtoCompactStageBar" style="display:none;"></div>
-
-      <!-- Redesign 05.08.2026 (Nutzer-Auftrag "grosses episches Desktop-
-           Kampffenster", Referenzbild-Vorgabe): #idleDorfHud ist jetzt der
-           EINZIGE direkte Kind-Grid-Bereich "hud" (volle Breite, oben) -
-           #idleDorfTabs direkt danach ist der Grid-Bereich "nav" (linke
-           Spalte, wird unten per CSS zu einer echten vertikalen Sidebar
-           umgestylt - bkmpIdleInitTabs()/bkmpIdleBuildMobileTabOverflowUi()
-           arbeiten beide ausschliesslich per getElementById, komplett
-           positionsunabhaengig, siehe Analyse-Chat). Alles andere
-           (Banner/Raid-Ansicht/alle 15 Tab-Panels/Footer) ist NEU in
-           #idleDorfBody gebuendelt - EIN einziger Grid-Bereich "body"
-           rechts neben der Nav, damit diese vielen Geschwister-Elemente
-           dort weiterhin ganz normal (block/flex) untereinander flieszen
-           statt sich als separate Grid-Items zu ueberlappen. Keine ID/Klasse
-           eines bestehenden Elements wurde dabei geaendert oder entfernt -
-           reine Umsortierung + neue, anfangs leere Container fuer
-           JS-gerenderte neue Inhalte (Boss-Karte/Belohnungen/Statistiken/
-           Bonusleiste). #idleAppMoreSheet bleibt bewusst direkt NACH den
-           Tabs (nicht im Body-Wrapper) - wird ohnehin beim Laden per JS zu
-           einem Geschwister von .idle-dorf-card auf #idleDorfOverlay
-           umgehaengt (Stacking-Context-Grund, siehe bkmp-app-mode-
-           bootstrap.js), die Position hier vor dem ersten JS-Lauf ist
-           irrelevant. -->
-      <div class="idle-dorf-hud" id="idleDorfHud"></div>
-
-      <div class="idle-dorf-tabs" id="idleDorfTabs" data-testid="idle-tabs-bar">
-        <!-- Drachendorf-Ausbau Phase 1 (04.10.2026): vier Kategorien (siehe
-             BKMP_IDLE_NAV_CATEGORIES in idledorf.js). Die Gruppen-Huellen sind
-             nur die Startreihenfolge - bkmp-app-mode-bootstrap.js baut daraus die
-             Seitenleiste mit Kategorie-Kopfzeilen bzw. das mobile Mehr-Menue. -->
-        <div class="idle-dorf-tab-group" data-nav-cat="abenteuer">
-          <div class="idle-dorf-tab-group-label" aria-hidden="true">⚔️ Abenteuer</div>
-          <div class="idle-dorf-tab-group-buttons">
-            <button type="button" class="idle-dorf-tab active" id="idleTabBtnKampf" data-testid="idle-tab-kampf">&#9876;&#65039; Kampf</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnDungeon" data-testid="idle-tab-dungeon">🏛️ Dungeon</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnTurm" data-testid="idle-tab-turm">🗼 Turm</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnArena" data-testid="idle-tab-arena">🥊 Arena</button>
-          </div>
-        </div>
-        <div class="idle-dorf-tab-group" data-nav-cat="entwicklung">
-          <div class="idle-dorf-tab-group-label" aria-hidden="true">🏡 Entwicklung</div>
-          <div class="idle-dorf-tab-group-buttons">
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnUpgrades" data-testid="idle-tab-upgrades">&#11014;&#65039; Upgrades</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnDorf" data-testid="idle-tab-dorf">🏗️ Dorfentwicklung</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnSkilltree" data-testid="idle-tab-skilltree">&#127795; Skilltree</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnPrestige" data-testid="idle-tab-prestige">&#127756; Prestige</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnRunen" data-testid="idle-tab-runen">🔮 Runen</button>
-          </div>
-        </div>
-        <div class="idle-dorf-tab-group" data-nav-cat="drachen">
-          <div class="idle-dorf-tab-group-label" aria-hidden="true">🐉 Drachen &amp; Sammlung</div>
-          <div class="idle-dorf-tab-group-buttons">
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnDrachen" data-testid="idle-tab-drachen">🐉 Drachenzucht</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnSkins" data-testid="idle-tab-skins">🖼️ Dorf-Skins</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnErfolge" data-testid="idle-tab-erfolge">&#127942; Erfolge</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnBestenliste" data-testid="idle-tab-bestenliste">&#128202; Bestenliste</button>
-          </div>
-        </div>
-        <div class="idle-dorf-tab-group" data-nav-cat="gemeinschaft">
-          <div class="idle-dorf-tab-group-label" aria-hidden="true">🛡️ Gemeinschaft</div>
-          <div class="idle-dorf-tab-group-buttons">
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnGilde" data-testid="idle-tab-gilde">🛡️ Gilde</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnGildeTech" data-testid="idle-tab-gildetech">🌳 Gilden-Tech</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnGildeBoss" data-testid="idle-tab-gildeboss">🐲 Gildenboss</button>
-            <button type="button" class="idle-dorf-tab" id="idleTabBtnClan" data-testid="idle-tab-clan">🏆 Gilden-Arena</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- "Mehr"-Ausklappmenue fuer die Bottom Navigation im App-Modus
-           (Nutzerwunsch: nur 5 grosse Haupt-Buttons unten, Rest dahinter).
-           Auf der normalen Website unsichtbar/wirkungslos - siehe
-           style.css html.bkmp-app-mode .idle-app-more-sheet. Die
-           tatsaechlichen restlichen idle-dorf-tab-Buttons werden vom
-           App-Modus-Bootstrap-Skript (unten im body) per appendChild HIER
-           HINEIN VERSCHOBEN (nicht kopiert) - Klick-Listener aus
-           bkmpIdleInitTabs bleiben dadurch erhalten. -->
-      <div class="idle-app-more-sheet" id="idleAppMoreSheet" aria-hidden="true">
-        <div class="idle-app-more-sheet-card">
-          <div class="idle-app-more-sheet-handle"></div>
-          <div class="idle-app-more-sheet-grid" id="idleAppMoreSheetGrid"></div>
-        </div>
-      </div>
-
-      <div class="idle-dorf-body" id="idleDorfBody">
-        <!-- Spieler-Wunsch (14.07.): "Wir haben endlich ein banner fürs
-             Spiel. Bau das gerne ordentlich ein!" - ersetzt den bisherigen
-             kleinen Text-Header, gleiches WEBP+PNG-Fallback-Muster wie der
-             Haupt-Hero-Banner auf der Startseite (.hero-banner-picture).
-             Bleibt unter html.bkmp-app-mode (immer aktiv) ohnehin
-             display:none - reine Umsortierung, keine Sichtbarkeitsaenderung. -->
-        <picture class="idle-dorf-banner-picture">
-          <source srcset="assets/idle-dorf-banner.webp?v=20260715-2" type="image/webp">
-          <img class="idle-dorf-banner-img" src="assets/idle-dorf-banner.png?v=20260715-2" width="2141" height="568" alt="Idle Drachen Dorf – Baue. Verbessere. Besiege. Werde zur Legende!" loading="lazy" decoding="async">
-        </picture>
-        <div class="idle-app-install-banner" id="idleAppInstallBanner">
-          <span>📲 Auf den Startbildschirm holen, damit es sich wie eine echte App anfühlt.</span>
-          <button type="button" id="idleAppInstallBtn">Installieren</button>
-        </div>
-        <div class="idle-dorf-offline-card" id="idleDorfOfflineCard" style="display:none;"></div>
-        <div class="raid-join-banner" id="raidJoinBanner" style="display:none;"></div>
-
-        <div class="raid-combat-view idle-dorf-panel" id="raidCombatView" style="display:none;">
-          <div class="raid-combat-header">
-            <span>🐉 Weltboss-Raid</span>
-            <span class="raid-timer" id="raidCombatTimer"></span>
-          </div>
-          <div class="raid-battlefield" id="raidBattlefield">
-            <div class="raid-city" id="raidCity">
-              <!-- 02.10.2026: data-src statt src - wurde sonst bei JEDEM Seitenaufruf (2,2 MB) geladen, obwohl der Raid-Kampf versteckt ist. bkmpRaidToggleCombatView() setzt src erst beim Einblenden. -->
-              <video class="raid-city-sprite" data-src="assets/dragons/raid-stadt.mp4?v=20260716-raidcityvideo1" preload="none" autoplay muted loop playsinline></video>
-              <div class="raid-hp-bar"><div class="raid-hp-fill raid-hp-fill-city" id="raidCityHpFill" style="width:100%"></div></div>
-              <div class="raid-hp-label" id="raidCityHpLabel"></div>
-              <div class="raid-city-stats" id="raidCityStats"></div>
-            </div>
-            <div class="raid-vs-badge" aria-hidden="true">VS</div>
-            <div class="raid-boss raid-clickable" id="raidBoss">
-              <video class="raid-boss-sprite raid-sprite-zerathor" id="raidBossSprite" data-src="assets/dragons/zerathor.mp4?v=20260716-zerathorvideo2" preload="none" autoplay muted loop playsinline></video>
-              <div class="raid-hp-bar"><div class="raid-hp-fill raid-hp-fill-boss" id="raidBossHpFill" style="width:100%"></div></div>
-              <div class="raid-hp-label" id="raidBossHpLabel"></div>
-              <div class="raid-boss-name" id="raidBossName"></div>
-            </div>
-          </div>
-          <div class="idle-res-strip" id="raidRewardsStrip"></div>
-          <div class="raid-action-bar" id="raidActionBar">
-            <span class="raid-auto-pill" title="Zusätzlich zu deinen eigenen Klicks fügt dein Dorf automatisch alle paar Sekunden Schaden zu, solange der Kampf läuft.">🟢 Auto-Kampf aktiv</span>
-            <span class="idle-res-chip idle-res-tap" id="raidTapDamagePill" title="Deine eigenen Klicks/Tipper in diesem Kampf"><i class="idle-res-icon">👆</i><b class="idle-res-val">0</b></span>
-          </div>
-          <div class="raid-participants-list" id="raidParticipantsList"></div>
-          <div class="raid-result-card" id="raidResultCard" style="display:none;"></div>
-        </div>
-
-        <div class="idle-dorf-panel" id="idlePanelKampf">
-          <div class="idle-dungeon-banner" id="idleDungeonBanner" style="display:none;"></div>
-          <div class="idle-dungeon-banner" id="idleTurmBanner" style="display:none;"></div>
-          <!-- Redesign 05.08.2026: NEUE zweispaltige Kampf-Innenaufteilung
-               (nur wirksam ab min-width:1000px, siehe style.css) - links die
-               grosse Arena+Bonusleiste, rechts die neue Stufen-/Boss-/
-               Belohnungs-/Statistik-Spalte. Unterhalb dieser Breite bleibt
-               die bisherige, bereits vielfach getestete Mobil-/Tablet-
-               Darstellung (einspaltig, Kampf-Log als Bottom-Sheet usw.)
-               komplett unangetastet - #idleKampfLayout ist dort einfach ein
-               wirkungsloser Wrapper ohne eigenes CSS. -->
-          <div class="idle-kampf-layout" id="idleKampfLayout">
-            <div class="idle-kampf-arena-col" id="idleKampfArenaCol">
-              <button type="button" class="idle-fx-mode-btn" id="idleFxModeBtn" title="Visuelle Effekte umschalten (Hoch/Reduziert/Aus) - wirkt sich nur auf die Darstellung aus, nie auf Werte oder Kampfergebnisse">✨ Effekte: Hoch</button>
-              <div class="idle-battlefield" id="idleBattlefield">
-                <div class="idle-village" id="idleVillage">
-                  <div class="idle-village-sprite" id="idleVillageSprite"></div>
-                  <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-village" id="idleVillageHpFill" style="width:100%"></div></div>
-                  <div class="idle-hp-label" id="idleVillageHpLabel"></div>
-                </div>
-                <div class="idle-dragon" id="idleDragon">
-                  <div class="idle-dragon-sprite" id="idleDragonSprite"></div>
-                  <div class="idle-hp-row">
-                    <div class="idle-hp-bar"><div class="idle-hp-fill idle-hp-fill-dragon" id="idleDragonHpFill" style="width:100%"></div></div>
-                    <div class="idle-dragon-name" id="idleDragonName"></div>
-                  </div>
-                  <div class="idle-hp-label" id="idleDragonHpLabel"></div>
-                </div>
-              </div>
-
-              <!-- NEU (05.08.2026): "Globale Kampf-Boni"-Leiste, per JS aus
-                   dem bereits bestehenden bkmpIdleEffectiveStats-Objekt
-                   gefuellt (bkmpIdleRenderCombatBonusBar() in idledorf.js) -
-                   keine neue Berechnung, nur eine neue Anzeige bereits
-                   vorhandener Werte (dieselben, die vorher in .idle-hud-flow
-                   standen). Nur auf Breiten sichtbar, auf denen
-                   #idleKampfLayout aktiv ist. -->
-              <div class="idle-kampf-bonus-bar" id="idleKampfBonusBar" aria-hidden="true"></div>
-
-              <button type="button" class="idle-adfree-btn" id="idleAdFreeBtn" style="display:none;">AD-Free &ndash; nur 99$</button>
-
-              <!-- Phase 7.0 (20.07., Mobile-First-Redesign): auf schmalen
-                   Bildschirmen ist das Kampf-Log jetzt standardmaessig
-                   geschlossen (Bottom-Sheet) statt permanent Platz unter dem
-                   Schlachtfeld zu belegen - auf Desktop unveraendert direkt
-                   sichtbar (Umschalt-Button + Sheet-Huelle sind nur mobil
-                   wirksam, siehe style.css). #idleDorfLog/die Filter-Checkbox
-                   und ihre gesamte Logik (bkmpIdleLog etc.) bleiben exakt wie
-                   zuvor - reine Darstellungs-Verpackung. -->
-              <button type="button" class="idle-combat-log-toggle" id="idleCombatLogToggleBtn" aria-expanded="false" aria-controls="idleCombatLogSheet">
-                📜 Kampf-Log <span class="idle-combat-log-badge" id="idleCombatLogBadge" style="display:none;"></span>
-              </button>
-              <div class="idle-combat-log-sheet" id="idleCombatLogSheet">
-                <div class="idle-combat-log-sheet-card">
-                  <div class="idle-combat-log-sheet-handle"></div>
-                  <div class="idle-combat-log-sheet-header">
-                    <span>📜 Kampf-Log</span>
-                    <button type="button" class="idle-combat-log-close" id="idleCombatLogCloseBtn" aria-label="Kampf-Log schließen">✕</button>
-                  </div>
-                  <label class="idle-dorf-log-filter" for="idleLogLegendaryOnlyToggle">
-                    <input type="checkbox" id="idleLogLegendaryOnlyToggle">
-                    Nur legendäre Runenfunde im Log
-                  </label>
-                  <div class="idle-dorf-log" id="idleDorfLog"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- NEU (05.08.2026): rechte Info-Spalte - Stufe/Boss/Navigation
-                 (verschobenes, unveraendertes #idleStageBar - bkmpIdleRenderStageBar()
-                 liest/schreibt ausschliesslich per getElementById, komplett
-                 positionsunabhaengig), Boss-Karte/Belohnungen/Kampf-Statistiken
-                 (alle drei neu, per bkmpIdleRenderCombatSidebar() in idledorf.js
-                 gefuellt - Boss-HP/Name werden aus bkmpIdleCurrentDragon
-                 gespiegelt, Belohnungs-Vorschau nutzt die ECHTE, bereits an
-                 anderer Stelle produktiv genutzte bkmpIdleRewardsAt()-Formel,
-                 keine zweite/abweichende Berechnung). -->
-            <div class="idle-kampf-right-col" id="idleKampfRightCol">
-              <div class="idle-stage-bar" id="idleStageBar"></div>
-              <!-- Chronik (03.10.2026, js/systems/bkmp-chronicle.js): kompakte
-                   Tagesauftrags-Karte, nur in der grossen Desktop-Ansicht
-                   (Mobil/App: 📜-Knopf im kompakten HUD). -->
-              <div class="idle-chronicle-card" id="idleChronicleCard" data-testid="chronicle-card"></div>
-              <div class="idle-combat-boss-card" id="idleCombatBossCard"></div>
-              <div class="idle-combat-rewards" id="idleCombatRewards"></div>
-              <div class="idle-combat-stats" id="idleCombatStats"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="idle-dorf-panel" id="idlePanelUpgrades" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelSkilltree" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelErfolge" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelBestenliste" style="display:none;">
-          <div class="idle-dorf-leaderboard-tabs" id="idleLeaderboardTabs"></div>
-          <div id="idleLeaderboardList"></div>
-        </div>
-        <div class="idle-dorf-panel" id="idlePanelPrestige" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelRunen" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelDorf" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelSkins" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelDungeon" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelTurm" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelArena" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelGilde" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelGildeTech" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelGildeBoss" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelClan" style="display:none;"></div>
-        <div class="idle-dorf-panel" id="idlePanelDrachen" style="display:none;"></div>
-
-        <!-- Nutzerwunsch (15.07.): "Baust du das dann unten ein und im
-             gleichen Design overlay wie den Rest?" - der Link stand vorher
-             oben direkt neben dem Titel und kollidierte optisch mit dem
-             Live-Sync-Banner (Spieler-Screenshot). Jetzt unten in der
-             Button-Leiste, als ganz normaler .btn-nein-Pillenbutton -
-             gleiches Muster wie ueberall sonst auf der Seite (z.B. die
-             "❓ Hilfe"-Buttons), statt eines separaten Text-Links. -->
-        <!-- Phase 7.1 Stufe 3 (21.07., Nutzer-Auftrag "Schliessen ausschliesslich
-             oben rechts, permanenter Footer entfaellt"): der textuelle
-             "Schliessen"-Button ist entfernt (rein redundant - #idleDorfCloseX
-             oben rechts deckt exakt dieselbe Funktion bereits ab, eigener
-             Klick-Listener dort unveraendert vorhanden, siehe idledorf.js).
-             App-Install/Streamer bleiben als kleine, einzeilige Restleiste
-             bestehen (Auftrag erlaubt das explizit als Fallback: "maximal
-             8-16px Abstand, keine grosse Buttonreihe"). -->
-        <div class="joke-buttons idle-dorf-footer-links">
-          <a class="idle-app-link-btn" id="idleAppLinkBtn" href="/app">📲 Als App installieren</a>
-          <button class="idle-stream-help-btn" id="idleStreamHelpBtn" type="button">📡 Für Streamer</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="idle-runen-drawer" id="idleRuneDrawer">
-      <button type="button" class="idle-runen-drawer-toggle" id="idleRuneDrawerToggle" aria-label="Runen-Lager ein-/ausklappen">&#8250;</button>
-      <div class="idle-runen-drawer-panel">
-        <div class="idle-runen-drawer-panel-inner" id="idleRuneDrawerContent"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="joke-overlay idle-stage-picker-overlay" id="idleStagePickerOverlay">
-    <div class="joke-card idle-stage-picker-card">
-      <button type="button" class="idle-dorf-close" id="idleStagePickerCloseX" aria-label="Schlie&szlig;en">&times;</button>
-      <h3>&#128506;&#65039; Zu Stufe wechseln</h3>
-      <p class="idle-stage-picker-hint">W&auml;hle eine bereits erreichte Stufe. Deine beste Stufe bleibt dabei immer erhalten.</p>
-      <!-- Redesign 18.07. (Spieler-Wunsch: zukunftssicher auch bei sehr
-           hohen Akten, siehe bkmpIdleRenderStagePickerBody-Kommentar in
-           idledorf.js): direkter Sprung per Eingabe statt zwingend scrollen
-           zu muessen. -->
-      <div class="idle-stagepicker-jump-row">
-        <input type="text" class="idle-stagepicker-jump-input" id="idleStagePickerJumpInput" placeholder="z.B. 12-3" inputmode="numeric" aria-label="Zu Stufe springen">
-        <button type="button" class="btn-ja idle-stagepicker-jump-btn" id="idleStagePickerJumpBtn">Springen</button>
-      </div>
-      <p class="idle-stage-picker-error" id="idleStagePickerJumpError" style="display:none;"></p>
-      <div class="idle-stage-picker-body" id="idleStagePickerBody"></div>
-      <div class="joke-buttons">
-        <button class="btn-nein" id="idleStagePickerCloseBtn" type="button">Schlie&szlig;en</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section C (18.07.): Prestige-Bestaetigung, zweistufig. Stufe 1
-       (Vorschau: Gewinn + Reset-/Behalten-Liste, Abbrechen/Weiter) und
-       Stufe 2 (finale Bestaetigung) sind zwei .idle-prestige-confirm-step
-       innerhalb DERSELBEN Karte (per data-step auf dem Overlay
-       umgeschaltet, siehe style.css) - ein einziger Fokus-Rahmen/ESC-
-       Handler fuer beide Schritte statt zwei separate Overlays. Waehrend
-       der Verarbeitung (idlePrestigeConfirmFinalBtn disabled) ist ESC
-       bewusst wirkungslos (siehe BKMP_OVERLAY_CLOSERS unten). -->
-  <div class="joke-overlay idle-prestige-confirm-overlay zone-game" id="idlePrestigeConfirmOverlay" data-step="preview">
-    <div class="joke-card idle-prestige-confirm-card" role="dialog" aria-modal="true" aria-labelledby="idlePrestigeConfirmTitle">
-      <div class="idle-prestige-confirm-step idle-prestige-confirm-step-preview">
-        <h3 id="idlePrestigeConfirmTitle">&#127756; Aufstieg &ndash; Vorschau</h3>
-        <div class="idle-prestige-confirm-gain" id="idlePrestigeConfirmGain"></div>
-        <div class="idle-prestige-confirm-columns">
-          <div class="idle-prestige-confirm-col">
-            <div class="idle-prestige-confirm-col-title idle-prestige-confirm-col-title-reset">Wird zurückgesetzt</div>
-            <div id="idlePrestigeConfirmResetList"></div>
-          </div>
-          <div class="idle-prestige-confirm-col">
-            <div class="idle-prestige-confirm-col-title idle-prestige-confirm-col-title-keep">Bleibt erhalten</div>
-            <div id="idlePrestigeConfirmKeepList"></div>
-          </div>
-        </div>
-        <div class="joke-buttons">
-          <button type="button" class="btn-nein" id="idlePrestigeConfirmCancelBtn">Abbrechen</button>
-          <button type="button" class="btn-ja idle-prestige-confirm-next-btn" id="idlePrestigeConfirmNextBtn">Weiter</button>
-        </div>
-      </div>
-      <div class="idle-prestige-confirm-step idle-prestige-confirm-step-final">
-        <h3>&#127756; Aufstieg endgültig bestätigen</h3>
-        <p class="idle-prestige-confirm-final-warning">&#9888;&#65039; Dieser Schritt kann nicht rückgängig gemacht werden. Dein aktueller Fortschritt (Level, Gold, Rohstoffe, Skilltree) wird zurückgesetzt. Deine Runen bleiben erhalten.</p>
-        <div class="idle-prestige-confirm-final-gain" id="idlePrestigeConfirmFinalGain"></div>
-        <p class="idle-prestige-confirm-error" id="idlePrestigeConfirmError"></p>
-        <div class="joke-buttons">
-          <button type="button" class="btn-nein" id="idlePrestigeConfirmBackBtn">Zurück</button>
-          <button type="button" class="btn-ja idle-prestige-confirm-final-btn" id="idlePrestigeConfirmFinalBtn">&#127756; Jetzt endgültig aufsteigen</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section C (18.07.): Erfolgs-Zeremonie nach einem bestaetigten
-       Aufstieg. Rein optische Elemente (Ring/Siegel/Funken) sind per CSS
-       phasenweise ein-/ausgeblendet (siehe .idle-prestige-ceremony-overlay
-       .phase-* in style.css) - alle Zahlen kommen dynamisch von
-       bkmpPrestigeShowCeremony(). Kein Close-X/Klick-ausserhalb, damit die
-       kurze Sequenz nicht versehentlich mitten drin abgebrochen wird - der
-       "Weiter"-Button erscheint erst in der Ergebnis-Phase. -->
-  <div class="joke-overlay idle-prestige-ceremony-overlay zone-game" id="idlePrestigeCeremonyOverlay" role="dialog" aria-modal="true" aria-live="polite" aria-label="Aufstiegs-Zeremonie">
-    <div class="idle-prestige-ceremony">
-      <div class="idle-prestige-ceremony-ring" aria-hidden="true"></div>
-      <div class="idle-prestige-ceremony-seal" aria-hidden="true"></div>
-      <div class="idle-prestige-ceremony-sparks" aria-hidden="true"></div>
-      <div class="idle-prestige-ceremony-result">
-        <div class="idle-prestige-ceremony-level" id="idlePrestigeCeremonyLevel"></div>
-        <div class="idle-prestige-ceremony-title">Aufstieg vollzogen</div>
-        <div class="idle-prestige-ceremony-bonus" id="idlePrestigeCeremonyBonus"></div>
-        <button type="button" class="btn-ja idle-prestige-ceremony-continue-btn" id="idlePrestigeCeremonyContinueBtn">Weiter</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Vorbereitungs-Popup fuer seltene Event-Drachen (Shenloss/Ganz Liber
-       Drache). Bewusst KEIN Close-X, KEIN Klick-Ausserhalb-Schliessen und
-       KEIN Eintrag im ESC-BKMP_OVERLAY_CLOSERS-Sweep, der es tatsaechlich
-       schliesst (siehe unten, no-op-Eintrag) - dieses Popup darf nur ueber
-       den "Ich bin bereit"-Button verlassen werden. -->
-  <div class="joke-overlay idle-event-dragon-overlay" id="idleEventDragonOverlay">
-    <div class="joke-card idle-event-dragon-card">
-      <h3 id="idleEventDragonTitle"></h3>
-      <p id="idleEventDragonMessage"></p>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleEventDragonReadyBtn" type="button"></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Grimbold-Dialogszene: schaltet sich einmalig frei, sobald alle 5
-       Basis-Skilltree-Zweige gemaxed sind (siehe bkmpMeisterMaybeShowDialog
-       in idledorf.js). Bewusst kein Close-X/Klick-ausserhalb-schliessen -
-       nur ueber den Weiter/Willkommen-Button verlassbar, damit die Szene
-       nicht versehentlich uebersprungen wird. -->
-  <div class="joke-overlay idle-meister-dialog-overlay" id="idleMeisterDialogOverlay">
-    <div class="joke-card idle-meister-dialog-card">
-      <img class="idle-meister-dialog-face" id="idleMeisterDialogFace" src="assets/dwarf/dwarf-neutral.webp" alt="Grimbold" loading="lazy" decoding="async">
-      <p class="idle-meister-dialog-text" id="idleMeisterDialogText"></p>
-      <span class="idle-meister-dialog-step" id="idleMeisterDialogStep"></span>
-      <div class="joke-buttons">
-        <button class="btn-ja" id="idleMeisterDialogNextBtn" type="button">Weiter</button>
+        <button class="btn-ja" id="drachendorfAbschiedOk" type="button">Danke für die Zeit ❤️</button>
       </div>
     </div>
   </div>
@@ -1955,50 +1266,10 @@
   <script src="js/core/bkmp-game-clock.js?v=20260724-qafoundation1" defer></script>
   <script src="supabase.js?v=20261015-incomespages1" defer></script>
   <script src="app.js?v=20261002-perfdeeplink1" defer></script>
-  <!-- Redesign Phase 2a (17.07.): idledorf.js in geteilten Zustand + Subsysteme
-       zerlegt. Ladereihenfolge ist bewusst fest: bkmp-idle-state.js zuerst
-       (geteilte veraenderliche Variablen, TDZ-sicher), dann die Subsysteme in
-       beliebiger Reihenfolge untereinander, dann der Rest von idledorf.js,
-       dann bkmp-idle-bootstrap.js (ruft bkmpIdleInit() auf - MUSS zuletzt
-       laufen, siehe Kommentar in dieser Datei). Bei Aenderungen an dieser
-       Reihenfolge IMMER admin.html und idle-stream-mini.html mit anpassen. -->
-  <script src="js/core/bkmp-idle-state.js?v=20261004-p0" defer></script>
-  <script src="js/systems/bkmp-achievements.js?v=20260717-p2cfoundation" defer></script>
-  <script src="js/core/bkmp-combat-math.js?v=20260801-guildlvlcap1" defer></script>
-  <script src="js/systems/bkmp-dungeon.js?v=20261004-p0" defer></script>
-  <script src="js/systems/bkmp-breeding.js?v=20261005-eggbulk1" defer></script>
-  <script src="js/systems/bkmp-guild.js?v=20261004-p6" defer></script>
-  <script src="js/systems/bkmp-guild-tech.js?v=20260801-zuchtcategory1" defer></script>
-  <script src="js/systems/bkmp-runes.js?v=20261004-p10" defer></script>
-  <script src="js/systems/bkmp-raid.js?v=20261002-perfdeeplink1" defer></script>
-  <script src="js/systems/bkmp-tower.js?v=20261003-chronik1" defer></script>
-  <script src="js/systems/bkmp-prestige.js?v=20261004-skillqol1" defer></script>
-  <script src="js/systems/bkmp-arena.js?v=20261003-chronik1" defer></script>
-  <script src="js/systems/bkmp-meister.js?v=20261004-imgweight1" defer></script>
-  <script src="js/systems/bkmp-skilltree.js?v=20261004-skillqol2" defer></script>
-  <script src="js/systems/bkmp-cosmetics.js?v=20260804-skinpreview2" defer></script>
-  <script src="js/systems/bkmp-events.js?v=20261003-chronik1" defer></script>
-  <script src="js/systems/bkmp-chronicle.js?v=20261004-skillqol1" defer></script>
-  <script src="js/systems/bkmp-skill-builds.js?v=20261004-skillqol3" defer></script>
-  <script src="js/systems/bkmp-village.js?v=20261004-p3" defer></script>
-  <script src="js/systems/bkmp-expedition-rules.js?v=20261004-p10" defer></script>
-  <script src="js/systems/bkmp-expeditions.js?v=20261004-p3c" defer></script>
-  <script src="js/systems/bkmp-dragon-traits.js?v=20261004-p4b" defer></script>
-  <script src="js/systems/bkmp-village-path.js?v=20261004-p5" defer></script>
-  <script src="js/systems/bkmp-guild-projects.js?v=20261004-p10" defer></script>
-  <script src="js/systems/bkmp-event-rules.js?v=20261004-p10" defer></script>
-  <script src="js/systems/bkmp-special-events.js?v=20261004-skillqol1" defer></script>
-  <!-- Tages-Popup fuer Special Events (nur Website). Liest config.announcementPopup
-       aus dem Event-System oben; muss NACH bkmp-special-events.js laden. -->
-  <script src="js/systems/bkmp-event-announce.js?v=20261004-announce1" defer></script>
-  <script src="js/systems/bkmp-divine.js?v=20261004-p10" defer></script>
-  <script src="js/ui/bkmp-hud.js?v=20261003-chronik1" defer></script>
+  <!-- bkmpUiMedal() fuer die Website-Rangliste (bkmp-site.js) -->
   <script src="js/systems/bkmp-leaderboard.js?v=20260717-p2cfoundation" defer></script>
   <script src="js/ui/bkmp-ui-components.js?v=20260731-guildtechtreev3" defer></script>
-  <script src="js/ui/bkmp-reward-presenter.js?v=20260719-p55e" defer></script>
-  <script src="idledorf.js?v=20261004-skillqol1" defer></script>
   <script src="mapart.js?v=20260717-kartenfirmen1" defer></script>
-  <script src="js/core/bkmp-idle-bootstrap.js?v=20260717-p2afoundation" defer></script>
   <!-- Jake's Feldfahrt (07.08.2026) - eigenstaendiges Website-Easter-Egg-
        Minispiel, KEIN Bestandteil des Idle-Dorfs (siehe Datei-Kopf-
        Kommentar). Laedt bewusst HIER, VOR bkmp-site.js: das Modul deklariert
@@ -2013,17 +1284,14 @@
        hier. -->
   <script src="js/easter-eggs/jakes-feldfahrt.js?v=20260807-jakesfeldfahrt8" defer></script>
   <script src="js/easter-eggs/bkmp-payout-bureaucracy.js?v=20261003-bureaucracy3" defer></script>
-  <script src="js/core/bkmp-site.js?v=20261004-imgweight1" defer></script>
+  <script src="js/core/bkmp-site.js?v=20261130-offline1" defer></script>
   <!-- Feedback-/Status-Board Stufe 1 (20.07.2026) - eigenstaendig, reine
        lokale Testdaten, siehe Datei-Kopf-Kommentar. -->
   <script src="js/ui/bkmp-feedback-board.js?v=20260721-stufe34" defer></script>
   <!-- Oeffentliches Changelog (26.07.2026) - eigenstaendig, siehe Datei-Kopf-
        Kommentar in js/ui/bkmp-changelog.js. -->
+  <script src="js/ui/bkmp-drachendorf-abschied.js?v=20261130-offline1" defer></script>
   <script src="js/ui/bkmp-changelog.js?v=20260801-unreaddot1" defer></script>
-  <script src="js/core/bkmp-app-mode-bootstrap.js?v=20261004-p1" defer></script>
-  <!-- PROTOTYP 2 (18.07., isoliert & jederzeit entfernbar) - siehe Kommentar
-       in js/prototype/bkmp-proto-compact-hud.js. Laedt bewusst zuletzt. -->
-  <script src="js/prototype/bkmp-proto-compact-hud.js?v=20261004-p1" defer></script>
   <!-- QA-Testgrundlage (24.07.2026, siehe CLAUDE.md) - laedt zuletzt, tut
        ausserhalb von window.BKMP_QA_MODE (nur localhost + ?qa=1) komplett
        nichts. Eigenstaendig, kein Redesign-/Business-Logic-Code. -->

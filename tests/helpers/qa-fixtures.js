@@ -62,6 +62,21 @@ const test = base.test.extend({
      needs the exact same interception or its requests would go straight to
      the real network (found while writing that test, not after it failed). */
   context: async ({ context, store }, use) => {
+    /* 30.11.2026: Das Abschieds-Fenster zum Idle-Dorf (js/ui/bkmp-drachendorf-
+       abschied.js) gilt in allen Tests als schon gesehen, sonst liegt es ueber
+       jeder Seite. tests/e2e/drachendorf-offline.spec.js prueft es selbst:
+       ?abschied=1 loescht die Markierung (Fenster erscheint), ?abschied=bleibt
+       laesst sie unangetastet. */
+    await context.addInitScript(() => {
+      try {
+        // nur im Hauptfenster: der leere <iframe> der Seite (about:blank, gleiche
+        // Herkunft) wuerde die Markierung sonst ohne Parameter neu setzen.
+        if (window.top !== window) return;
+        const m = /[?&]abschied=(\w+)/.exec(location.search);
+        if (!m) localStorage.setItem('bkmp_drachendorf_abschied_v1', '1');
+        else if (m[1] === '1') localStorage.removeItem('bkmp_drachendorf_abschied_v1');
+      } catch (e) { /* egal */ }
+    });
     await context.route(SUPABASE_HOST_PATTERN, async (route) => {
       const request = route.request();
       const method = request.method();

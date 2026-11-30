@@ -7204,7 +7204,8 @@
               missing_code: 'Bitte gib einen Code ein.',
               missing_token: 'Bitte melde dich zuerst mit deinem Account an.',
               invalid_session: 'Deine Anmeldung ist abgelaufen - bitte melde dich erneut an.',
-              not_registered: 'Bitte melde dich zuerst mit deinem Account an.'
+              not_registered: 'Bitte melde dich zuerst mit deinem Account an.',
+              village_offline: 'Dorf-Skin-Codes gehören zum Idle Drachen Dorf – das macht gerade Pause.'
             };
             bkmpShowPlushieMsg(errorMap[body.error] || 'Der Code konnte nicht eingelöst werden. Versuch es später erneut.', true);
           }
@@ -7636,7 +7637,7 @@
       mcAuthShowError('');
       if (mcAuthMode === 'register') {
         mcAuthTitle.textContent = 'Wer bist du?';
-        mcAuthSubtitle.textContent = 'Erstelle einen Account, damit dein Fortschritt (Erfolge, Idle-Dorf, Plüschies) auf Handy, Laptop und PC gleich bleibt.';
+        mcAuthSubtitle.textContent = 'Erstelle einen Account, damit dein Fortschritt (Erfolge, Plüschies) auf Handy, Laptop und PC gleich bleibt.';
         mcAuthPasswordLabel.textContent = 'Passwort erstellen';
         mcAuthPasswordRepeatField.style.display = '';
         mcAuthSubmit.textContent = 'Account erstellen';

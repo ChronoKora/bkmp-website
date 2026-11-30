@@ -199,14 +199,6 @@
           <svg viewBox="0 0 24 24"><path d="M7 20V10M12 20V4M17 20v-7"/></svg>
           Umfragen
         </button>
-        <button class="admin-nav-btn" data-page="idledorf">
-          <svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
-          Idle Dorf
-        </button>
-        <button class="admin-nav-btn" data-page="events" data-testid="admin-nav-events">
-          <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
-          Events
-        </button>
         <button class="admin-nav-btn" data-page="mapartcompanies">
           <svg viewBox="0 0 24 24"><path d="M4 8h16v11H4z"/><path d="M7 8V5h10v3"/><path d="M8 13h8"/></svg>
           Kartenfirmen
@@ -1029,22 +1021,6 @@
               <button class="btn" id="idleResetRun" type="button" style="border-color:#ef4444; color:#ef4444;">Fortschritt zur&uuml;cksetzen</button>
               <p class="admin-help-text" id="idleResetStatus"></p>
 
-              <hr style="margin:1.4rem 0; border-color:var(--line);">
-
-              <h3>Passwort zur&uuml;cksetzen</h3>
-              <p class="admin-help-text">Spieler-Konten haben keine echte E-Mail dahinter, ein normaler "Passwort vergessen"-Link ist deshalb nicht m&ouml;glich. Hier kannst du stattdessen direkt ein neues Passwort setzen - funktioniert mit dem aktuellen Namen des Spielers <strong>oder</strong> jedem fr&uuml;heren Namen (falls er sich schon mal umbenannt hat).</p>
-              <div class="form-grid form-grid-2">
-                <div><label for="playerPwResetName">Ingame-Name (aktuell oder fr&uuml;her)</label><input type="text" id="playerPwResetName" placeholder="z. B. TestSpieler"></div>
-                <div>
-                  <label for="playerPwResetNew">Neues Passwort</label>
-                  <div class="auth-password-row">
-                    <input type="password" id="playerPwResetNew" placeholder="Mind. 6 Zeichen">
-                    <button type="button" class="auth-password-toggle" id="playerPwResetToggle" aria-label="Passwort anzeigen">&#128065;</button>
-                  </div>
-                </div>
-              </div>
-              <button class="btn" id="playerPwResetRun" type="button" style="border-color:#ef4444; color:#ef4444;">Passwort setzen</button>
-              <p class="admin-help-text" id="playerPwResetStatus"></p>
             </div>
           </div>
         </section>
@@ -1158,30 +1134,25 @@
             <div class="feedback-list" id="playerMgmtList"></div>
           </div>
 
-          <!-- Anti-Cheat-Alarme + Bestenlisten-Ausblendung (09.08.2026, seit
-               11.08.2026 ENTKOPPELT - siehe sql/20260811-leaderboard-hide-
-               decouple-from-flags.sql: ein Alarm allein blendet NICHT mehr
-               automatisch aus, das fuehrte am 11.08. zu 33 faelschlich
-               unsichtbaren echten Accounts, siehe dortige Diagnose). Ein
-               Alarm ist jetzt reine Telemetrie hier - erst ein bewusster
-               Klick auf "Account dauerhaft ausblenden" traegt jemanden in
-               die manuelle Ausblend-Liste unten ein. -->
-          <div class="admin-section">
-            <h2>🚨 Anti-Cheat-Alarme</h2>
-            <p class="admin-help-text">Automatisch protokollierte Verstöße gegen die Server-Tempo-/Kampfwerte-Grenze (idle_player_state) - reine Beobachtung, blendet NIEMANDEN automatisch aus der öffentlichen Bestenliste aus. Erst ein Klick auf "Account dauerhaft ausblenden" trägt den Namen in die manuelle Liste unten ein. "Als geprüft markieren" räumt nur diese Liste hier auf (falscher Alarm), ohne den Eintrag zu löschen. Voraussetzung: sql/20260730-idle-player-state-anticheat-guard.sql + sql/20260809-anticheat-guard-independent-fields.sql + sql/20260811-anticheat-guard-absolute-ceiling.sql + sql/20260811-leaderboard-hide-decouple-from-flags.sql müssen ausgeführt sein.</p>
-            <button class="edit-btn" type="button" id="anticheatFlagsRefreshBtn" style="margin-bottom:1rem;">Aktualisieren</button>
-            <div class="feedback-list" id="anticheatFlagsList"></div>
-          </div>
+          <!-- 30.11.2026: Anti-Cheat-Alarme und Bestenlisten-Ausblendung gehoerten
+               zum Idle-Dorf (offline, Tabellen geloescht). -->
 
+          <!-- 30.11.2026: vorher auf der (entfernten) Idle-Dorf-Seite, Reiter "Spieler-Reset". -->
           <div class="admin-section">
-            <h2>🙈 Manuell von der Bestenliste ausgeblendet</h2>
-            <p class="admin-help-text">Die EINZIGE Stelle, die tatsächlich entscheidet, wer auf der öffentlichen Bestenliste fehlt (seit 11.08.2026, siehe oben) - egal ob für einen bereits bekannten Altfall von Hand eingetragen oder per "Account dauerhaft ausblenden"-Knopf bei einem geprüften Alarm. Der Account funktioniert normal weiter, taucht nur nicht mehr in der öffentlichen Bestenliste auf.</p>
-            <div class="form-grid form-grid-3">
-              <div><label for="leaderboardHideName">Minecraft-Name</label><input type="text" id="leaderboardHideName" placeholder="z. B. SkyTiger"></div>
-              <div style="grid-column:span 2;"><label for="leaderboardHideReason">Grund (nur intern sichtbar)</label><input type="text" id="leaderboardHideReason" placeholder="z. B. Level 846473, gemeldet 09.08."></div>
+            <h2>Passwort zur&uuml;cksetzen</h2>
+            <p class="admin-help-text">Spieler-Konten haben keine echte E-Mail dahinter, ein normaler "Passwort vergessen"-Link ist deshalb nicht m&ouml;glich. Hier kannst du stattdessen direkt ein neues Passwort setzen - funktioniert mit dem aktuellen Namen des Spielers <strong>oder</strong> jedem fr&uuml;heren Namen (falls er sich schon mal umbenannt hat).</p>
+            <div class="form-grid form-grid-2">
+              <div><label for="playerPwResetName">Ingame-Name (aktuell oder fr&uuml;her)</label><input type="text" id="playerPwResetName" placeholder="z. B. TestSpieler"></div>
+              <div>
+                <label for="playerPwResetNew">Neues Passwort</label>
+                <div class="auth-password-row">
+                  <input type="password" id="playerPwResetNew" placeholder="Mind. 6 Zeichen">
+                  <button type="button" class="auth-password-toggle" id="playerPwResetToggle" aria-label="Passwort anzeigen">&#128065;</button>
+                </div>
+              </div>
             </div>
-            <button class="btn btn-primary" type="button" id="leaderboardHideAddBtn" style="margin-bottom:1rem;">Ausblenden</button>
-            <div class="feedback-list" id="leaderboardHiddenList"></div>
+            <button class="btn" id="playerPwResetRun" type="button" style="border-color:#ef4444; color:#ef4444;">Passwort setzen</button>
+            <p class="admin-help-text" id="playerPwResetStatus"></p>
           </div>
         </section>
 
@@ -1314,22 +1285,6 @@
   <!-- Redesign Phase 2a (17.07.): siehe index.html fuer die Begruendung der
        festen Ladereihenfolge (bkmp-idle-state.js zuerst, bkmp-idle-
        bootstrap.js zuletzt vor mapart.js). -->
-  <script src="js/core/bkmp-idle-state.js?v=20261004-p0"></script>
-  <script src="js/systems/bkmp-achievements.js?v=20260717-p2cfoundation"></script>
-  <script src="js/core/bkmp-combat-math.js?v=20260801-guildlvlcap1"></script>
-  <script src="js/systems/bkmp-dungeon.js?v=20261004-p0"></script>
-  <script src="js/systems/bkmp-breeding.js?v=20261005-eggbulk1"></script>
-  <script src="js/systems/bkmp-guild.js?v=20261004-p6"></script>
-  <script src="js/systems/bkmp-runes.js?v=20261004-p10"></script>
-  <script src="js/systems/bkmp-raid.js?v=20261002-perfdeeplink1"></script>
-  <script src="js/systems/bkmp-tower.js?v=20261003-chronik1"></script>
-  <script src="js/systems/bkmp-prestige.js?v=20261004-skillqol1"></script>
-  <script src="js/systems/bkmp-arena.js?v=20261003-chronik1"></script>
-  <script src="js/systems/bkmp-meister.js?v=20261004-imgweight1"></script>
-  <script src="js/systems/bkmp-skilltree.js?v=20261004-skillqol2"></script>
-  <script src="js/systems/bkmp-cosmetics.js?v=20260804-skinpreview2"></script>
-  <script src="js/systems/bkmp-events.js?v=20261003-chronik1"></script>
-  <script src="js/ui/bkmp-hud.js?v=20261003-chronik1"></script>
   <script src="js/systems/bkmp-leaderboard.js?v=20260717-p2cfoundation"></script>
   <script src="js/ui/bkmp-ui-components.js?v=20260731-guildtechtreev3"></script>
   <!-- Feedback-/Status-Board Stufe 1 (20.07.2026) - speist hier nur die
@@ -1338,10 +1293,7 @@
   <!-- Oeffentliches Changelog (26.07.2026) - speist hier das Admin-Formular
        (#changelogAdminForm), siehe js/ui/bkmp-changelog.js. -->
   <script src="js/ui/bkmp-changelog.js?v=20260726-changelog1"></script>
-  <script src="idledorf.js?v=20261004-skillqol1"></script>
-  <script src="js/core/bkmp-idle-bootstrap.js?v=20260717-p2afoundation"></script>
   <script src="mapart.js?v=20260717-kartenfirmen1"></script>
-  <script src="js/admin/bkmp-admin-events.js?v=20261005-eventstats1"></script>
   <script src="js/admin/bkmp-tageszaehler-import-core.js?v=20261019-tzausgaben1"></script>
   <script src="js/admin/bkmp-tageszaehler-import.js?v=20261019-tzausgaben1"></script>
   <script>
@@ -1640,7 +1592,7 @@
         if (page === 'cardcatalog') refreshCardCatalogFromSupabase();
         if (page === 'cardsubmissions') refreshCardSubmissionsFromSupabase();
         if (page === 'feedback') refreshFeedbackList();
-        if (page === 'playermgmt') { refreshPlayerMgmtList(); refreshAnticheatFlagsList(); refreshLeaderboardHiddenList(); }
+        if (page === 'playermgmt') { refreshPlayerMgmtList(); }
         if (page === 'plushies') { bkmpRefreshPlushieDefinitionsAdmin(); refreshPlushieCodesList(); }
         if (page === 'polls') refreshPollsAdmin();
         if (page === 'idledorf') refreshIdleDorfAdmin();
@@ -3052,15 +3004,8 @@ function bkmpAdminPromptTextModal({ titleText, labelText, confirmText, placehold
         `-- Erzeugt am ${new Date().toLocaleString('de-DE')} im Admin-Panel (Spieler-Verwaltung)`,
         '',
         `delete from public.wish_votes where auth_user_id = '${uid}';`,
-        `delete from public.raid_participants where auth_user_id = '${uid}';`,
-        `delete from public.raid_player_stats where auth_user_id = '${uid}';`,
-        `delete from public.idle_event_dragon_state where auth_user_id = '${uid}' or name_key = '${nameKey}';`,
         `delete from public.user_plushies where name_key = '${nameKey}';`,
-        `delete from public.idle_prestige_state where name_key = '${nameKey}';`,
-        `delete from public.idle_player_runes where auth_user_id = '${uid}';`,
-        `delete from public.idle_dungeon_results where name_key = '${nameKey}';`,
         `delete from public.poll_votes where auth_user_id = '${uid}';`,
-        `delete from public.idle_player_state where auth_user_id = '${uid}';`,
         `delete from public.player_stats where auth_user_id = '${uid}';`,
         `delete from auth.users where id = '${uid}';`,
         ''

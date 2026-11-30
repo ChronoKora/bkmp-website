@@ -111,6 +111,13 @@ module.exports = async function handler(req, res) {
     const plushieId = codeRow.plushie_id;
     const skinId = codeRow.skin_id;
 
+    // 30.11.2026: Idle-Dorf offline, idle_player_village_skins existiert nicht
+    // mehr. Dorf-Skin-Codes VOR dem Beanspruchen abweisen, sonst waere der
+    // Code verbraucht, ohne dass etwas freigeschaltet wird.
+    if (rewardKind === 'village_skin') {
+      return send(res, 410, { error: 'village_offline', rewardKind, skinId });
+    }
+
     // 2) Schon im Besitz? Dann Code NICHT verbrauchen, nur freundlich melden.
     //    Zwei unterschiedliche Ownership-Tabellen je nach reward_kind - siehe
     //    Datei-Kopf-Kommentar. idle_player_village_skins ist an auth_user_id
