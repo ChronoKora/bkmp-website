@@ -3695,12 +3695,19 @@ function bkmpMapPlayerStatsFromSupabase(row) {
 
 const BKMP_PLAYER_STATS_COLUMNS = 'display_name, minutes_spent, achievements_unlocked, eggs_found, days_visited, flags, panel_opens, active_title, active_cosmetic, bonk_count, active_plushie, achievement_unlocks, last_name_change_at, updated_at';
 
+/* Egress-Sparen (02.12.2026): Rangliste, Spielerprofil und Admin-Besucherseite
+   brauchen weder achievement_unlocks (Erfolgs-Zeitstempel, ~1,1 MB fuer alle
+   Spieler) noch flags/panel_opens/last_name_change_at. Gemessen: 1.246 KB ->
+   153 KB pro Aufruf. Die vollen Spalten laedt nur noch loadPlayerStatsByName
+   fuer den eigenen Spieler (Zusammenfuehren der eigenen Erfolge). */
+const BKMP_LEADERBOARD_COLUMNS = 'display_name, minutes_spent, achievements_unlocked, eggs_found, days_visited, active_title, active_cosmetic, bonk_count, active_plushie, updated_at';
+
 async function loadLeaderboardStats() {
   const client = bkmpGetSupabaseClient();
   if (!client) return null;
   const { data, error } = await client
     .from('player_stats')
-    .select(BKMP_PLAYER_STATS_COLUMNS);
+    .select(BKMP_LEADERBOARD_COLUMNS);
   if (error) throw error;
   return (data || []).map(bkmpMapPlayerStatsFromSupabase);
 }

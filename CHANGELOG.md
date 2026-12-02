@@ -11,6 +11,11 @@ Automatisch von Claude Code gepflegt: **nach jeder Code-/SQL-Änderung kommt hie
 
 ---
 
+## 2026-12-02 (Datenverkehr sparen für Supabase Free)
+- [Änderung] Rangliste/Spielerprofil/Admin-Besucherseite laden `player_stats` ohne `achievement_unlocks`, `flags`, `panel_opens`, `last_name_change_at` (neue Konstante `BKMP_LEADERBOARD_COLUMNS`): gemessen 1.246 KB → 180 KB pro Aufruf. Eigene Daten weiter voll über `loadPlayerStatsByName`. — `supabase.js` — 🟡 lokal
+- [Änderung] Sicherheits-Nachladen der Website (`refreshVisibleData`) alle 30 statt 10 Minuten (lud jedes Mal u. a. Kartenkatalog ~430 KB + alle Einnahmen neu). — `js/core/bkmp-site.js` — 🟡 lokal
+- Anlass: nach dem Offline-Gang ~160 MB Egress/Tag ≈ 4,8 GB/Monat, Free-Grenze 5 GB. Test: `drachendorf-offline.spec.js` „Rangliste lädt ohne achievement_unlocks“. Cache-Busting `?v=20261202-egress1` (supabase.js in index/admin, bkmp-site.js).
+
 ## 2026-11-30 (Idle Drachen Dorf vom Netz genommen)
 - [Neu] **Erfolge/Titel des Spiels als Archiv** statt zu verschwinden: `js/ui/bkmp-drachendorf-archiv.js` (200 Erfolge + 176 Titel, aus dem letzten Spiel-Stand ausgelesen). Kategorie „🐉 Drachendorf (Archiv)“: erreichte normal mit Datum + Bereichs-Stempel, nicht erreichte ausgegraut („Nicht mehr erreichbar“), zählen nicht zur Gesamtzahl. Freischaltungen kommen aus `player_stats.achievement_unlocks` (13.104 Spiel-Freischaltungen, bleiben in der DB). Spiel-Titel wählbar, wenn der verknüpfte Erfolg da ist oder man ihn gerade trägt. — `js/core/bkmp-site.js`, `css/bkmp-drachendorf-abschied.css`, `index.html` — 🟢 live (Deploy 21f1b50, 30.11.)
 - [Änderung] **Das Idle-Dorf ist offline** (Entscheidung des Inhabers: Supabase kostete ~30 $/Monat, davon 336 MB DB nur Runen, ~12 Spieler/Tag; Ziel Supabase Free). Spiel-Knopf, alle Spiel-Fenster und 35 Spiel-Skripte aus `index.html` entfernt (`js/systems/bkmp-leaderboard.js` bleibt, liefert `bkmpUiMedal` für die Website-Rangliste). Der Spiel-Code selbst (`idledorf.js`, `js/systems/*` …) bleibt im Repo, wird nur nicht mehr geladen. `/app` und `?app=idledorf` zeigen die normale Seite (kein Lade-Bildschirm, kein eigenes Manifest). — `index.html`, `app.html`, `idle-stream-mini.html` (nur noch Hinweis für OBS) — 🟢 live (Deploy 21f1b50, 30.11.)

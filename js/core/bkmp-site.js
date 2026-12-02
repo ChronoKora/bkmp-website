@@ -1458,7 +1458,10 @@
     // modus/Netzwerkwechsel still haengen bleibt. 90s war fuer einen reinen
     // Fallback deutlich zu aggressiv (voller Reload ALLER 10 Tabellen bei
     // jedem einzelnen Intervall-Tick, auch ohne jede Aenderung).
-    window.setInterval(refreshVisibleData, 600000); // alle 10 Minuten
+    // 02.12.2026 (Egress-Sparen): 10 -> 30 Minuten. Jeder Tick laedt u. a.
+    // Kartenkatalog (~430 KB) und alle Einnahmen (~190 KB) komplett neu, auch
+    // ohne Aenderung - echte Aenderungen kommen ohnehin per Realtime.
+    window.setInterval(refreshVisibleData, 1800000); // alle 30 Minuten
 
     // window focus UND document visibilitychange feuern beim Zurueckwechseln
     // in den Tab praktisch immer gemeinsam - vorher loeste das zwei volle

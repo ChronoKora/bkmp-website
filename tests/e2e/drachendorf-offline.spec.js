@@ -86,6 +86,25 @@ test.describe('Drachendorf offline', () => {
     expect(errors).toEqual([]);
   });
 
+  /* Egress-Sparen (02.12.2026): die Rangliste laedt alle Spieler, aber ohne
+     die grossen Erfolgs-Zeitstempel (achievement_unlocks) und ohne flags. */
+  test('Rangliste laedt ohne achievement_unlocks', async ({ page, qaBaseURL }) => {
+    const selects = [];
+    page.on('request', req => {
+      const u = new URL(req.url());
+      if (u.pathname.endsWith('/rest/v1/player_stats') && req.method() === 'GET') selects.push(u.searchParams.get('select') || '');
+    });
+    await page.goto(qaBaseURL + '/');
+    await expect.poll(() => selects.some(s => s.includes('bonk_count')), { timeout: 15000 }).toBe(true);
+    const leaderboard = selects.filter(s => s.includes('bonk_count') && !s.includes('last_name_change_at'));
+    expect(leaderboard.length).toBeGreaterThan(0);
+    leaderboard.forEach(s => {
+      expect(s).not.toContain('achievement_unlocks');
+      expect(s).not.toContain('flags');
+      expect(s).toContain('days_visited');
+    });
+  });
+
   /* Archiv: gespeicherte Spiel-Erfolge bleiben sichtbar, der Rest ist
      ausgegraut und zaehlt nicht zur Gesamtzahl; ein getragener Spiel-Titel
      ohne eigenen Erfolg bleibt erhalten. */
