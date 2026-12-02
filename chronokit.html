@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChronoKit</title>
-<meta name="description" content="ChronoKit – die Fabric-Mod für OPSUCHT: Preise im Tooltip, Job-Anzeige, Quests mit Sternen-Laden, Mimis und Tierfreunde, Gokart-Rennen mit bis zu 16 Fahrern, Cosmetics und Outfits, über 70 Emotes, Bauplan in 3D, Map-Art-Werkstatt, die BK-Kartendatenbank, 58 Shows, HUD-Editor, Inventar im HUD, eigenes Fadenkreuz, Adventskalender und Streaming-Modus. Alles in einem Menü.">
+<meta name="description" content="ChronoKit – die Fabric-Mod für OPSUCHT: Preise im Tooltip, Job-Anzeige, Quests mit Sternen-Laden, Mimis und Tierfreunde, Gokart-Rennen mit bis zu 16 Fahrern, Cosmetics, Outfits und der Glutdrache zum Reiten, über 70 Emotes, Bauplan in 3D, Map-Art-Werkstatt, die BK-Kartendatenbank, 58 Shows, HUD-Editor, Inventar im HUD, eigenes Fadenkreuz, Adventskalender und Streaming-Modus. Alles in einem Menü.">
 <meta property="og:title" content="ChronoKit – deine Mod für OPSUCHT">
 <meta property="og:description" content="Preise, Jobs, Quests, Mimis, Tierfreunde, Gokart-Rennen, Cosmetics, Emotes, Bauplan in 3D, Map-Art, BK-Karten, HUD-Editor und 58 Shows. Für Minecraft 1.21.11 mit Fabric oder LabyMod.">
 <meta property="og:type" content="website">
@@ -345,6 +345,7 @@
             <li><b>Jobschatz-Zähler</b>: wie weit bis zum nächsten Schatz</li>
             <li><b>Erz-Ertrag</b>: was das Abbauen pro Stunde wirklich bringt</li>
             <li><b>Holzbündel</b> und <b>Jobitem des Tages</b> direkt in der Anzeige, das Jobitem beim Job, der es sammelt</li>
+            <li><b>Jeder Job für sich</b>: eigene Uhr, Geld, XP pro Stunde und Level-up. Wechselst du vom Bauen ins Mining, zieht der alte Job die Werte nicht mehr runter</li>
             <li>Kurze Erznamen (T-Diamant, T-Lapis), damit das Fenster schmal bleibt</li>
             <li><b>Nur, was du willst</b>: jede Zeile einzeln abschaltbar, die Größe von 50 bis 200 %</li>
           </ul>
@@ -363,7 +364,7 @@
             <li>Bis zu <b>16 × 16 Karten</b>, gebaut ab Höhe 66 bis höchstens 194, „Alle Blöcke“ nimmt Wolle statt Teppich</li>
             <li><b>In Karten teilen</b>: eine Datei pro Karte, jede mit eigenem Rand aus Bruchstein, so baust du jede Karte für sich</li>
             <li>Speichern, wohin du willst, auch in neue Ordner</li>
-            <li><b>Kartenvorschau beim Bauen</b> (mit Litematica): nur dein Plan und dein Fortschritt. Offene Felder als Ausmal-Skizze, eine goldene Kante, wo du gerade sprühst, fertige Reihen blitzen kurz auf, und dein Pfeil zeigt, wo du stehst</li>
+            <li><b>Kartenvorschau beim Bauen</b> (mit Litematica): nur dein Plan und dein Fortschritt. Offene Felder als Ausmal-Skizze, und dein Pfeil zeigt, wo du stehst</li>
           </ul>
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/mapart-teile.jpg" alt="Map-Art-Werkstatt: ein Mimi-Garten auf 2 mal 2 Karten aus Teppich, darunter Stütz- und Linienblock Bruchstein und In Karten teilen eingeschaltet, eine Datei pro Karte, jede mit eigener Linie" width="1188" height="643" loading="lazy"></div></div>
@@ -406,7 +407,7 @@
           <p>Tanzen, Memes, Gesten, Tiere, Chillen, Sitzen, Unterwegs, Sport &amp; Magie: Halt <b>B</b> und das Emote-Rad geht auf. Wer ChronoKit hat und auf deinem CityBuild steht, sieht dich tanzen.</p>
           <ul>
             <li><b>Sitzen mit Möbel</b>: Gamerstuhl, Thron, Sitzsack, Liegestuhl mit Sonnenschirm, Lagerfeuer oder einfach auf dem Boden. Das Möbel rollt von hinten unter dich, du sitzt richtig drauf</li>
-            <li><b>Unterwegs</b>: Besenflug, Teppichflug, Steckenpferd und neu <b>Hoverboard</b>, <b>Jetpack</b> und <b>Wolkenritt</b>. Du läufst ganz normal weiter, es sieht nur nach Fliegen aus</li>
+            <li><b>Unterwegs</b>: Besenflug, Teppichflug, Steckenpferd, Hoverboard, Jetpack, Wolkenritt und neu das <b>Krokodil-Motorrad</b>. Du läufst ganz normal weiter, es sieht nur nach Fliegen oder Fahren aus</li>
             <li><b>Gesten</b>: Winken, Klatschen, Verbeugen, Salutieren, Facepalm, Jubeln, Weinen und mehr, dazu Salto, Rad, Zombie und Luftgitarre</li>
             <li>Alle Emotes bewegen sich <b>lockerer</b>: Der Oberkörper beugt sich mit, das Gewicht wandert von Bein zu Bein</li>
             <li>Was der Server dir aufsetzt, etwa Flügel oder ein Rucksack, <b>geht mit</b>. Ein Jetpack in der Nebenhand bleibt am Rücken</li>
@@ -554,13 +555,12 @@
           <h3>24 Türchen bis Weihnachten</h3>
           <p>Ab dem 1. Dezember öffnest du im ChronoKit-Menü jeden Tag ein Türchen. Ein Päckchen schwebt am Fallschirm herein, springt auf, und das Geschenk gehört dir für immer. Nur Optik, kein Vorteil.</p>
           <ul>
-            <li><b>Cosmetics:</b> Weihnachtsmütze, Nordlicht-Set, Weihnachtsmann, Lichterketten-Flügel, Rentiergeweih, Weihnachtspulli und an Türchen 24 das große <b>Aurora-Set</b></li>
-            <li><b>7 Winter-Emotes</b> wie Schneeballwurf, Kakao trinken und Schlittenfahrt, dazu <b>7 Advent-Mimis</b></li>
-            <li>Türchen 25: die <b>goldenen Aurora-Schwingen</b> und das Abzeichen „Adventskind 2026“</li>
+            <li><b>Was drin ist, verraten wir nicht</b> 🤫 Nur so viel: Cosmetics, Emotes und Mimis</li>
+            <li>Hinter Türchen 24 wartet etwas ganz Großes, und wer durchhält, bekommt am 25. noch eine Überraschung</li>
             <li>Verpasst? Bis zum 26.12. holst du mit <b>3 Jokern</b> nach. Alle Cosmetics gibt es auch in <b>deinen eigenen Farben</b></li>
           </ul>
         </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/adventskalender.jpg" alt="Links die Adventskalender-Seite im ChronoKit-Menü: ein verschneites Haus mit 24 Türchen, die geöffneten zeigen ihr Geschenk, Türchen 24 ist ausgewählt, darunter das goldene Türchen 25. Rechts das Aurora-Set mit riesigen Eisschwingen voller Polarlicht, Kristallkrone und Aurora-Aura mit Schneestern am Boden" width="1188" height="414" loading="lazy"></div></div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/adventskalender-zu.jpg" alt="Die Adventskalender-Seite im ChronoKit-Menü am 1. Dezember: oben ein verschlossenes grünes Päckchen mit Fragezeichen und der Knopf Türchen öffnen, darunter ein verschneites Holzhaus mit Kranz und 24 geschlossenen Türchen, Türchen 1 leuchtet, unten das goldene Türchen 25" width="1188" height="809" loading="lazy"></div></div>
       </div>
       <div class="row flip" id="inventar-hud" style="margin-top:48px">
         <div class="text">
@@ -589,6 +589,34 @@
           </ul>
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/mapart-transparent.jpg" alt="Die Map-Art-Werkstatt mit dem eingeschalteten Schalter Transparent unter Bauweise 3D. Rechts die Vorschau einer runden Uhr mit Stern und Funkeln, der freie Hintergrund als Schachbrett, darunter 1 × 1 Karte, 93 Blöcke hoch, 20 Farben, 45 % frei" width="1188" height="640" loading="lazy"></div></div>
+      </div>
+      <div class="row flip" id="slot-sperre" style="margin-top:48px">
+        <div class="text">
+          <p class="label">Neu · Slot-Sperre</p>
+          <h3>Was du sperrst, bleibt, wo es ist.</h3>
+          <p>Halt <b>Alt</b> und klick auf einen Platz in deinem Inventar: Ein kleines Schloss zeigt, dass er gesperrt ist. Was dort liegt, wirfst du nicht mehr aus Versehen weg und schiebst es nicht mehr hin und her.</p>
+          <ul>
+            <li>Gesperrt gegen <b>Q</b>, Klicks, Shift-Klick, Zifferntasten, Ziehen und Doppelklick, auch wenn ein anderer Mod das Inventar sortiert</li>
+            <li><b>Benutzen geht weiter</b>: Blöcke setzen, essen, mit dem Werkzeug arbeiten</li>
+            <li>Für Hotbar, Inventar, Rüstung und Zweithand. Das Schloss siehst du auch in der Hotbar</li>
+            <li>Bleibt nach Neustart und Serverwechsel. An- und ausschalten unter <b>Einstellungen → Eingaben &amp; Schutz</b> oder per Schnellschalter</li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/slot-sperre.jpg" alt="Das Inventar mit Diamantrüstung. Schwert, Spitzhacke, Enderperlen, eine Shulkerkiste, ein goldener Apfel und das Totem in der Zweithand tragen ein kleines goldenes Schloss und sind leicht warm getönt. Darüber die Zeile Slot-Sperre: Slot gesperrt · Alt + Klick gibt ihn frei, unten die Hotbar, auch dort mit Schlössern" width="1188" height="813" loading="lazy"></div></div>
+      </div>
+      <div class="row" id="krokodil-motorrad" style="margin-top:48px">
+        <div class="text">
+          <p class="label">Neu · Emote Krokodil-Motorrad</p>
+          <h3>Ein Krokodil auf zwei Rädern.</h3>
+          <p>Unter <b>Emotes → Unterwegs</b> steigst du auf das Krokodil-Motorrad. Lauf einfach los: Die Räder drehen sich mit deinem Tempo, in Kurven legt es sich zur Seite. Wer ChronoKit hat, sieht dich fahren.</p>
+          <ul>
+            <li>Das <b>Maul schnappt</b>, der <b>Schwanz schwingt</b>, aus dem Doppelauspuff kommen Wölkchen</li>
+            <li>Im Stand lehnt es auf dem <b>Ständer</b>. Beim Auf- und Absteigen gibt es eine Staubwolke</li>
+            <li><b>Eigene Farben</b> für Panzer, Bauch, Zacken, Maul und Metall, dazu fünf Vorlagen: Sumpf, Gold, Nacht, Lava und Eis</li>
+            <li>Andere mit ChronoKit sehen <b>deine Farben</b></li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/krokodil-motorrad.jpg" alt="Menüseite Emotes, Reiter Unterwegs: Das Krokodil-Motorrad ist gewählt. Rechts groß der Spieler auf dem grünen Krokodil mit offenem Maul, Zackenreihe und grauen Rädern, unten links die Farbwahl mit den Vorlagen Sumpf, Gold, Nacht, Lava und Eis, den Bereichen Panzer, Bauch, Zacken, Maul &amp; Zähne und Metall, Farbfeldern und Reglern" width="1188" height="644" loading="lazy"></div></div>
       </div>
     </div>
   </section>
@@ -968,6 +996,21 @@
           </ul>
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/eiskrieger-maid.jpg" alt="Links der Eiskrieger von vorne und hinten: marineblaue Rüstung mit Silberkanten, Kristallkrone mit leuchtenden Eiskristallen und der lange Eisumhang mit Kristallfächer und Eisrunen. Rechts die Maid von vorne und hinten: schwarzes Kleid mit weißer Rüschenschürze, Rüschen-Haarband und großer Schleife" width="1188" height="432" loading="lazy"></div></div>
+      </div>
+
+      <div class="row" id="glutdrache">
+        <div class="text">
+          <p class="label">Neu · Reittier im Sternen-Laden</p>
+          <h3>Der Glutdrache trägt dich.</h3>
+          <p>Das erste Reittier: ein großer schwarz-roter Drache mit glühenden Flügeln. Leg ihn in der Garderobe unter <b>Reittier</b> an, dann sitzt du im Sattel, wohin du auch gehst. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
+          <ul>
+            <li>Er <b>läuft, springt, fliegt und landet</b> mit dir: Flügel auf beim Abheben, ausgefahrene Beine und Einfedern bei der Landung</li>
+            <li>Beim Kommen und Gehen eine <b>Staubwolke</b> mit Funken, im Wasser verschwindet er in Dampf</li>
+            <li><b>Fünf Vorlagen</b>: Glut, Frost, Smaragd, Schatten und Gold, dazu <b>eigene Farben</b> in 14 Bereichen</li>
+            <li><b>Legendär</b> im Sternen-Laden. Reittiere anderer kannst du unter <b>Cosmetics → Anzeige &amp; Teilen</b> ausblenden</li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/glutdrache.jpg" alt="Links ein Spieler im Sattel des stehenden Glutdrachen: dunkelgrauer Schuppenpanzer mit roten Platten, helle Hörner, bernsteinfarbene Augen und angelegte Flügel. Rechts derselbe Drache in der Luft mit ausgebreiteten Flügeln, die Flughaut leuchtend rot" width="1188" height="432" loading="lazy"></div></div>
       </div>
     </div>
   </section>
