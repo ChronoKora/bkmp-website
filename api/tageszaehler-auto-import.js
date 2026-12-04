@@ -113,26 +113,26 @@ async function importOnce(env, file) {
     });
   }
   const days = plan.days.map(d => {
-    const notes = [];
-    let check = false;
+    // je Grund eine kurze Zeile mit den betroffenen Kategorien (passt in eine Zeile im Spiel)
+    const by = { hand: [], deleted: [], custom: [], customKnown: [], older: [] };
     d.lines.concat(d.expenseLines).forEach(l => {
       const name = l.categoryName || l.label || l.categoryId;
       if (l.needsChoice) {
-        check = true;
-        notes.push(name + (l.kind === 'deleted' ? ': auf der Website gelöscht, bleibt gelöscht'
-          : ': schon von Hand eingetragen, nicht gebucht'));
+        by[l.kind === 'deleted' ? 'deleted' : 'hand'].push(name);
       } else if (l.kind === 'older') {
-        notes.push(name + ': neuere Revision schon auf der Website');
+        by.older.push(name);
       }
       if (!l.expense && l.website === 'Custom' && l.action !== 'skip' && l.kind !== 'remove') {
-        if (!assigned.has(l.categoryId)) {
-          check = true;
-          notes.push(name + ': noch keine Website-Kategorie, als „Custom“ gebucht');
-        } else {
-          notes.push(name + ' als „Custom“ gebucht');
-        }
+        by[assigned.has(l.categoryId) ? 'customKnown' : 'custom'].push(name);
       }
     });
+    const notes = [];
+    if (by.hand.length) notes.push('Schon von Hand eingetragen, nicht gebucht: ' + by.hand.join(', '));
+    if (by.deleted.length) notes.push('Auf der Website gelöscht, bleibt gelöscht: ' + by.deleted.join(', '));
+    if (by.custom.length) notes.push('Ohne Website-Kategorie (als „Custom“ gebucht): ' + by.custom.join(', '));
+    if (by.customKnown.length) notes.push('Als „Custom“ gebucht: ' + by.customKnown.join(', '));
+    if (by.older.length) notes.push('Neuere Revision schon auf der Website: ' + by.older.join(', '));
+    const check = by.hand.length + by.deleted.length + by.custom.length > 0;
     return { date: d.date, status: check ? 'pruefen' : 'gebucht', note: notes.join(' · ').slice(0, 300) };
   });
   return { days, result };

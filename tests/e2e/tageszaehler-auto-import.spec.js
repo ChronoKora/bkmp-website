@@ -179,7 +179,7 @@ test.describe('Endpunkt api/tageszaehler-auto-import.js', () => {
     const r = await callApi(db, file(day('2026-12-02', '20261204-004000-000-cccccc', 'c'.repeat(64), 247500, 0)));
     expect(r.status).toBe(200);
     expect(r.body.days[0].status).toBe('pruefen');
-    expect(r.body.days[0].note).toMatch(/von Hand/);
+    expect(r.body.days[0].note).toBe('Schon von Hand eingetragen, nicht gebucht: Bücher');
     // nur die von Hand erfasste steht da, nichts doppelt
     expect((await h.incomes(db, '2026-12-02')).map(i => [i.amount, i.note])).toEqual([['1000.00', 'von Hand']]);
   });
@@ -209,7 +209,7 @@ test.describe('Endpunkt api/tageszaehler-auto-import.js', () => {
     bows.summeCent += 49500;
     const r2 = await callApi(db, file(bows));
     expect(r2.body.days[0].status).toBe('pruefen');
-    expect(r2.body.days[0].note).toMatch(/Bögen: noch keine Website-Kategorie/);
+    expect(r2.body.days[0].note).toBe('Ohne Website-Kategorie (als „Custom“ gebucht): Bögen');
     expect((await h.incomes(db, '2026-12-02')).map(i => i.category).sort()).toEqual(['Bücher', 'Custom']);
   });
 });
