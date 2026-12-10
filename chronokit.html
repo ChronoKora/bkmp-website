@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChronoKit</title>
-<meta name="description" content="ChronoKit – die Fabric-Mod für OPSUCHT: Preise im Tooltip, Job-Anzeige, Quests mit Sternen-Laden, Mimis und Tierfreunde, Gokart-Rennen mit bis zu 16 Fahrern, Cosmetics, Outfits, Glutdrache und Kristall-Kitsune zum Reiten, über 70 Emotes, Bauplan in 3D, Map-Art-Werkstatt, die BK-Kartendatenbank, 59 Shows, HUD-Editor, Inventar im HUD, eigenes Fadenkreuz, Adventskalender und Streaming-Modus. Alles in einem Menü.">
+<meta name="description" content="ChronoKit – die Fabric-Mod für OPSUCHT: Preise im Tooltip, Fernsicht, Job-Anzeige, Quests mit Sternen-Laden, Mimis und Tierfreunde, Gokart-Rennen mit bis zu 16 Fahrern, Cosmetics, Outfits, Glutdrache und Kristall-Kitsune zum Reiten, Glasur- und Wandler-Set, über 70 Emotes, Bauplan in 3D, Map-Art-Werkstatt, die BK-Kartendatenbank, 59 Shows, HUD-Editor, Inventar im HUD, eigenes Fadenkreuz, Adventskalender und Streaming-Modus. Alles in einem Menü.">
 <meta property="og:title" content="ChronoKit – deine Mod für OPSUCHT">
 <meta property="og:description" content="Preise, Jobs, Quests, Mimis, Tierfreunde, Gokart-Rennen, Cosmetics, Emotes, Bauplan in 3D, Map-Art, BK-Karten, HUD-Editor und 59 Shows. Für Minecraft 1.21.11 mit Fabric oder LabyMod.">
 <meta property="og:type" content="website">
@@ -633,6 +633,33 @@
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/weihnachtskisten.jpg" alt="Links mit Weihnachtskisten: die Doppelkiste grün mit Tannen und die einzelne Kiste rot mit goldenem Band, auch in der Hand und in der Hotbar. Rechts ausgeschaltet: dieselben Kisten wieder aus Holz, daneben unverändert die Endertruhe" width="1188" height="432" loading="lazy"></div></div>
       </div>
+      <div class="row" id="fernsicht" style="margin-top:48px">
+        <div class="text">
+          <p class="label">Neu · Für alle</p>
+          <h3>Weiter sehen, als der Server schickt.</h3>
+          <p>Die <b>Fernsicht</b> merkt sich die Landschaft, an der du schon warst, und zeigt sie hinter der Sichtweite des Servers weiter an. Berge, Küsten und deine Bauten bleiben am Horizont stehen. Einschalten unter <b>Einstellungen → Fernsicht</b>.</p>
+          <ul>
+            <li>Drei <b>Stufen</b>: Sparsam, Ausgewogen und Weit. Wer mag, stellt Weite, Speicher, Festplatte und Ladetempo einzeln ein</li>
+            <li>Zeigt genau an, was der Server schickt, was die Fernsicht dazulegt und was du insgesamt siehst, auf Wunsch auch im HUD</li>
+            <li><b>Sparsam</b> gebaut: nur die Oberfläche, keine Kisten oder Schilder, mit Notbremse, wenn der Speicher knapp wird. Mit Sodium geht sie noch weiter</li>
+            <li>Räumt selbst auf: Farmwelten jeden Freitag um 16 Uhr, wenn OPSUCHT sie neu macht, und Gegenden, in denen du lange nicht warst</li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/fernsicht.jpg" alt="Die Einstellungen der Fernsicht im ChronoKit-Menü: Schalter Fernsicht an, darunter die Zeile Server schickt 16 Chunks, Fernsicht plus 16, du siehst 32 Chunks, ungefähr 512 Blöcke, die Stufen Sparsam, Ausgewogen und Weit, Anzeige im HUD, Alles selbst einstellen und unter Aufräumen Farmwelten jeden Freitag leeren und Unbesucht löschen nach zwei Wochen" width="1188" height="648" loading="lazy"></div></div>
+      </div>
+      <div class="row flip" id="befehls-schutz" style="margin-top:48px">
+        <div class="text">
+          <p class="label">Neu · Befehls-Schutz</p>
+          <h3>Vertippt? Geht nicht in den Chat.</h3>
+          <p>Schnell getippt und statt <b>/sell</b> steht <b>7SELL</b> im Chat? ChronoKit hält solche Zeilen an, bevor sie rausgehen.</p>
+          <ul>
+            <li>Erkennt eine <b>7</b> statt dem Schrägstrich, wie bei 7SELL oder 7PAY, und bei wenigen Befehlen wie SELL auch ganz ohne Schrägstrich</li>
+            <li>Ein Klick auf <b>[Als Befehl senden]</b> schickt sie richtig, <b>[Trotzdem senden]</b> doch als Text</li>
+            <li>Abschaltbar in den Einstellungen unter <b>Chat</b></li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/befehls-schutz.jpg" alt="Eine Chatzeile von ChronoKit: Das sah wie ein Befehl aus: /pay Kora 100 – nicht gesendet, dazu die Knöpfe Als Befehl senden und Trotzdem senden" width="1188" height="82" loading="lazy"></div></div>
+      </div>
     </div>
   </section>
 
@@ -1107,6 +1134,36 @@
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/himmelswal.jpg" alt="Links der Himmelswal bei Tag von der Seite: ein dunkelblauer Buckelwal mit türkisem Sternband, goldenen Sternen und Diadem, oben ein Sattel mit Reiter, Wimpel und Laterne, daneben leuchtende Fische. Rechts derselbe Wal bei Nacht, Sternband und Laternen leuchten" width="1188" height="432" loading="lazy"></div></div>
       </div>
+
+      <div class="row flip" id="glasur-set">
+        <div class="text">
+          <p class="label">Neu · Set im Sternen-Laden</p>
+          <h3>Das Glasur-Set. Zum Anbeißen.</h3>
+          <p>Zehn süße Teile und zwei Emotes, alles im Sternen-Laden und in eigenen Farben. Nur Optik, kein Vorteil.</p>
+          <ul>
+            <li><b>Kopf</b>: Glasurkrone mit Kirschen, Cupcake-Haube mit brennender Kerze, schwebender Donut-Heiligenschein und wackelnde Gummibär-Ohren</li>
+            <li><b>Rücken</b>: Waffelflügel und durchscheinende Bonbonglas-Flügel, dazu der Macaron-Begleiter auf deiner Schulter</li>
+            <li><b>Effekte</b>: Streusel-Regen, Zuckerwatte-Wolke im Flug und eine Glasurspur beim Laufen</li>
+            <li><b>Emotes</b>: Kerzen auspusten mit Torte und Streusel-Konfetti, und der Gummibär-Ritt</li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/glasur-set.jpg" alt="Drei Bilder: links eine Figur mit rosa Glasurkrone, Kirschen und einem lächelnden Macaron auf der Schulter; in der Mitte von hinten die bunten Bonbonglas-Flügel und ein schwebender Donut über dem Kopf; rechts eine Figur, die auf einem großen roten Gummibären reitet" width="1188" height="432" loading="lazy"></div></div>
+      </div>
+
+      <div class="row" id="wandler-set">
+        <div class="text">
+          <p class="label">Neu · Set im Sternen-Laden</p>
+          <h3>Das Wandler-Set. Aus dir wird ein Auto. Fast.</h3>
+          <p>Mit dem Emote <b>Verwandlung</b> klappen rote Teile aus Armen und Rücken, ein Sportwagen setzt sich zusammen, und dann steht da eine Rostlaube. Wie sie endet, ist jedes Mal eine Überraschung.</p>
+          <ul>
+            <li><b>Emotes</b>: Verwandlung, Rostlauben-Fahrt und Boxenstopp</li>
+            <li><b>Teile</b>: Kühlergrill-Helm mit Scheinwerfern, Spiegel-Ohren mit Antenne, Rad-Schultern, Türflügel, Auspuff-Jetpack, Mini-Auto-Begleiter und Wackeldackel</li>
+            <li><b>Effekte</b>: Reifenspur, Funkenflug und Tacho-Ring</li>
+            <li>Alles im <b>Sternen-Laden</b>, mit Lacken von Rennrot bis Rostlaube und eigenen Farben</li>
+          </ul>
+        </div>
+        <div class="media"><div class="shot"><img src="/assets/chronokit/wandler-set.jpg" alt="Drei Bilder: links eine Figur mit rotem Kühlergrill-Helm, gelben Scheinwerfer-Augen und roten Rädern auf den Schultern; in der Mitte die mintgrüne Rostlaube mit Rostflecken, Koffer auf dem Dach und schiefer grauer Tür; rechts von hinten das rote Auspuff-Jetpack mit zwei Chromrohren" width="1188" height="432" loading="lazy"></div></div>
+      </div>
     </div>
   </section>
 
@@ -1248,7 +1305,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 ChronoKora · ChronoKit</span>
+    <span>© 2026 ChronoKora · ChronoKit · Alle Rechte vorbehalten · <a href="/chronokit/erlaubnis">Lizenz &amp; Erlaubnis prüfen</a></span>
     <span>Kein offizielles Produkt von OPSUCHT oder Mojang.</span>
   </div>
 </footer>
