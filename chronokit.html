@@ -99,7 +99,13 @@
   .btn-ghost { border-color: var(--line); color: var(--text); background: var(--panel); }
   .btn-ghost:hover { background: var(--panel-2); }
   nav .btn { padding: 9px 14px; font-size: 14px; }
-  @media (max-width: 1100px) { nav a:not(.btn) { display: none; } }
+  @media (max-width: 1100px) { nav a:not(.btn):not(.herz) { display: none; } }
+  nav .herz {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: #ff8a8a;
+    transition: transform .15s, background .15s, color .15s;
+  }
+  nav .herz:hover { color: var(--red); background: var(--panel-2); transform: translateY(-1px); }
 
   /* ---- hero ---- */
   .hero {
@@ -380,7 +386,7 @@
       <a href="#animationen">Animationen</a>
       <a href="#installieren">Installieren</a>
       <a href="https://discord.gg/WGuDqz7x96" target="_blank" rel="noopener">Discord</a>
-      <a href="#unterstuetzen">Unterstützen</a>
+      <a class="herz" href="#unterstuetzen" aria-label="ChronoKit unterstützen" title="ChronoKit unterstützen"><svg viewBox="0 0 7 6" width="16" height="14" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></svg></a>
       <a class="btn btn-main" href="https://chronokit-mimis.vercel.app/download/ChronoKit.jar">Download</a>
     </nav>
   </div>
