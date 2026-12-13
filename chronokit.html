@@ -99,7 +99,7 @@
   .btn-ghost { border-color: var(--line); color: var(--text); background: var(--panel); }
   .btn-ghost:hover { background: var(--panel-2); }
   nav .btn { padding: 9px 14px; font-size: 14px; }
-  @media (max-width: 760px) { nav a:not(.btn) { display: none; } }
+  @media (max-width: 1100px) { nav a:not(.btn) { display: none; } }
 
   /* ---- hero ---- */
   .hero {
@@ -142,15 +142,15 @@
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .row + .row { margin-top: 88px; }
   .row.flip .text { order: 2; }
-  .row .text > * + * { margin-top: 14px; }
-  .row .text p { color: var(--muted); }
-  .row ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
-  .row li { position: relative; padding-left: 22px; }
-  .row li::before {
+  .row .text > * + *, .detail .text > * + * { margin-top: 14px; }
+  .row .text p, .detail .text p:not(.label) { color: var(--muted); }
+  .row ul, .detail ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
+  .row li, .detail li { position: relative; padding-left: 22px; }
+  .row li::before, .detail li::before {
     content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px;
     background: var(--cyan); box-shadow: 2px 2px 0 var(--cyan-deep);
   }
-  .row li b { font-weight: 600; }
+  .row li b, .detail li b { font-weight: 600; }
   .row .text, .row .media { min-width: 0; }
   @media (max-width: 860px) {
     .row { grid-template-columns: 1fr; gap: 28px; }
@@ -188,7 +188,7 @@
     background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
   }
   .items li::before { display: none; }
-  .row .items li { padding-left: 10px; }
+  .row .items li, .detail .items li { padding-left: 10px; }
   .note { font-size: 14px; color: var(--muted); }
 
   /* small cards */
@@ -208,6 +208,120 @@
   @media (max-width: 620px) {
     .cards { grid-template-columns: 1fr; }
     .card.wide { grid-column: auto; grid-template-columns: 1fr; }
+  }
+
+  /* ---- tiles: one card per feature; the whole text opens in a window ---- */
+  section[id], .tiles { scroll-margin-top: 70px; }
+  .tiles-kopf {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px 20px; margin: 72px 0 22px;
+  }
+  .row + .tiles, .gallery + .tiles { margin-top: 48px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile {
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .tile:hover { transform: translateY(-2px); border-color: var(--cyan-deep); background: var(--panel-2); }
+  .tile:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .tile .media { order: -1; min-width: 0; }
+  .tile .shot { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .tile .shot + .shot { display: none; }
+  .tile .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .tile .text { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; min-width: 0; }
+  .tile h3 { font-size: 19px; }
+  .tile .text > p:not(.label) {
+    color: var(--muted); font-size: 15px; overflow: hidden;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+  }
+  .tile .text > p:not(.label) ~ * { display: none; }
+  .tile .text::after {
+    content: "Mehr lesen →"; margin-top: auto; padding-top: 4px;
+    font: 500 13px/1 var(--pixel); letter-spacing: .06em; color: var(--cyan);
+  }
+  .tile.weg, .tile.zu { display: none; }
+  .mehr-zeigen { display: flex; justify-content: center; margin-top: 22px; }
+  .mehr-zeigen[hidden] { display: none; }
+  .filter { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter button, .mehr-zeigen button {
+    font: 500 14px/1 var(--sans); color: var(--muted); cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px;
+  }
+  .filter button:hover { color: var(--text); }
+  .filter button[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: #04212a; }
+  .mehr-zeigen button { color: var(--text); padding: 12px 20px; border-radius: 8px; }
+  .mehr-zeigen button:hover { background: var(--panel-2); }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .tiles-kopf { margin-top: 56px; }
+    .tiles { grid-template-columns: 1fr; gap: 10px; }
+    .tile { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
+    .tile .media, .tile .shot { height: 100%; }
+    .tile .shot img { height: 100%; aspect-ratio: auto; }
+    .tile .text { padding: 12px 14px; gap: 6px; }
+    .tile h3 { font-size: 17px; }
+    .tile .text > p:not(.label) { font-size: 14px; -webkit-line-clamp: 2; line-clamp: 2; }
+    .tile .text::after { display: none; }
+  }
+
+  /* the window with everything about one tile */
+  .detail {
+    width: min(920px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); color: var(--text);
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .8); overflow: auto; overscroll-behavior: contain;
+  }
+  .detail::backdrop { background: rgba(4, 9, 13, .78); backdrop-filter: blur(4px); }
+  .detail-kopf { position: sticky; top: 0; height: 0; display: flex; justify-content: flex-end; z-index: 2; }
+  .detail-zu {
+    margin: 12px 12px 0 0; width: 42px; height: 42px; flex: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text);
+    font: 700 24px/1 var(--pixel);
+  }
+  .detail-zu:hover { background: var(--panel-2); }
+  .detail-inhalt { padding: 22px 28px 30px; }
+  .detail .media { display: grid; gap: 12px; margin-bottom: 24px; }
+  .detail .shot { max-width: none; box-shadow: none; }
+  .detail h3 { font-size: clamp(22px, 3vw, 28px); padding-right: 40px; }
+  html:has(.detail[open]) { overflow: hidden; }
+  @media (max-width: 600px) {
+    .detail { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+    .detail-inhalt { padding: 16px 18px 28px; }
+  }
+
+  /* the strip "Neu in ChronoKit": the newest tiles, built from data-neu */
+  .neu { padding-block: 52px 60px; border-bottom: 1px solid var(--line); }
+  .neu-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .neu-pfeile { display: flex; gap: 8px; }
+  .neu-pfeile button {
+    width: 42px; height: 42px; cursor: pointer; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel); color: var(--text); font: 700 22px/1 var(--pixel);
+  }
+  .neu-pfeile button:disabled { opacity: .35; cursor: default; }
+  .neu-band {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .neu-band::-webkit-scrollbar { display: none; }
+  .neu-karte {
+    scroll-snap-align: start; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+    text-decoration: none; color: var(--text); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, background .15s;
+  }
+  .neu-karte:hover { border-color: var(--cyan-deep); background: var(--panel-2); }
+  .neu-bild { position: relative; }
+  .neu-bild img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .neu-version {
+    position: absolute; left: 10px; top: 10px; padding: 5px 7px; border-radius: 5px;
+    font: 700 12px/1 var(--pixel); letter-spacing: .06em; background: var(--gold); color: #2a1d00;
+  }
+  .neu-text { padding: 12px 14px 14px; display: grid; gap: 7px; }
+  .neu-text h3 { font-size: 17px; }
+  @media (max-width: 900px) { .neu-band { grid-auto-columns: calc((100% - 32px) / 3); } }
+  @media (max-width: 600px) {
+    .neu { padding-block: 44px 48px; }
+    .neu-band { grid-auto-columns: 74%; gap: 12px; }
+    .neu-pfeile { display: none; }
   }
 
   /* install */
@@ -241,6 +355,13 @@
   }
   .final img { width: 72px; margin: 0 auto 18px; }
   .final p { color: var(--muted); margin: 14px auto 28px; max-width: 52ch; }
+  .support {
+    margin-top: 18px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px;
+    background: var(--panel); display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px; text-align: left;
+  }
+  .support h3 { margin: 0 0 4px; font-size: 17px; }
+  .support p { color: var(--muted); margin: 0; max-width: 62ch; font-size: 14px; }
   footer { padding-block: 34px 40px; color: var(--muted); font-size: 13px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 </style>
@@ -255,15 +376,29 @@
       <a href="#funktionen">Funktionen</a>
       <a href="#gokart">Gokart</a>
       <a href="#mimis">Mimis</a>
+      <a href="#cosmetics">Cosmetics</a>
       <a href="#animationen">Animationen</a>
       <a href="#installieren">Installieren</a>
       <a href="https://discord.gg/WGuDqz7x96" target="_blank" rel="noopener">Discord</a>
+      <a href="#unterstuetzen">Unterstützen</a>
       <a class="btn btn-main" href="https://chronokit-mimis.vercel.app/download/ChronoKit.jar">Download</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+  <!--
+    NEUE FUNKTION ZUM RELEASE (die Seite wird dadurch nicht länger):
+    1. Eine Kachel <article class="tile" id="…" data-neu="X.Y.Z"> in das passende Raster setzen,
+       an die Stelle mit dem Kommentar „Neue Kacheln hier“ (Funktionen, Gokart, Mimis, Cosmetics,
+       Animationen). Bei Cosmetics dazu data-kat: reittier, set, kostuem, kopf, aura oder farben.
+    2. Aufbau wie die anderen Kacheln: .text (Label, h3, EIN kurzer Satz, danach die Liste)
+       und .media (Bild aus der Öffentlich-Edition, 1188 px breit). Die Kachel zeigt Bild,
+       Titel und den ersten Satz; ein Klick öffnet alles im Fenster.
+    3. Der Streifen „Neu in ChronoKit“ zeigt die 10 neuesten Kacheln nach data-neu von selbst.
+       Im Raster sind je zwei Reihen zu sehen, der Rest hinter „Alle … zeigen“.
+    Keine neuen langen .row-Abschnitte mehr anlegen.
+  -->
   <div class="hero">
     <div class="wrap">
       <div>
@@ -288,6 +423,22 @@
       <div class="stat"><b>1</b><span>Taste für alles: <code>P</code></span></div>
     </div>
   </div>
+
+  <section class="neu" id="neu" hidden>
+    <div class="wrap">
+      <div class="neu-kopf">
+        <div>
+          <p class="label">Neu in ChronoKit</p>
+          <h2 style="margin-top:12px">Das kam zuletzt dazu</h2>
+        </div>
+        <div class="neu-pfeile">
+          <button type="button" data-schritt="-1" aria-label="Zurück">‹</button>
+          <button type="button" data-schritt="1" aria-label="Weiter">›</button>
+        </div>
+      </div>
+      <div class="neu-band"></div>
+    </div>
+  </section>
 
   <section id="funktionen">
     <div class="wrap">
@@ -370,398 +521,391 @@
         <div class="media"><div class="shot"><img src="/assets/chronokit/mapart-teile.jpg" alt="Map-Art-Werkstatt: ein Mimi-Garten auf 2 mal 2 Karten aus Teppich, darunter Stütz- und Linienblock Bruchstein und In Karten teilen eingeschaltet, eine Datei pro Karte, jede mit eigener Linie" width="1188" height="643" loading="lazy"></div></div>
       </div>
 
-      <div class="row flip" id="bk-karten">
-        <div class="text">
-          <p class="label">BK-Kartendatenbank</p>
-          <h3>Jede Karte auf OPSUCHT. Ein Klick zum Shop.</h3>
-          <p>Die Kartendatenbank von BKInvestment steckt direkt im Menü: über 700 Map-Art-Karten mit Bild, Preis und Shop. „Zum Shop“ bringt dich hin, auch von einem anderen CB aus.</p>
-          <ul>
-            <li>Suche und Filter nach <b>CB</b>, <b>Kategorie</b>, <b>Beliebtheit</b> und <b>Preis</b></li>
-            <li><b>Partner-Shops</b> mit Favoriten und Hinfahren</li>
-            <li>Eigene Karten und Shops <b>einreichen</b>: aus der Hand, von der Wand oder als Bilddatei</li>
-            <li>Im Tooltip zeigt eine Map-Art, wo es die Karte zu kaufen gibt</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/bk-karten.jpg" alt="BK-Kartendatenbank im ChronoKit-Menü: 708 Karten mit Bild, Filter nach CB, Sortierung und Kategorie" width="1188" height="640" loading="lazy"></div></div>
+      <div class="tiles-kopf"><h3>Noch mehr Funktionen</h3><p class="note">Ein Klick auf eine Kachel zeigt alles dazu.</p></div>
+      <div class="tiles" data-raster="funktionen">
+        <article class="tile" id="bk-karten">
+          <div class="text">
+            <p class="label">BK-Kartendatenbank</p>
+            <h3>Jede Karte auf OPSUCHT. Ein Klick zum Shop.</h3>
+            <p>Die Kartendatenbank von BKInvestment steckt direkt im Menü: über 700 Map-Art-Karten mit Bild, Preis und Shop. „Zum Shop“ bringt dich hin, auch von einem anderen CB aus.</p>
+            <ul>
+              <li>Suche und Filter nach <b>CB</b>, <b>Kategorie</b>, <b>Beliebtheit</b> und <b>Preis</b></li>
+              <li><b>Partner-Shops</b> mit Favoriten und Hinfahren</li>
+              <li>Eigene Karten und Shops <b>einreichen</b>: aus der Hand, von der Wand oder als Bilddatei</li>
+              <li>Im Tooltip zeigt eine Map-Art, wo es die Karte zu kaufen gibt</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/bk-karten.jpg" alt="BK-Kartendatenbank im ChronoKit-Menü: 708 Karten mit Bild, Filter nach CB, Sortierung und Kategorie" width="1188" height="640" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="emotes">
+          <div class="text">
+            <p class="label">Emotes</p>
+            <h3>Über 70 Emotes. Jetzt auch zum Mitmachen.</h3>
+            <p>Tanzen, Memes, Gesten, Tiere, Chillen, Sitzen, Unterwegs, Sport &amp; Magie: Halt <b>B</b> und das Emote-Rad geht auf. Wer ChronoKit hat und auf deinem CityBuild steht, sieht dich tanzen.</p>
+            <ul>
+              <li><b>Sitzen mit Möbel</b>: Gamerstuhl, Thron, Sitzsack, Liegestuhl mit Sonnenschirm, Lagerfeuer oder einfach auf dem Boden. Das Möbel rollt von hinten unter dich, du sitzt richtig drauf</li>
+              <li><b>Unterwegs</b>: Besenflug, Teppichflug, Steckenpferd, Hoverboard, Jetpack, Wolkenritt und neu das <b>Krokodil-Motorrad</b>. Du läufst ganz normal weiter, es sieht nur nach Fliegen oder Fahren aus</li>
+              <li><b>Gesten</b>: Winken, Klatschen, Verbeugen, Salutieren, Facepalm, Jubeln, Weinen und mehr, dazu Salto, Rad, Zombie und Luftgitarre</li>
+              <li>Alle Emotes bewegen sich <b>lockerer</b>: Der Oberkörper beugt sich mit, das Gewicht wandert von Bein zu Bein</li>
+              <li>Was der Server dir aufsetzt, etwa Flügel oder ein Rucksack, <b>geht mit</b>. Ein Jetpack in der Nebenhand bleibt am Rücken</li>
+              <li>Erste Seite des Rads: deine <b>Favoriten</b>, danach eine Seite je Kategorie. Mit F5 siehst du dich selbst</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/emotes-unterwegs.jpg" alt="Menüseite Emotes, Reiter Unterwegs: Besenflug, Teppichflug, Steckenpferd, Hoverboard, Jetpack und Wolkenritt als Bilder mit dem eigenen Skin, oben groß das Hoverboard" width="1188" height="641" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="quests-sternenladen">
+          <div class="text">
+            <p class="label">Quests &amp; Sternen-Laden</p>
+            <h3>Jeden Tag Aufgaben. Für jede gibt es Sterne.</h3>
+            <p>Unter <b>Quests</b> warten jeden Tag drei und jede Woche drei Aufgaben, die dich bei deinen /a-Erfolgen auf OPSUCHT voranbringen. Dafür gibt es Kora-Sterne, und im Sternen-Laden wird daraus etwas Schönes.</p>
+            <ul>
+              <li><b>Serien-Bonus</b>: Schaffst du alle drei an einem Tag, gibt es Extra-Sterne, mit jedem Tag in Folge mehr</li>
+              <li><b>Sternentruhe</b>: über 230 Belohnungen nach Seltenheit, die Chancen stehen offen dran. Doppelte geben Sterne zurück. Auf den Wunschzettel kommt je Seltenheit ein Wunsch, der in seiner Seltenheit dreifach zählt</li>
+              <li><b>Was drin ist</b>: die Sets Bass (reagiert auf deine Musik), Sprayer mit eigenem Kürzel, Pixel, Glibber, Streamer, Sternbild und Abenteurer, dazu Mitmach-Emotes, Mimi-Plätze bis 100, neue Mimi-Arten, Namensstile mit Verläufen in Bewegung und die Spielerkarte, Liedschriften, Kart-Karosserien und Menü-Themen</li>
+              <li><b>Quest-Ei</b>: wächst mit jeder geschafften Quest, bis eines von sieben Wesen schlüpft. Die sieben sind jetzt runder und niedlicher, und einmal darfst du dein Wesen neu schlüpfen lassen</li>
+              <li><b>/a-Belohnungen</b>: Ist ein /a-Bereich fertig, schaltet er passende Teile frei</li>
+              <li><b>Abgleich mit /a</b>: Aufgaben für /a-Erfolge, die du schon hast, tauscht ChronoKit gegen offene aus</li>
+              <li><b>Nie für echtes Geld</b>: Sterne gibt es nur für Quests, alles ist nur Optik</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/quests-sternenladen.jpg" alt="Links die Quest-Seite Heute: Setze 5.000 Blöcke, Baue 6 Diamanterz ab (abgeholt) und Sammle 400 XP mit Fortschrittsbalken, darunter die Serie von 4 Tagen. Rechts der Sternen-Laden: Die Sternentruhe ist offen, darüber steht die Figur mit den legendären Sternbildschwingen" width="1188" height="550" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="hud-editor">
+          <div class="text">
+            <p class="label">HUD-Editor &amp; Streaming-Modus</p>
+            <h3>Dein Bildschirm, deine Ordnung</h3>
+            <p>Der HUD-Editor sitzt direkt in der Seitenleiste des Menüs. Ein Klick, und du stellst alle ChronoKit-Anzeigen so hin, wie es dir passt.</p>
+            <ul>
+              <li><b>Frei verschieben</b>: jede Anzeige mit der Maus dahin ziehen, wo sie hingehört</li>
+              <li><b>Größer oder kleiner</b>: an jedem Rand und jeder Ecke ziehen</li>
+              <li><b>Hilfslinien</b> zum Einrasten, damit alles sauber in einer Reihe steht</li>
+              <li>Jede Anzeige <b>einzeln an und aus</b>, <b>Zurücksetzen</b> mit einem Klick</li>
+              <li><b>HUD-Hintergrund</b>: Die Anzeigen stehen auf einer Fläche, wie dunkel, stellst du unter <b>Einstellungen → Aussehen</b> ein. Meldungen haben einen eigenen Platz, <b>Hinweise</b>: Dort stapeln sie sich, du verschiebst ihn wie jede Anzeige, und mit <b>Aus</b> kommen keine Meldungen mehr</li>
+              <li><b>Streaming-Modus</b>: <code>F6</code> oder der Schalter in der Seitenleiste blendet ChronoKit komplett aus, etwa für Aufnahmen und Streams. Was sichtbar bleiben soll, hakst du selbst an</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/hud-editor.jpg" alt="HUD-Editor: die Anzeige Shardkurse wird gerade gezogen, mit Griffen an allen Rändern und Ecken; zwei goldene Hilfslinien rasten sie an der Oberkante und am Rand der Job-Anzeige ein. Dazu Random Teleport, Liedzeile, Musik-Ecke und Bauplan 3D, Chat und Hotbar sind als freie Bereiche markiert" width="1188" height="668" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="bauplan-3d">
+          <div class="text">
+            <p class="label">Bauplan in 3D</p>
+            <h3>Dein Bauplan als 3D-Bild</h3>
+            <p>Platzier einen Bauplan mit Litematica, und ChronoKit zeigt ihn unter Baupläne › Aktueller Bau als drehbares 3D-Bild: was schon steht, was noch fehlt und was falsch gesetzt ist.</p>
+            <ul>
+              <li><b>Drehen, schieben, zoomen</b> mit der Maus, Ebene für Ebene ansehen</li>
+              <li><b>Blockfarben</b>: so sieht der fertige Bau aus. Fehlendes als helles Glas, Gebautes in echter Farbe, Falsches rot</li>
+              <li><b>Klick auf einen Block</b>: was dorthin gehört und ob er steht, mit Finden, Markieren und Markt</li>
+              <li><b>Vorschau unten rechts</b> beim Bauen, die auch nur die Ebene zeigt, die Litematica gerade zeigt</li>
+              <li>Auch für <b>sehr große Baupläne</b> mit über einer Million Blöcken</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/bauplan-3d.jpg" alt="Baupläne › Aktueller Bau: ein Haus als 3D-Bild in Blockfarben, Sockel und Holzwände gebaut, Dach und Rest als helles Glas mit blauen Kanten, falsche Fenster rot; rechts der angeklickte Block Glas mit „falsch · da steht Eichenholzbretter“ und den Knöpfen Finden, Markieren und Markt" width="1188" height="642" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="fernsicht" data-neu="2.0.86">
+          <div class="text">
+            <p class="label">Fernsicht</p>
+            <h3>Weiter sehen, als der Server schickt.</h3>
+            <p>Die <b>Fernsicht</b> merkt sich die Landschaft, an der du schon warst, und zeigt sie hinter der Sichtweite des Servers weiter an. Berge, Küsten und deine Bauten bleiben am Horizont stehen. Einschalten unter <b>Einstellungen → Fernsicht</b>.</p>
+            <ul>
+              <li>Drei <b>Stufen</b>: Sparsam, Ausgewogen und Weit. Wer mag, stellt Weite, Speicher, Festplatte und Ladetempo einzeln ein</li>
+              <li>Zeigt genau an, was der Server schickt, was die Fernsicht dazulegt und was du insgesamt siehst, auf Wunsch auch im HUD</li>
+              <li><b>Sparsam</b> gebaut: nur die Oberfläche, keine Kisten oder Schilder, mit Notbremse, wenn der Speicher knapp wird. Mit Sodium geht sie noch weiter</li>
+              <li>Räumt selbst auf: Farmwelten jeden Freitag um 16 Uhr, wenn OPSUCHT sie neu macht, und Gegenden, in denen du lange nicht warst</li>
+              <li>Hast du schon <b>Bobby</b>? Dann bleibt die Fernsicht aus, und ChronoKit sagt dir einmal Bescheid, damit nicht beide doppelt speichern</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/fernsicht.jpg" alt="Die Einstellungen der Fernsicht im ChronoKit-Menü: Schalter Fernsicht an, darunter die Zeile Server schickt 16 Chunks, Fernsicht plus 16, du siehst 32 Chunks, ungefähr 512 Blöcke, die Stufen Sparsam, Ausgewogen und Weit, Anzeige im HUD, Alles selbst einstellen und unter Aufräumen Farmwelten jeden Freitag leeren und Unbesucht löschen nach zwei Wochen" width="1188" height="648" loading="lazy"></div></div>
+        </article>
+        <!-- Neue Kacheln hier -->
+        <article class="tile" id="leihcenter-erkennung" data-neu="2.0.93">
+          <div class="text">
+            <p class="label">OP-LeihCenter</p>
+            <h3>Gleicher Name, richtiges Item.</h3>
+            <p>Manche Items hat das LeihCenter mehrmals unter fast gleichem Namen, etwa die <b>Tunnelgräber Schaufel</b> mit und ohne Behutsamkeit oder die Timber Axt mit einem und mit drei Sternen. ChronoKit erkennt jetzt am Item selbst, welches es ist: an Verzauberungen und Lore.</p>
+            <ul>
+              <li>Der genaue Eintrag steht mit grünem <b>✔</b> im Tooltip des Fasses</li>
+              <li>Die Frage „Welches hast du genommen?“ fällt weg, beim Ausleihen wie beim Zurücklegen</li>
+              <li>Die Aufsicht des LeihCenters zeigt ChronoKit jedes dieser Items einmal, danach gilt es für alle Spieler</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/leihcenter-erkennung.jpg" alt="Ein Fass im LeihCenter mit zwei Tunnelgräber Schaufeln. Der Tooltip der ersten zeigt ihre Verzauberungen und Lore, darunter die Zeile LeihCenter Tunnelgräber Schaufel(Ori) mit grünem Haken und 2 von 2 frei" width="815" height="335" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="opshards-redcoins" data-neu="2.0.92">
+          <div class="text">
+            <p class="label">Jobstatistik</p>
+            <h3>Deine OPShards und Redcoins. Und dein bester Lohn.</h3>
+            <p>Die Jobstatistik zeigt jetzt auch, wie viele OPShards und Redcoins du hast und woher sie kommen.</p>
+            <ul>
+              <li><b>Kontostand</b> von OPShards und Redcoins, auf Wunsch auch im HUD</li>
+              <li><b>Eingänge und Ausgänge</b> Tag für Tag und nach Quelle: Ankauf, Quests, Spezialisierung, Angeln, Shardhändler</li>
+              <li><b>Lohn-Rekorde</b>: dein höchster Lohn je Job und aller Zeiten, dazu eine Liste der letzten Löhne</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/opshards-redcoins.jpg" alt="Jobstatistik, Reiter OPShards: Kontostand 141.945,62, Eingang +38.024, Ausgang -7.500, Saldo; darunter ein Balkendiagramm der Woche mit der Linie des Kontostands und die Eingänge nach Quelle: Ankauf, Sonstiges, Quests, Spezialisierung, Angeln" width="1188" height="656" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="inventar-knoepfe" data-neu="2.0.91">
+          <div class="text">
+            <p class="label">Inventar-Knöpfe</p>
+            <h3>Deine Knöpfe, dein Platz.</h3>
+            <p>Die ChronoKit-Knöpfe im Inventar ordnest du jetzt <b>frei an</b>. Rechtsklick auf einen Knopf, dann ziehst du jeden einzeln dahin, wo du ihn haben willst: über, unter oder neben das Inventar, auch gemischt.</p>
+            <ul>
+              <li>Ein <b>Raster</b> mit festen Punkten: Die Knöpfe rasten ein und stehen symmetrisch zur Mitte</li>
+              <li>Aussehen wahlweise als <b>Kasten</b>, <b>einzeln</b> oder <b>nur als Symbole</b></li>
+              <li>Passt bei jeder GUI-Größe. Ist ein Platz belegt, etwa vom Rezeptbuch, rückt der Knopf zum nächsten freien Punkt</li>
+              <li><b>Standard</b> holt die alte Leiste zurück. Alles auch unter <b>Einstellungen → Inventar-Knöpfe</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/inventar-knoepfe.jpg" alt="Das Inventar mit offenem Rezeptbuch im Modus Knöpfe anordnen: im Fenster der Hinweis Ziehen – rastet ein und die Knöpfe Aussehen: Kasten, Raster: an, Standard, Abbrechen und Fertig; ringsum die Punkte des Rasters mit goldener Mittellinie, darunter die Leiste mit fünf Knöpfen als Kasten" width="1040" height="520" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="kistenwert" data-neu="2.0.87">
+          <div class="text">
+            <p class="label">Kistenwert</p>
+            <h3>Was ist in dieser Kiste wie viel wert?</h3>
+            <p>Der <b>Kistenwert</b> zeigt jetzt neben der Kiste eine Liste: jedes Item mit Anzahl und Wert, nicht nur die Summe. Ein Klick auf den Balken klappt sie auf, „–“ wieder zu.</p>
+            <ul>
+              <li>Sortieren nach <b>Wert, Name oder Menge</b>, Beträge kurz (1,5k) oder ganz</li>
+              <li>Reiter für die <b>Kiste</b> und dein <b>Inventar</b>, lange Listen mit Seiten und Mausrad</li>
+              <li>Zeigst du auf eine Zeile, werden ihre Plätze in der Kiste <b>gold umrandet</b>, darunter Stückpreis und was in Shulkerkisten steckt</li>
+              <li>Einschalten unter <b>Einstellungen → Tooltips &amp; Werte</b>: „Kisten- und Shulkerwert“ und „Kistenwert als Liste“</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/kistenwert.jpg" alt="Eine geöffnete Truhe, links daneben die Liste Kistenwert: Gesamt 68.627 Dollar, darunter je Item Anzahl und Wert, oben Netheritbarren mal 3 für 25,2k; die Zeile Diamant mal 176 ist gezeigt, ihre drei Plätze in der Truhe sind gold umrandet, der Tooltip sagt 176 Stück, je 55,2 Dollar, zusammen 9.715 Dollar; unten Sortierung Wert, Kurzform 1,5k und Seite 1 von 3" width="1066" height="532" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="tagesankauf" data-neu="2.0.87">
+          <div class="text">
+            <p class="label">Tagesankauf</p>
+            <h3>Was wollen die Händler heute?</h3>
+            <p>Das <b>Tagesankauf-HUD</b> zeigt dir, was der Jäger (<b>/hunter</b>), der Farmer (<b>/farmer</b>) und der Händler (<b>/merchant</b>) heute annehmen, wie viel du schon abgegeben hast und wie viel noch geht.</p>
+            <ul>
+              <li>Ein Balken je Händler: <b>abgegeben, noch frei</b> und wie viele der Items du gerade <b>im Inventar</b> hast</li>
+              <li>Wer für heute voll ist, verschwindet, das Fenster wird kleiner. Dazu die <b>Crops des Tages</b> mit Restzeit und deine offenen <b>Tages- und Wochenaufgaben</b> aus <b>/quests</b></li>
+              <li>Jeden Teil kannst du in den Einstellungen einzeln ausblenden</li>
+              <li>Das Item des Händlers steht sonst nirgends: Wer <b>/merchant</b> als Erster öffnet, teilt es mit allen ChronoKit-Spielern</li>
+              <li>ChronoKit liest nur den Chat und Fenster, die du selbst öffnest, und klickt nie etwas für dich</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/tagesankauf.jpg" alt="Das Tagesankauf-Fenster im HUD: Jäger mit Magmacreme und Schleimball, 1.240 von 2.500 abgegeben; Farmer mit Roter Pilz und Brot, 600 von 2.500; Händler mit Glas zu 0,5 Shards, 2.112 von 2.500; darunter Crops Rote Bete mit doppeltem Geld" width="1112" height="688" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="kistentracker" data-neu="2.0.87">
+          <div class="text">
+            <p class="label">Kisten-Gedächtnis</p>
+            <h3>Wo ist mein Diamant?</h3>
+            <p>Das <b>Kisten-Gedächtnis</b> merkt sich, was in deinen Kisten liegt, sobald du eine öffnest und wieder schließt. Danach findest du jedes Item mit einer Suche, auch wenn dein Lager das reinste Chaos ist. Im Menü unter <b>Kisten</b> oder im Chat mit <b>/chronokit kiste Diamant</b>.</p>
+            <ul>
+              <li>Drei Ansichten: <b>Liste</b>, <b>Aufgeklappt</b> mit dem echten Inhalt jeder Kiste als Raster, und <b>Alle Items</b> zusammengezählt</li>
+              <li>Treffer mit <b>Menge und Entfernung</b>, die nächsten Kisten <b>leuchten</b> kräftig auf, mit Lichtsäule und in deiner Farbe, auf Wunsch auch durch Wände</li>
+              <li>Findet auch Verzauberungen und Namen, z. B. „Schärfe V“ oder deine Gamechanger-Spitzhacke, mit ihrem eigenen Aussehen, und was in Shulkerkisten in der Kiste liegt</li>
+              <li>Übersicht aller gemerkten Kisten, nach Ort sortiert, mit Inhalts-Vorschau; Shops und OPSUCHTs Kauf-Fenster zählen nicht als deine Kisten</li>
+              <li><b>Sparsam</b> gebaut: jede Welt und jeder CityBuild für sich, kleine Dateien, Lesen und Schreiben im Hintergrund. Auch mit 10.000 Kisten flüssig</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/kistentracker.jpg" alt="Die Seite Kisten-Gedächtnis in der Ansicht Aufgeklappt: oben die Knöpfe Liste, Aufgeklappt und Alle Items; die Truhe Erze ist als Raster mit Diamanten, Eisen- und Goldbarren, Redstone, Lapis und Smaragd zu sehen, darunter die Doppeltruhe Holz voller Stämme, jeweils mit Ort, Plätzen und wann zuletzt gesehen" width="1188" height="642" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="leihcenter" data-neu="2.0.87">
+          <div class="text">
+            <p class="label">OP-LeihCenter</p>
+            <h3>Ausleihen, ohne das Spiel zu verlassen.</h3>
+            <p>Das OP-LeihCenter verleiht über 470 Items für zwei Stunden: Bohrer, Multitools, Angeln, Schwerter und mehr. Unter <b>LeihCenter</b> siehst du in ChronoKit, was gerade frei ist, und leihst es mit einem Klick aus.</p>
+            <ul>
+              <li>Alle Items mit <b>Suche</b>, Kategorien und Groß/Mini, Favoriten mit Stern, deine <b>Sets</b> mit einem Klick</li>
+              <li><b>Erinnerung</b> 30, 15 und 5 Minuten vor dem Ende, im Chat und groß oben. Die Restzeit steht im HUD</li>
+              <li>Gerade vergeben? <b>„Erinnern“</b> drücken: ChronoKit sagt Bescheid, sobald es wieder frei ist</li>
+              <li><b>Kisten-Automatik</b>: Aus dem Fass im LeihCenter genommen = ausgeliehen, zurückgelegt = zurückgegeben</li>
+              <li>Solange du etwas geliehen hast, ist die <b>Bruch-Sperre</b> fest an: kein Leihitem geht kaputt</li>
+              <li>Zugang: ein Abo beim LeihCenter, dann auf op-leihcenter.de ChronoKit freigeben. Ohne Abo siehst du die Liste und wie du hineinkommst</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/leihcenter.jpg" alt="Menüseite LeihCenter: oben die Suche und die Filter Groß, Mini und Nur frei, darunter Kacheln mit Items wie Bögen, jede mit Bestand und dem Knopf Ausleihen; ein vergebenes Item trägt den lila Knopf Erinnern" width="1188" height="685" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="befehls-schutz" data-neu="2.0.86">
+          <div class="text">
+            <p class="label">Befehls-Schutz</p>
+            <h3>Vertippt? Geht nicht in den Chat.</h3>
+            <p>Schnell getippt und statt <b>/sell</b> steht <b>7SELL</b> im Chat? ChronoKit hält solche Zeilen an, bevor sie rausgehen.</p>
+            <ul>
+              <li>Erkennt eine <b>7</b> statt dem Schrägstrich, wie bei 7SELL oder 7PAY, und bei wenigen Befehlen wie SELL auch ganz ohne Schrägstrich</li>
+              <li>Ein Klick auf <b>[Als Befehl senden]</b> schickt sie richtig, <b>[Trotzdem senden]</b> doch als Text</li>
+              <li>Abschaltbar in den Einstellungen unter <b>Chat</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/befehls-schutz.jpg" alt="Eine Chatzeile von ChronoKit: Das sah wie ein Befehl aus: /pay Kora 100 – nicht gesendet, dazu die Knöpfe Als Befehl senden und Trotzdem senden" width="1188" height="82" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="weihnachtskisten" data-neu="2.0.78">
+          <div class="text">
+            <p class="label">Weihnachtskisten</p>
+            <h3>Geschenk oder Kiste? Du entscheidest.</h3>
+            <p>Im Dezember verpackt das Ressourcenpaket von OPSUCHT jede Kiste als Geschenk. Unter <b>Einstellungen → Aussehen → Weihnachtskisten</b> schaltest du das für dich ab.</p>
+            <ul>
+              <li>Kisten und Doppelkisten sehen wieder <b>normal</b> aus, in der Welt, in der Hand und in der Hotbar</li>
+              <li>Wirkt <b>sofort</b>, ohne Neuladen. Der Rest des Server-Pakets und deine eigenen Ressourcenpakete bleiben, wie sie sind</li>
+              <li>Nur bei dir: Andere sehen weiter ihre Geschenke</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/weihnachtskisten.jpg" alt="Links mit Weihnachtskisten: die Doppelkiste grün mit Tannen und die einzelne Kiste rot mit goldenem Band, auch in der Hand und in der Hotbar. Rechts ausgeschaltet: dieselben Kisten wieder aus Holz, daneben unverändert die Endertruhe" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="krokodil-motorrad">
+          <div class="text">
+            <p class="label">Emote Krokodil-Motorrad</p>
+            <h3>Ein Krokodil auf zwei Rädern.</h3>
+            <p>Unter <b>Emotes → Unterwegs</b> steigst du auf das Krokodil-Motorrad. Lauf einfach los: Die Räder drehen sich mit deinem Tempo, in Kurven legt es sich zur Seite. Wer ChronoKit hat, sieht dich fahren.</p>
+            <ul>
+              <li>Das <b>Maul schnappt</b>, der <b>Schwanz schwingt</b>, aus dem Doppelauspuff kommen Wölkchen</li>
+              <li>Im Stand lehnt es auf dem <b>Ständer</b>. Beim Auf- und Absteigen gibt es eine Staubwolke</li>
+              <li><b>Eigene Farben</b> für Panzer, Bauch, Zacken, Maul und Metall, dazu fünf Vorlagen: Sumpf, Gold, Nacht, Lava und Eis</li>
+              <li>Andere mit ChronoKit sehen <b>deine Farben</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/krokodil-motorrad.jpg" alt="Menüseite Emotes, Reiter Unterwegs: Das Krokodil-Motorrad ist gewählt. Rechts groß der Spieler auf dem grünen Krokodil mit offenem Maul, Zackenreihe und grauen Rädern, unten links die Farbwahl mit den Vorlagen Sumpf, Gold, Nacht, Lava und Eis, den Bereichen Panzer, Bauch, Zacken, Maul &amp; Zähne und Metall, Farbfeldern und Reglern" width="1188" height="644" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="slot-sperre">
+          <div class="text">
+            <p class="label">Slot-Sperre</p>
+            <h3>Was du sperrst, bleibt, wo es ist.</h3>
+            <p>Halt <b>Alt</b> und klick auf einen Platz in deinem Inventar: Ein kleines Schloss zeigt, dass er gesperrt ist. Was dort liegt, wirfst du nicht mehr aus Versehen weg und schiebst es nicht mehr hin und her.</p>
+            <ul>
+              <li>Gesperrt gegen <b>Q</b>, Klicks, Shift-Klick, Zifferntasten, Ziehen und Doppelklick, auch wenn ein anderer Mod das Inventar sortiert</li>
+              <li><b>Benutzen geht weiter</b>: Blöcke setzen, essen, mit dem Werkzeug arbeiten</li>
+              <li>Für Hotbar, Inventar, Rüstung und Zweithand. Das Schloss siehst du auch in der Hotbar</li>
+              <li>Bleibt nach Neustart und Serverwechsel. An- und ausschalten unter <b>Einstellungen → Eingaben &amp; Schutz</b> oder per Schnellschalter</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/slot-sperre.jpg" alt="Das Inventar mit Diamantrüstung. Schwert, Spitzhacke, Enderperlen, eine Shulkerkiste, ein goldener Apfel und das Totem in der Zweithand tragen ein kleines goldenes Schloss und sind leicht warm getönt. Darüber die Zeile Slot-Sperre: Slot gesperrt · Alt + Klick gibt ihn frei, unten die Hotbar, auch dort mit Schlössern" width="1188" height="813" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mapart-transparent">
+          <div class="text">
+            <p class="label">Map-Art Transparent</p>
+            <h3>Bilder ohne Hintergrund.</h3>
+            <p>In der Map-Art-Werkstatt gibt es den Schalter <b>Transparent</b>: Was in deinem PNG durchsichtig ist, bleibt auf der Karte frei. Das geht mit 2D und 3D, mit Teppich und mit allen Blöcken.</p>
+            <ul>
+              <li>Die Vorschau zeigt freie Stellen als <b>Schachbrett</b> und sagt dir, wie viel frei bleibt</li>
+              <li>Durchsichtig wird die Karte nur <b>über dem Void</b>, wo darunter bis ganz unten nichts steht. Auf einem Plot mit Boden zeigt sie dort den Boden</li>
+              <li>Die <b>Kartenvorschau beim Bauen</b> markiert solche Felder rot, damit du es rechtzeitig siehst</li>
+              <li>Ohne den Schalter werden durchsichtige Stellen weiß statt zu Löchern</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mapart-transparent.jpg" alt="Die Map-Art-Werkstatt mit dem eingeschalteten Schalter Transparent unter Bauweise 3D. Rechts die Vorschau einer runden Uhr mit Stern und Funkeln, der freie Hintergrund als Schachbrett, darunter 1 × 1 Karte, 93 Blöcke hoch, 20 Farben, 45 % frei" width="1188" height="640" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="inventar-hud">
+          <div class="text">
+            <p class="label">Inventar im HUD</p>
+            <h3>Dein Inventar immer im Blick.</h3>
+            <p>Unter <b>Einstellungen → Inventar im HUD</b> zeigt ChronoKit deine 27 Inventarplätze ständig am Bildschirmrand, mit Anzahl und Haltbarkeit. Öffnest du ein Fenster, verschwindet die Anzeige, solange du es offen hast.</p>
+            <ul>
+              <li><b>Drei Stile:</b> Kästchen, Durchsichtig oder Nur Items</li>
+              <li>Auf Wunsch mit <b>Rüstung</b> und <b>Zweithand</b></li>
+              <li><b>Deckkraft, Größe</b> und eigene Rahmen- und Hintergrundfarbe, Platz frei wählbar im HUD-Editor</li>
+              <li>Weicht der Karten-Vorschau und anderen Anzeigen aus, statt sie zu verdecken</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/inventar-hud.jpg" alt="Ein Spieler in Diamant- und Eisenrüstung mit Schild auf einer Wiese. Unten rechts die Inventaranzeige: oben Helm, Brustpanzer, Hose, Schuhe und rechts der Schild in der Zweithand, darunter die 27 Inventarplätze mit Eisen, Redstone, Setzlingen, goldenen Äpfeln, Pfeilen, Bogen, Glas, Kohle, Holz, Fleisch und mehr. Links unten die normale Hotbar" width="1188" height="600" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="adventskalender">
+          <div class="text">
+            <p class="label">Adventskalender</p>
+            <h3>24 Türchen bis Weihnachten</h3>
+            <p>Ab dem 1. Dezember öffnest du im ChronoKit-Menü jeden Tag ein Türchen. Ein Päckchen schwebt am Fallschirm herein, springt auf, und das Geschenk gehört dir für immer. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Was drin ist, verraten wir nicht</b> 🤫 Nur so viel: Cosmetics, Emotes und Mimis</li>
+              <li>Hinter Türchen 24 wartet etwas ganz Großes, und wer durchhält, bekommt am 25. noch eine Überraschung</li>
+              <li>Verpasst? Bis zum 26.12. holst du mit <b>3 Jokern</b> nach. Alle Cosmetics gibt es auch in <b>deinen eigenen Farben</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/adventskalender-zu.jpg" alt="Die Adventskalender-Seite im ChronoKit-Menü am 1. Dezember: oben ein verschlossenes grünes Päckchen mit Fragezeichen und der Knopf Türchen öffnen, darunter ein verschneites Holzhaus mit Kranz und 24 geschlossenen Türchen, Türchen 1 leuchtet, unten das goldene Türchen 25" width="1188" height="809" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="fadenkreuz">
+          <div class="text">
+            <p class="label">Fadenkreuz</p>
+            <h3>Mal dir dein eigenes Fadenkreuz.</h3>
+            <p>In den Einstellungen unter <b>Fadenkreuz</b> malst du Pixel für Pixel dein eigenes Kreuz. Es ersetzt im Spiel das normale Fadenkreuz von Minecraft, alles andere bleibt, wie es ist.</p>
+            <ul>
+              <li><b>Malraster</b> mit 15 × 15 Feldern: Linksklick malt, Rechtsklick radiert, <b>Spiegeln</b> malt alle vier Seiten auf einmal</li>
+              <li><b>Vorschau in Spielgröße</b> auf Schnee, Himmel, Gras, Stein, Sand und bei Nacht</li>
+              <li><b>16 Farben</b> oder ein eigener Farbcode. Darstellung wie bei Minecraft umgekehrt, in Farbe oder in Farbe mit dünnem Rand</li>
+              <li><b>13 Vorlagen</b> zum Weitermalen, dazu Zurück und Leeren</li>
+              <li><b>Kopieren und Einfügen</b> als kurzer Code, zum Teilen mit Freunden</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/fadenkreuz.jpg" alt="Die Fadenkreuz-Seite: links ein 15 × 15 Raster mit einem gemalten Kreis-Fadenkreuz und roter Mitte, daneben die Vorschau in Spielgröße auf sechs Untergründen, rechts 16 Pinselfarben, Farbcode und die Knöpfe Zurück, Leeren, Spiegeln, Kopieren und Einfügen. Darunter die Darstellung Umkehren, Farbe oder Farbe + Rand und die Reihe der Vorlagen" width="1188" height="734" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="musik-stimmungen">
+          <div class="text">
+            <p class="label">Musik-Stimmungen</p>
+            <h3>Eine Lichtshow zu deiner Musik.</h3>
+            <p>Zu jeder Musikrichtung baut sich weit draußen am Horizont eine eigene Show auf. Sie steht dir nicht im Weg und zieht mit, wenn du weitergehst.</p>
+            <ul>
+              <li><b>Scheinwerfer</b> im großen Ring um dich, die ruhig und gemeinsam schwenken und im Refrain kräftiger werden</li>
+              <li><b>Elektro</b> mit Laser-Fächern, Neon-Gitter und Neon-Sonne, <b>Rock</b> mit Feuersäulen, Glut und Wetterleuchten</li>
+              <li><b>Pop</b> mit Discokugel, Konfetti-Kanonen und Regenbogen, <b>Hip-Hop</b> mit einer Skyline im Takt</li>
+              <li><b>Klassik</b> mit großem Polarlicht, Sternbildern und Sternschnuppen, <b>Entspannt</b> mit Himmelslaternen</li>
+              <li>Scheinwerfer und Laser lassen sich in den Einstellungen <b>abschalten</b>, ebenso das <b>Licht auf dem Boden</b> (Neon-Gitter, Arcade-Gitter, Lichtflecken der Discokugel), damit Map-Art und Bauten frei bleiben</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/musik-stimmungen.jpg" alt="Vier Musik-Stimmungen bei Nacht: Elektro mit Laser-Fächern, Neon-Gitter und Neon-Sonne, Rock mit roten Scheinwerfern und Glut, Pop mit Discokugel, Lichtern und Konfetti, Klassik mit grünem Polarlicht und Sternen" width="1188" height="924" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="shop-helfer">
+          <div class="text">
+            <p class="label">Shop-Helfer</p>
+            <h3>Schild an die Kiste, Shop fertig</h3>
+            <p>Hängst du ein Schild an eine Kiste, erscheint neben dem Schreibfeld eine Karte, die die Zeilen für deinen Shop vorbereitet.</p>
+            <ul>
+              <li><b>Verkauf, Ankauf oder beides</b>, dazu die Menge mit einem Klick</li>
+              <li>Das Item aus der Kiste ist schon gewählt, der <b>Preisvorschlag kommt vom Markt</b>, mit fünf Prozent drunter oder drüber</li>
+              <li>Eine <b>Vorschau</b> zeigt das fertige Schild, bevor etwas drauf steht</li>
+              <li><b>„Eintragen“ füllt nur die Zeilen</b>. Bestätigen tust du selbst</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/shop-helfer.jpg" alt="Schildbeschriftung an einer Kiste: daneben die Karte Shop-Helfer mit Verkauf, Ankauf und Beides, Menge 32, Diamant als Item, Preisen vom Markt, der Vorschau des Schilds und dem Knopf Eingetragen" width="1188" height="672" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="rundherum">
+          <div class="text">
+            <p class="label">Wünsche aus der Community</p>
+            <h3>Rundherum und schlanker</h3>
+            <p>Zwei Wünsche von Spielern, beide in allen Editionen.</p>
+            <ul>
+              <li><b>Liedtext in mehreren Richtungen</b>: Norden, Osten, Süden und Westen einzeln an- und ausschalten, etwa nur Norden und Westen</li>
+              <li><b>Rundherum</b>: der Liedtext steht in allen vier Himmelsrichtungen, wohin du auch schaust</li>
+              <li><b>Job-HUD nach Wunsch</b>: Fortschritt, Geld, Geld/h, XP, XP/h, Zeit und alles andere einzeln abschalten</li>
+              <li><b>Größe</b> des Job-HUD direkt in den Einstellungen, von 50 bis 200 %</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/rundherum-jobhud.jpg" alt="Oben: Nachthimmel mit derselben Liedzeile „Hör, wie die Wolken leise singen“ links im Norden und rechts im Osten zugleich. Unten: Einstellungen › Jobs &amp; Werkzeug mit dem Regler Größe und den Schaltern Balken, Fortschritt, Level-up, Geld, Geld/h, Erze, Bündel, Jobitem, XP, XP/h, Zeit und Jobschatz" width="1188" height="889" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="musik">
+          <div class="text">
+            <p class="label">Musik</p>
+            <h3>Dein Lied am Himmel.</h3>
+            <p>ChronoKit zeigt, was Spotify oder dein Browser gerade spielt, auf dem Mac Apple Music und Spotify. Der Liedtext schreibt sich Wort für Wort in feiner Handschrift weit weg in den Himmel, passend zur Musik.</p>
+            <ul>
+              <li><b>Zeile am Himmel</b>: weit weg, Wort für Wort geschrieben, die vorige Zeile steigt auf und verblasst</li>
+              <li><b>Wörter in der Ferne</b>: einzelne Wörter erscheinen links und rechts auf Höhe von Mauern und Bäumen</li>
+              <li><b>Liedzeile</b> oben rechts, das gesungene Wort leuchtet, und eine kleine <b>Musik-Ecke</b> unten links, beide verschiebbar</li>
+              <li><b>Stimmung zur Musikrichtung</b>: Entspannt mit Glühwürmchen, Rock mit Glut und Wetterleuchten, Elektro mit Lasern, Pop mit Lichtkugeln, Hip-Hop mit Bass-Wellen, Klassik mit Polarlicht. Leise Stellen ruhiger, laute kräftiger, Pulse im Takt</li>
+              <li>Zeile und Wörter stehen, wo du hinschaust, <b>fest in einer oder mehreren Himmelsrichtungen</b>, <b>rundherum</b> in allen vier oder unter Sonne und Mond. Höhe und Breite stellst du ein: eng zusammen oder weit gefächert</li>
+              <li><b>Quelle</b>: nur Spotify, Spotify &amp; YouTube oder alles. Livestreams wie Twitch zählen nicht als Lied, und findet sich kein Liedtext, sucht <b>„Neu suchen“</b> noch einmal</li>
+              <li>Farbe, Schrift, Entfernung, Größe und Liedtext-Zeit stellst du selbst ein. Ohne Anmeldung, Liedtexte von lrclib.net, Musikrichtung von MusicBrainz und iTunes, unter Windows und macOS</li>
+              <li>Die <b>Musikrichtung</b> wird bei fast jedem Lied erkannt, und <b>japanische und koreanische Liedtexte</b> stehen in echter Schrift am Himmel statt als Kästchen</li>
+              <li><b>Neu: auch auf dem Mac</b>: ChronoKit liest dort Apple Music und Spotify. Beim ersten Mal fragt der Mac, ob es das darf</li>
+              <li><b>Neu: mehr Wucht</b>: der Takt kommt aus dem Tempo jedes Liedes, der Bildschirmrand pulsiert in der Farbe der Musikrichtung, dazu Bass-Ringe und mehr Kraft im Refrain. Alles einzeln einstellbar, auch ein ruhiger Modus ohne Flackern</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/musik.jpg" alt="Abendhimmel in Minecraft: weit weg in feiner Handschrift die Liedzeilen „glüht der Himmel lila und weit“ und „ich bau“, oben rechts die Liedzeile mit dem gesungenen Wort lila hinterlegt, unten links die Musik-Ecke mit Lied, Künstler und Zeit" width="1188" height="668" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="holz-jobitem">
+          <div class="text">
+            <p class="label">Holz &amp; Jobitem</p>
+            <h3>Was dein Holz bringt. Wie weit dein Jobitem ist.</h3>
+            <p>Beim Holzfällen zählt ChronoKit deine Holzbündel mit, zu deinem eigenen Preis. Und das Jobitem des Tages hast du immer im Blick.</p>
+            <ul>
+              <li><b>Holzbündel</b>: fertige Bündel und Fortschritt zum nächsten, Wert und $ pro Stunde. Was dein Kompressor umwandelt, zählt nie doppelt</li>
+              <li><b>Dein Preis</b> je Bündel, daneben Shard-Händler und Marktwert. Gräbergemisch und Steinplatten gehen genauso</li>
+              <li><b>Jobitem des Tages</b>: Stand von 100.000, welcher Job die Bonus-XP bekommt, XP pro Stunde und wann es voll ist</li>
+              <li>Die Bonus-XP zählen in der Jobstatistik beim gewählten Job</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/holz-jobitem.jpg" alt="Jobstatistik: Jobitem des Tages mit 19.896 von 100.000 XP für den Minenarbeiter, darunter 7 Holzbündel mit Wert und Ertrag pro Stunde und die Preise je Bündel" width="1188" height="640" loading="lazy"></div></div>
+        </article>
       </div>
 
-      <div class="row" id="holz-jobitem">
-        <div class="text">
-          <p class="label">Neu · Holz &amp; Jobitem</p>
-          <h3>Was dein Holz bringt. Wie weit dein Jobitem ist.</h3>
-          <p>Beim Holzfällen zählt ChronoKit deine Holzbündel mit, zu deinem eigenen Preis. Und das Jobitem des Tages hast du immer im Blick.</p>
-          <ul>
-            <li><b>Holzbündel</b>: fertige Bündel und Fortschritt zum nächsten, Wert und $ pro Stunde. Was dein Kompressor umwandelt, zählt nie doppelt</li>
-            <li><b>Dein Preis</b> je Bündel, daneben Shard-Händler und Marktwert. Gräbergemisch und Steinplatten gehen genauso</li>
-            <li><b>Jobitem des Tages</b>: Stand von 100.000, welcher Job die Bonus-XP bekommt, XP pro Stunde und wann es voll ist</li>
-            <li>Die Bonus-XP zählen in der Jobstatistik beim gewählten Job</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/holz-jobitem.jpg" alt="Jobstatistik: Jobitem des Tages mit 19.896 von 100.000 XP für den Minenarbeiter, darunter 7 Holzbündel mit Wert und Ertrag pro Stunde und die Preise je Bündel" width="1188" height="640" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="emotes">
-        <div class="text">
-          <p class="label">Neu · Emotes</p>
-          <h3>Über 70 Emotes. Jetzt auch zum Mitmachen.</h3>
-          <p>Tanzen, Memes, Gesten, Tiere, Chillen, Sitzen, Unterwegs, Sport &amp; Magie: Halt <b>B</b> und das Emote-Rad geht auf. Wer ChronoKit hat und auf deinem CityBuild steht, sieht dich tanzen.</p>
-          <ul>
-            <li><b>Sitzen mit Möbel</b>: Gamerstuhl, Thron, Sitzsack, Liegestuhl mit Sonnenschirm, Lagerfeuer oder einfach auf dem Boden. Das Möbel rollt von hinten unter dich, du sitzt richtig drauf</li>
-            <li><b>Unterwegs</b>: Besenflug, Teppichflug, Steckenpferd, Hoverboard, Jetpack, Wolkenritt und neu das <b>Krokodil-Motorrad</b>. Du läufst ganz normal weiter, es sieht nur nach Fliegen oder Fahren aus</li>
-            <li><b>Gesten</b>: Winken, Klatschen, Verbeugen, Salutieren, Facepalm, Jubeln, Weinen und mehr, dazu Salto, Rad, Zombie und Luftgitarre</li>
-            <li>Alle Emotes bewegen sich <b>lockerer</b>: Der Oberkörper beugt sich mit, das Gewicht wandert von Bein zu Bein</li>
-            <li>Was der Server dir aufsetzt, etwa Flügel oder ein Rucksack, <b>geht mit</b>. Ein Jetpack in der Nebenhand bleibt am Rücken</li>
-            <li>Erste Seite des Rads: deine <b>Favoriten</b>, danach eine Seite je Kategorie. Mit F5 siehst du dich selbst</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/emotes-unterwegs.jpg" alt="Menüseite Emotes, Reiter Unterwegs: Besenflug, Teppichflug, Steckenpferd, Hoverboard, Jetpack und Wolkenritt als Bilder mit dem eigenen Skin, oben groß das Hoverboard" width="1188" height="641" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="musik">
-        <div class="text">
-          <p class="label">Neu · Musik</p>
-          <h3>Dein Lied am Himmel.</h3>
-          <p>ChronoKit zeigt, was Spotify oder dein Browser gerade spielt, auf dem Mac Apple Music und Spotify. Der Liedtext schreibt sich Wort für Wort in feiner Handschrift weit weg in den Himmel, passend zur Musik.</p>
-          <ul>
-            <li><b>Zeile am Himmel</b>: weit weg, Wort für Wort geschrieben, die vorige Zeile steigt auf und verblasst</li>
-            <li><b>Wörter in der Ferne</b>: einzelne Wörter erscheinen links und rechts auf Höhe von Mauern und Bäumen</li>
-            <li><b>Liedzeile</b> oben rechts, das gesungene Wort leuchtet, und eine kleine <b>Musik-Ecke</b> unten links, beide verschiebbar</li>
-            <li><b>Stimmung zur Musikrichtung</b>: Entspannt mit Glühwürmchen, Rock mit Glut und Wetterleuchten, Elektro mit Lasern, Pop mit Lichtkugeln, Hip-Hop mit Bass-Wellen, Klassik mit Polarlicht. Leise Stellen ruhiger, laute kräftiger, Pulse im Takt</li>
-            <li>Zeile und Wörter stehen, wo du hinschaust, <b>fest in einer oder mehreren Himmelsrichtungen</b>, <b>rundherum</b> in allen vier oder unter Sonne und Mond. Höhe und Breite stellst du ein: eng zusammen oder weit gefächert</li>
-            <li><b>Quelle</b>: nur Spotify, Spotify &amp; YouTube oder alles. Livestreams wie Twitch zählen nicht als Lied, und findet sich kein Liedtext, sucht <b>„Neu suchen“</b> noch einmal</li>
-            <li>Farbe, Schrift, Entfernung, Größe und Liedtext-Zeit stellst du selbst ein. Ohne Anmeldung, Liedtexte von lrclib.net, Musikrichtung von MusicBrainz und iTunes, unter Windows und macOS</li>
-            <li>Die <b>Musikrichtung</b> wird bei fast jedem Lied erkannt, und <b>japanische und koreanische Liedtexte</b> stehen in echter Schrift am Himmel statt als Kästchen</li>
-            <li><b>Neu: auch auf dem Mac</b>: ChronoKit liest dort Apple Music und Spotify. Beim ersten Mal fragt der Mac, ob es das darf</li>
-            <li><b>Neu: mehr Wucht</b>: der Takt kommt aus dem Tempo jedes Liedes, der Bildschirmrand pulsiert in der Farbe der Musikrichtung, dazu Bass-Ringe und mehr Kraft im Refrain. Alles einzeln einstellbar, auch ein ruhiger Modus ohne Flackern</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/musik.jpg" alt="Abendhimmel in Minecraft: weit weg in feiner Handschrift die Liedzeilen „glüht der Himmel lila und weit“ und „ich bau“, oben rechts die Liedzeile mit dem gesungenen Wort lila hinterlegt, unten links die Musik-Ecke mit Lied, Künstler und Zeit" width="1188" height="668" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="rundherum">
-        <div class="text">
-          <p class="label">Neu · Wünsche aus der Community</p>
-          <h3>Rundherum und schlanker</h3>
-          <p>Zwei Wünsche von Spielern, beide in allen Editionen.</p>
-          <ul>
-            <li><b>Liedtext in mehreren Richtungen</b>: Norden, Osten, Süden und Westen einzeln an- und ausschalten, etwa nur Norden und Westen</li>
-            <li><b>Rundherum</b>: der Liedtext steht in allen vier Himmelsrichtungen, wohin du auch schaust</li>
-            <li><b>Job-HUD nach Wunsch</b>: Fortschritt, Geld, Geld/h, XP, XP/h, Zeit und alles andere einzeln abschalten</li>
-            <li><b>Größe</b> des Job-HUD direkt in den Einstellungen, von 50 bis 200 %</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/rundherum-jobhud.jpg" alt="Oben: Nachthimmel mit derselben Liedzeile „Hör, wie die Wolken leise singen“ links im Norden und rechts im Osten zugleich. Unten: Einstellungen › Jobs &amp; Werkzeug mit dem Regler Größe und den Schaltern Balken, Fortschritt, Level-up, Geld, Geld/h, Erze, Bündel, Jobitem, XP, XP/h, Zeit und Jobschatz" width="1188" height="889" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="bauplan-3d">
-        <div class="text">
-          <p class="label">Neu · Bauplan in 3D</p>
-          <h3>Dein Bauplan als 3D-Bild</h3>
-          <p>Platzier einen Bauplan mit Litematica, und ChronoKit zeigt ihn unter Baupläne › Aktueller Bau als drehbares 3D-Bild: was schon steht, was noch fehlt und was falsch gesetzt ist.</p>
-          <ul>
-            <li><b>Drehen, schieben, zoomen</b> mit der Maus, Ebene für Ebene ansehen</li>
-            <li><b>Blockfarben</b>: so sieht der fertige Bau aus. Fehlendes als helles Glas, Gebautes in echter Farbe, Falsches rot</li>
-            <li><b>Klick auf einen Block</b>: was dorthin gehört und ob er steht, mit Finden, Markieren und Markt</li>
-            <li><b>Vorschau unten rechts</b> beim Bauen, die auch nur die Ebene zeigt, die Litematica gerade zeigt</li>
-            <li>Auch für <b>sehr große Baupläne</b> mit über einer Million Blöcken</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/bauplan-3d.jpg" alt="Baupläne › Aktueller Bau: ein Haus als 3D-Bild in Blockfarben, Sockel und Holzwände gebaut, Dach und Rest als helles Glas mit blauen Kanten, falsche Fenster rot; rechts der angeklickte Block Glas mit „falsch · da steht Eichenholzbretter“ und den Knöpfen Finden, Markieren und Markt" width="1188" height="642" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="shop-helfer">
-        <div class="text">
-          <p class="label">Neu · Shop-Helfer</p>
-          <h3>Schild an die Kiste, Shop fertig</h3>
-          <p>Hängst du ein Schild an eine Kiste, erscheint neben dem Schreibfeld eine Karte, die die Zeilen für deinen Shop vorbereitet.</p>
-          <ul>
-            <li><b>Verkauf, Ankauf oder beides</b>, dazu die Menge mit einem Klick</li>
-            <li>Das Item aus der Kiste ist schon gewählt, der <b>Preisvorschlag kommt vom Markt</b>, mit fünf Prozent drunter oder drüber</li>
-            <li>Eine <b>Vorschau</b> zeigt das fertige Schild, bevor etwas drauf steht</li>
-            <li><b>„Eintragen“ füllt nur die Zeilen</b>. Bestätigen tust du selbst</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/shop-helfer.jpg" alt="Schildbeschriftung an einer Kiste: daneben die Karte Shop-Helfer mit Verkauf, Ankauf und Beides, Menge 32, Diamant als Item, Preisen vom Markt, der Vorschau des Schilds und dem Knopf Eingetragen" width="1188" height="672" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="hud-editor">
-        <div class="text">
-          <p class="label">Neu · HUD-Editor &amp; Streaming-Modus</p>
-          <h3>Dein Bildschirm, deine Ordnung</h3>
-          <p>Der HUD-Editor sitzt direkt in der Seitenleiste des Menüs. Ein Klick, und du stellst alle ChronoKit-Anzeigen so hin, wie es dir passt.</p>
-          <ul>
-            <li><b>Frei verschieben</b>: jede Anzeige mit der Maus dahin ziehen, wo sie hingehört</li>
-            <li><b>Größer oder kleiner</b>: an jedem Rand und jeder Ecke ziehen</li>
-            <li><b>Hilfslinien</b> zum Einrasten, damit alles sauber in einer Reihe steht</li>
-            <li>Jede Anzeige <b>einzeln an und aus</b>, <b>Zurücksetzen</b> mit einem Klick</li>
-            <li><b>HUD-Hintergrund</b>: Die Anzeigen stehen auf einer Fläche, wie dunkel, stellst du unter <b>Einstellungen → Aussehen</b> ein. Meldungen haben einen eigenen Platz, <b>Hinweise</b>: Dort stapeln sie sich, du verschiebst ihn wie jede Anzeige, und mit <b>Aus</b> kommen keine Meldungen mehr</li>
-            <li><b>Streaming-Modus</b>: <code>F6</code> oder der Schalter in der Seitenleiste blendet ChronoKit komplett aus, etwa für Aufnahmen und Streams. Was sichtbar bleiben soll, hakst du selbst an</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/hud-editor.jpg" alt="HUD-Editor: die Anzeige Shardkurse wird gerade gezogen, mit Griffen an allen Rändern und Ecken; zwei goldene Hilfslinien rasten sie an der Oberkante und am Rand der Job-Anzeige ein. Dazu Random Teleport, Liedzeile, Musik-Ecke und Bauplan 3D, Chat und Hotbar sind als freie Bereiche markiert" width="1188" height="668" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="musik-stimmungen">
-        <div class="text">
-          <p class="label">Neu · Musik-Stimmungen</p>
-          <h3>Eine Lichtshow zu deiner Musik.</h3>
-          <p>Zu jeder Musikrichtung baut sich weit draußen am Horizont eine eigene Show auf. Sie steht dir nicht im Weg und zieht mit, wenn du weitergehst.</p>
-          <ul>
-            <li><b>Scheinwerfer</b> im großen Ring um dich, die ruhig und gemeinsam schwenken und im Refrain kräftiger werden</li>
-            <li><b>Elektro</b> mit Laser-Fächern, Neon-Gitter und Neon-Sonne, <b>Rock</b> mit Feuersäulen, Glut und Wetterleuchten</li>
-            <li><b>Pop</b> mit Discokugel, Konfetti-Kanonen und Regenbogen, <b>Hip-Hop</b> mit einer Skyline im Takt</li>
-            <li><b>Klassik</b> mit großem Polarlicht, Sternbildern und Sternschnuppen, <b>Entspannt</b> mit Himmelslaternen</li>
-            <li>Scheinwerfer und Laser lassen sich in den Einstellungen <b>abschalten</b>, ebenso das <b>Licht auf dem Boden</b> (Neon-Gitter, Arcade-Gitter, Lichtflecken der Discokugel), damit Map-Art und Bauten frei bleiben</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/musik-stimmungen.jpg" alt="Vier Musik-Stimmungen bei Nacht: Elektro mit Laser-Fächern, Neon-Gitter und Neon-Sonne, Rock mit roten Scheinwerfern und Glut, Pop mit Discokugel, Lichtern und Konfetti, Klassik mit grünem Polarlicht und Sternen" width="1188" height="924" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="quests-sternenladen">
-        <div class="text">
-          <p class="label">Neu · Quests &amp; Sternen-Laden</p>
-          <h3>Jeden Tag Aufgaben. Für jede gibt es Sterne.</h3>
-          <p>Unter <b>Quests</b> warten jeden Tag drei und jede Woche drei Aufgaben, die dich bei deinen /a-Erfolgen auf OPSUCHT voranbringen. Dafür gibt es Kora-Sterne, und im Sternen-Laden wird daraus etwas Schönes.</p>
-          <ul>
-            <li><b>Serien-Bonus</b>: Schaffst du alle drei an einem Tag, gibt es Extra-Sterne, mit jedem Tag in Folge mehr</li>
-            <li><b>Sternentruhe</b>: über 230 Belohnungen nach Seltenheit, die Chancen stehen offen dran. Doppelte geben Sterne zurück. Auf den Wunschzettel kommt je Seltenheit ein Wunsch, der in seiner Seltenheit dreifach zählt</li>
-            <li><b>Was drin ist</b>: die Sets Bass (reagiert auf deine Musik), Sprayer mit eigenem Kürzel, Pixel, Glibber, Streamer, Sternbild und Abenteurer, dazu Mitmach-Emotes, Mimi-Plätze bis 100, neue Mimi-Arten, Namensstile mit Verläufen in Bewegung und die Spielerkarte, Liedschriften, Kart-Karosserien und Menü-Themen</li>
-            <li><b>Quest-Ei</b>: wächst mit jeder geschafften Quest, bis eines von sieben Wesen schlüpft. Die sieben sind jetzt runder und niedlicher, und einmal darfst du dein Wesen neu schlüpfen lassen</li>
-            <li><b>/a-Belohnungen</b>: Ist ein /a-Bereich fertig, schaltet er passende Teile frei</li>
-            <li><b>Abgleich mit /a</b>: Aufgaben für /a-Erfolge, die du schon hast, tauscht ChronoKit gegen offene aus</li>
-            <li><b>Nie für echtes Geld</b>: Sterne gibt es nur für Quests, alles ist nur Optik</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/quests-sternenladen.jpg" alt="Links die Quest-Seite Heute: Setze 5.000 Blöcke, Baue 6 Diamanterz ab (abgeholt) und Sammle 400 XP mit Fortschrittsbalken, darunter die Serie von 4 Tagen. Rechts der Sternen-Laden: Die Sternentruhe ist offen, darüber steht die Figur mit den legendären Sternbildschwingen" width="1188" height="550" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="fadenkreuz">
-        <div class="text">
-          <p class="label">Neu · Fadenkreuz</p>
-          <h3>Mal dir dein eigenes Fadenkreuz.</h3>
-          <p>In den Einstellungen unter <b>Fadenkreuz</b> malst du Pixel für Pixel dein eigenes Kreuz. Es ersetzt im Spiel das normale Fadenkreuz von Minecraft, alles andere bleibt, wie es ist.</p>
-          <ul>
-            <li><b>Malraster</b> mit 15 × 15 Feldern: Linksklick malt, Rechtsklick radiert, <b>Spiegeln</b> malt alle vier Seiten auf einmal</li>
-            <li><b>Vorschau in Spielgröße</b> auf Schnee, Himmel, Gras, Stein, Sand und bei Nacht</li>
-            <li><b>16 Farben</b> oder ein eigener Farbcode. Darstellung wie bei Minecraft umgekehrt, in Farbe oder in Farbe mit dünnem Rand</li>
-            <li><b>13 Vorlagen</b> zum Weitermalen, dazu Zurück und Leeren</li>
-            <li><b>Kopieren und Einfügen</b> als kurzer Code, zum Teilen mit Freunden</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/fadenkreuz.jpg" alt="Die Fadenkreuz-Seite: links ein 15 × 15 Raster mit einem gemalten Kreis-Fadenkreuz und roter Mitte, daneben die Vorschau in Spielgröße auf sechs Untergründen, rechts 16 Pinselfarben, Farbcode und die Knöpfe Zurück, Leeren, Spiegeln, Kopieren und Einfügen. Darunter die Darstellung Umkehren, Farbe oder Farbe + Rand und die Reihe der Vorlagen" width="1188" height="734" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="adventskalender">
-        <div class="text">
-          <p class="label">Neu · Adventskalender</p>
-          <h3>24 Türchen bis Weihnachten</h3>
-          <p>Ab dem 1. Dezember öffnest du im ChronoKit-Menü jeden Tag ein Türchen. Ein Päckchen schwebt am Fallschirm herein, springt auf, und das Geschenk gehört dir für immer. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Was drin ist, verraten wir nicht</b> 🤫 Nur so viel: Cosmetics, Emotes und Mimis</li>
-            <li>Hinter Türchen 24 wartet etwas ganz Großes, und wer durchhält, bekommt am 25. noch eine Überraschung</li>
-            <li>Verpasst? Bis zum 26.12. holst du mit <b>3 Jokern</b> nach. Alle Cosmetics gibt es auch in <b>deinen eigenen Farben</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/adventskalender-zu.jpg" alt="Die Adventskalender-Seite im ChronoKit-Menü am 1. Dezember: oben ein verschlossenes grünes Päckchen mit Fragezeichen und der Knopf Türchen öffnen, darunter ein verschneites Holzhaus mit Kranz und 24 geschlossenen Türchen, Türchen 1 leuchtet, unten das goldene Türchen 25" width="1188" height="809" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="inventar-hud" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Inventar im HUD</p>
-          <h3>Dein Inventar immer im Blick.</h3>
-          <p>Unter <b>Einstellungen → Inventar im HUD</b> zeigt ChronoKit deine 27 Inventarplätze ständig am Bildschirmrand, mit Anzahl und Haltbarkeit. Öffnest du ein Fenster, verschwindet die Anzeige, solange du es offen hast.</p>
-          <ul>
-            <li><b>Drei Stile:</b> Kästchen, Durchsichtig oder Nur Items</li>
-            <li>Auf Wunsch mit <b>Rüstung</b> und <b>Zweithand</b></li>
-            <li><b>Deckkraft, Größe</b> und eigene Rahmen- und Hintergrundfarbe, Platz frei wählbar im HUD-Editor</li>
-            <li>Weicht der Karten-Vorschau und anderen Anzeigen aus, statt sie zu verdecken</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/inventar-hud.jpg" alt="Ein Spieler in Diamant- und Eisenrüstung mit Schild auf einer Wiese. Unten rechts die Inventaranzeige: oben Helm, Brustpanzer, Hose, Schuhe und rechts der Schild in der Zweithand, darunter die 27 Inventarplätze mit Eisen, Redstone, Setzlingen, goldenen Äpfeln, Pfeilen, Bogen, Glas, Kohle, Holz, Fleisch und mehr. Links unten die normale Hotbar" width="1188" height="600" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="mapart-transparent" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Map-Art Transparent</p>
-          <h3>Bilder ohne Hintergrund.</h3>
-          <p>In der Map-Art-Werkstatt gibt es den Schalter <b>Transparent</b>: Was in deinem PNG durchsichtig ist, bleibt auf der Karte frei. Das geht mit 2D und 3D, mit Teppich und mit allen Blöcken.</p>
-          <ul>
-            <li>Die Vorschau zeigt freie Stellen als <b>Schachbrett</b> und sagt dir, wie viel frei bleibt</li>
-            <li>Durchsichtig wird die Karte nur <b>über dem Void</b>, wo darunter bis ganz unten nichts steht. Auf einem Plot mit Boden zeigt sie dort den Boden</li>
-            <li>Die <b>Kartenvorschau beim Bauen</b> markiert solche Felder rot, damit du es rechtzeitig siehst</li>
-            <li>Ohne den Schalter werden durchsichtige Stellen weiß statt zu Löchern</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mapart-transparent.jpg" alt="Die Map-Art-Werkstatt mit dem eingeschalteten Schalter Transparent unter Bauweise 3D. Rechts die Vorschau einer runden Uhr mit Stern und Funkeln, der freie Hintergrund als Schachbrett, darunter 1 × 1 Karte, 93 Blöcke hoch, 20 Farben, 45 % frei" width="1188" height="640" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="slot-sperre" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Slot-Sperre</p>
-          <h3>Was du sperrst, bleibt, wo es ist.</h3>
-          <p>Halt <b>Alt</b> und klick auf einen Platz in deinem Inventar: Ein kleines Schloss zeigt, dass er gesperrt ist. Was dort liegt, wirfst du nicht mehr aus Versehen weg und schiebst es nicht mehr hin und her.</p>
-          <ul>
-            <li>Gesperrt gegen <b>Q</b>, Klicks, Shift-Klick, Zifferntasten, Ziehen und Doppelklick, auch wenn ein anderer Mod das Inventar sortiert</li>
-            <li><b>Benutzen geht weiter</b>: Blöcke setzen, essen, mit dem Werkzeug arbeiten</li>
-            <li>Für Hotbar, Inventar, Rüstung und Zweithand. Das Schloss siehst du auch in der Hotbar</li>
-            <li>Bleibt nach Neustart und Serverwechsel. An- und ausschalten unter <b>Einstellungen → Eingaben &amp; Schutz</b> oder per Schnellschalter</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/slot-sperre.jpg" alt="Das Inventar mit Diamantrüstung. Schwert, Spitzhacke, Enderperlen, eine Shulkerkiste, ein goldener Apfel und das Totem in der Zweithand tragen ein kleines goldenes Schloss und sind leicht warm getönt. Darüber die Zeile Slot-Sperre: Slot gesperrt · Alt + Klick gibt ihn frei, unten die Hotbar, auch dort mit Schlössern" width="1188" height="813" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="krokodil-motorrad" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Emote Krokodil-Motorrad</p>
-          <h3>Ein Krokodil auf zwei Rädern.</h3>
-          <p>Unter <b>Emotes → Unterwegs</b> steigst du auf das Krokodil-Motorrad. Lauf einfach los: Die Räder drehen sich mit deinem Tempo, in Kurven legt es sich zur Seite. Wer ChronoKit hat, sieht dich fahren.</p>
-          <ul>
-            <li>Das <b>Maul schnappt</b>, der <b>Schwanz schwingt</b>, aus dem Doppelauspuff kommen Wölkchen</li>
-            <li>Im Stand lehnt es auf dem <b>Ständer</b>. Beim Auf- und Absteigen gibt es eine Staubwolke</li>
-            <li><b>Eigene Farben</b> für Panzer, Bauch, Zacken, Maul und Metall, dazu fünf Vorlagen: Sumpf, Gold, Nacht, Lava und Eis</li>
-            <li>Andere mit ChronoKit sehen <b>deine Farben</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/krokodil-motorrad.jpg" alt="Menüseite Emotes, Reiter Unterwegs: Das Krokodil-Motorrad ist gewählt. Rechts groß der Spieler auf dem grünen Krokodil mit offenem Maul, Zackenreihe und grauen Rädern, unten links die Farbwahl mit den Vorlagen Sumpf, Gold, Nacht, Lava und Eis, den Bereichen Panzer, Bauch, Zacken, Maul &amp; Zähne und Metall, Farbfeldern und Reglern" width="1188" height="644" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="weihnachtskisten" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Weihnachtskisten</p>
-          <h3>Geschenk oder Kiste? Du entscheidest.</h3>
-          <p>Im Dezember verpackt das Ressourcenpaket von OPSUCHT jede Kiste als Geschenk. Unter <b>Einstellungen → Aussehen → Weihnachtskisten</b> schaltest du das für dich ab.</p>
-          <ul>
-            <li>Kisten und Doppelkisten sehen wieder <b>normal</b> aus, in der Welt, in der Hand und in der Hotbar</li>
-            <li>Wirkt <b>sofort</b>, ohne Neuladen. Der Rest des Server-Pakets und deine eigenen Ressourcenpakete bleiben, wie sie sind</li>
-            <li>Nur bei dir: Andere sehen weiter ihre Geschenke</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/weihnachtskisten.jpg" alt="Links mit Weihnachtskisten: die Doppelkiste grün mit Tannen und die einzelne Kiste rot mit goldenem Band, auch in der Hand und in der Hotbar. Rechts ausgeschaltet: dieselben Kisten wieder aus Holz, daneben unverändert die Endertruhe" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="fernsicht" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Für alle</p>
-          <h3>Weiter sehen, als der Server schickt.</h3>
-          <p>Die <b>Fernsicht</b> merkt sich die Landschaft, an der du schon warst, und zeigt sie hinter der Sichtweite des Servers weiter an. Berge, Küsten und deine Bauten bleiben am Horizont stehen. Einschalten unter <b>Einstellungen → Fernsicht</b>.</p>
-          <ul>
-            <li>Drei <b>Stufen</b>: Sparsam, Ausgewogen und Weit. Wer mag, stellt Weite, Speicher, Festplatte und Ladetempo einzeln ein</li>
-            <li>Zeigt genau an, was der Server schickt, was die Fernsicht dazulegt und was du insgesamt siehst, auf Wunsch auch im HUD</li>
-            <li><b>Sparsam</b> gebaut: nur die Oberfläche, keine Kisten oder Schilder, mit Notbremse, wenn der Speicher knapp wird. Mit Sodium geht sie noch weiter</li>
-            <li>Räumt selbst auf: Farmwelten jeden Freitag um 16 Uhr, wenn OPSUCHT sie neu macht, und Gegenden, in denen du lange nicht warst</li>
-            <li>Hast du schon <b>Bobby</b>? Dann bleibt die Fernsicht aus, und ChronoKit sagt dir einmal Bescheid, damit nicht beide doppelt speichern</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/fernsicht.jpg" alt="Die Einstellungen der Fernsicht im ChronoKit-Menü: Schalter Fernsicht an, darunter die Zeile Server schickt 16 Chunks, Fernsicht plus 16, du siehst 32 Chunks, ungefähr 512 Blöcke, die Stufen Sparsam, Ausgewogen und Weit, Anzeige im HUD, Alles selbst einstellen und unter Aufräumen Farmwelten jeden Freitag leeren und Unbesucht löschen nach zwei Wochen" width="1188" height="648" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="befehls-schutz" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Befehls-Schutz</p>
-          <h3>Vertippt? Geht nicht in den Chat.</h3>
-          <p>Schnell getippt und statt <b>/sell</b> steht <b>7SELL</b> im Chat? ChronoKit hält solche Zeilen an, bevor sie rausgehen.</p>
-          <ul>
-            <li>Erkennt eine <b>7</b> statt dem Schrägstrich, wie bei 7SELL oder 7PAY, und bei wenigen Befehlen wie SELL auch ganz ohne Schrägstrich</li>
-            <li>Ein Klick auf <b>[Als Befehl senden]</b> schickt sie richtig, <b>[Trotzdem senden]</b> doch als Text</li>
-            <li>Abschaltbar in den Einstellungen unter <b>Chat</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/befehls-schutz.jpg" alt="Eine Chatzeile von ChronoKit: Das sah wie ein Befehl aus: /pay Kora 100 – nicht gesendet, dazu die Knöpfe Als Befehl senden und Trotzdem senden" width="1188" height="82" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="leihcenter" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · OP-LeihCenter</p>
-          <h3>Ausleihen, ohne das Spiel zu verlassen.</h3>
-          <p>Das OP-LeihCenter verleiht über 470 Items für zwei Stunden: Bohrer, Multitools, Angeln, Schwerter und mehr. Unter <b>LeihCenter</b> siehst du in ChronoKit, was gerade frei ist, und leihst es mit einem Klick aus.</p>
-          <ul>
-            <li>Alle Items mit <b>Suche</b>, Kategorien und Groß/Mini, Favoriten mit Stern, deine <b>Sets</b> mit einem Klick</li>
-            <li><b>Erinnerung</b> 30, 15 und 5 Minuten vor dem Ende, im Chat und groß oben. Die Restzeit steht im HUD</li>
-            <li>Gerade vergeben? <b>„Erinnern“</b> drücken: ChronoKit sagt Bescheid, sobald es wieder frei ist</li>
-            <li><b>Kisten-Automatik</b>: Aus dem Fass im LeihCenter genommen = ausgeliehen, zurückgelegt = zurückgegeben</li>
-            <li>Solange du etwas geliehen hast, ist die <b>Bruch-Sperre</b> fest an: kein Leihitem geht kaputt</li>
-            <li>Zugang: ein Abo beim LeihCenter, dann auf op-leihcenter.de ChronoKit freigeben. Ohne Abo siehst du die Liste und wie du hineinkommst</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/leihcenter.jpg" alt="Menüseite LeihCenter: oben die Suche und die Filter Groß, Mini und Nur frei, darunter Kacheln mit Items wie Bögen, jede mit Bestand und dem Knopf Ausleihen; ein vergebenes Item trägt den lila Knopf Erinnern" width="1188" height="685" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="leihcenter-erkennung" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · OP-LeihCenter</p>
-          <h3>Gleicher Name, richtiges Item.</h3>
-          <p>Manche Items hat das LeihCenter mehrmals unter fast gleichem Namen, etwa die <b>Tunnelgräber Schaufel</b> mit und ohne Behutsamkeit oder die Timber Axt mit einem und mit drei Sternen. ChronoKit erkennt jetzt am Item selbst, welches es ist: an Verzauberungen und Lore.</p>
-          <ul>
-            <li>Der genaue Eintrag steht mit grünem <b>✔</b> im Tooltip des Fasses</li>
-            <li>Die Frage „Welches hast du genommen?“ fällt weg, beim Ausleihen wie beim Zurücklegen</li>
-            <li>Die Aufsicht des LeihCenters zeigt ChronoKit jedes dieser Items einmal, danach gilt es für alle Spieler</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/leihcenter-erkennung.jpg" alt="Ein Fass im LeihCenter mit zwei Tunnelgräber Schaufeln. Der Tooltip der ersten zeigt ihre Verzauberungen und Lore, darunter die Zeile LeihCenter Tunnelgräber Schaufel(Ori) mit grünem Haken und 2 von 2 frei" width="815" height="335" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="kistentracker" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Für alle</p>
-          <h3>Wo ist mein Diamant?</h3>
-          <p>Das <b>Kisten-Gedächtnis</b> merkt sich, was in deinen Kisten liegt, sobald du eine öffnest und wieder schließt. Danach findest du jedes Item mit einer Suche, auch wenn dein Lager das reinste Chaos ist. Im Menü unter <b>Kisten</b> oder im Chat mit <b>/chronokit kiste Diamant</b>.</p>
-          <ul>
-            <li>Drei Ansichten: <b>Liste</b>, <b>Aufgeklappt</b> mit dem echten Inhalt jeder Kiste als Raster, und <b>Alle Items</b> zusammengezählt</li>
-            <li>Treffer mit <b>Menge und Entfernung</b>, die nächsten Kisten <b>leuchten</b> kräftig auf, mit Lichtsäule und in deiner Farbe, auf Wunsch auch durch Wände</li>
-            <li>Findet auch Verzauberungen und Namen, z. B. „Schärfe V“ oder deine Gamechanger-Spitzhacke, mit ihrem eigenen Aussehen, und was in Shulkerkisten in der Kiste liegt</li>
-            <li>Übersicht aller gemerkten Kisten, nach Ort sortiert, mit Inhalts-Vorschau; Shops und OPSUCHTs Kauf-Fenster zählen nicht als deine Kisten</li>
-            <li><b>Sparsam</b> gebaut: jede Welt und jeder CityBuild für sich, kleine Dateien, Lesen und Schreiben im Hintergrund. Auch mit 10.000 Kisten flüssig</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/kistentracker.jpg" alt="Die Seite Kisten-Gedächtnis in der Ansicht Aufgeklappt: oben die Knöpfe Liste, Aufgeklappt und Alle Items; die Truhe Erze ist als Raster mit Diamanten, Eisen- und Goldbarren, Redstone, Lapis und Smaragd zu sehen, darunter die Doppeltruhe Holz voller Stämme, jeweils mit Ort, Plätzen und wann zuletzt gesehen" width="1188" height="642" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="tagesankauf" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Für alle</p>
-          <h3>Was wollen die Händler heute?</h3>
-          <p>Das <b>Tagesankauf-HUD</b> zeigt dir, was der Jäger (<b>/hunter</b>), der Farmer (<b>/farmer</b>) und der Händler (<b>/merchant</b>) heute annehmen, wie viel du schon abgegeben hast und wie viel noch geht.</p>
-          <ul>
-            <li>Ein Balken je Händler: <b>abgegeben, noch frei</b> und wie viele der Items du gerade <b>im Inventar</b> hast</li>
-            <li>Wer für heute voll ist, verschwindet, das Fenster wird kleiner. Dazu die <b>Crops des Tages</b> mit Restzeit und deine offenen <b>Tages- und Wochenaufgaben</b> aus <b>/quests</b></li>
-            <li>Jeden Teil kannst du in den Einstellungen einzeln ausblenden</li>
-            <li>Das Item des Händlers steht sonst nirgends: Wer <b>/merchant</b> als Erster öffnet, teilt es mit allen ChronoKit-Spielern</li>
-            <li>ChronoKit liest nur den Chat und Fenster, die du selbst öffnest, und klickt nie etwas für dich</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/tagesankauf.jpg" alt="Das Tagesankauf-Fenster im HUD: Jäger mit Magmacreme und Schleimball, 1.240 von 2.500 abgegeben; Farmer mit Roter Pilz und Brot, 600 von 2.500; Händler mit Glas zu 0,5 Shards, 2.112 von 2.500; darunter Crops Rote Bete mit doppeltem Geld" width="1112" height="688" loading="lazy"></div></div>
-      </div>
-      <div class="row flip" id="kistenwert" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Für alle</p>
-          <h3>Was ist in dieser Kiste wie viel wert?</h3>
-          <p>Der <b>Kistenwert</b> zeigt jetzt neben der Kiste eine Liste: jedes Item mit Anzahl und Wert, nicht nur die Summe. Ein Klick auf den Balken klappt sie auf, „–“ wieder zu.</p>
-          <ul>
-            <li>Sortieren nach <b>Wert, Name oder Menge</b>, Beträge kurz (1,5k) oder ganz</li>
-            <li>Reiter für die <b>Kiste</b> und dein <b>Inventar</b>, lange Listen mit Seiten und Mausrad</li>
-            <li>Zeigst du auf eine Zeile, werden ihre Plätze in der Kiste <b>gold umrandet</b>, darunter Stückpreis und was in Shulkerkisten steckt</li>
-            <li>Einschalten unter <b>Einstellungen → Tooltips &amp; Werte</b>: „Kisten- und Shulkerwert“ und „Kistenwert als Liste“</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/kistenwert.jpg" alt="Eine geöffnete Truhe, links daneben die Liste Kistenwert: Gesamt 68.627 Dollar, darunter je Item Anzahl und Wert, oben Netheritbarren mal 3 für 25,2k; die Zeile Diamant mal 176 ist gezeigt, ihre drei Plätze in der Truhe sind gold umrandet, der Tooltip sagt 176 Stück, je 55,2 Dollar, zusammen 9.715 Dollar; unten Sortierung Wert, Kurzform 1,5k und Seite 1 von 3" width="1066" height="532" loading="lazy"></div></div>
-      </div>
-      <div class="row" id="inventar-knoepfe" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Für alle</p>
-          <h3>Deine Knöpfe, dein Platz.</h3>
-          <p>Die ChronoKit-Knöpfe im Inventar ordnest du jetzt <b>frei an</b>. Rechtsklick auf einen Knopf, dann ziehst du jeden einzeln dahin, wo du ihn haben willst: über, unter oder neben das Inventar, auch gemischt.</p>
-          <ul>
-            <li>Ein <b>Raster</b> mit festen Punkten: Die Knöpfe rasten ein und stehen symmetrisch zur Mitte</li>
-            <li>Aussehen wahlweise als <b>Kasten</b>, <b>einzeln</b> oder <b>nur als Symbole</b></li>
-            <li>Passt bei jeder GUI-Größe. Ist ein Platz belegt, etwa vom Rezeptbuch, rückt der Knopf zum nächsten freien Punkt</li>
-            <li><b>Standard</b> holt die alte Leiste zurück. Alles auch unter <b>Einstellungen → Inventar-Knöpfe</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/inventar-knoepfe.jpg" alt="Das Inventar mit offenem Rezeptbuch im Modus Knöpfe anordnen: im Fenster der Hinweis Ziehen – rastet ein und die Knöpfe Aussehen: Kasten, Raster: an, Standard, Abbrechen und Fertig; ringsum die Punkte des Rasters mit goldener Mittellinie, darunter die Leiste mit fünf Knöpfen als Kasten" width="1040" height="520" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="opshards-redcoins" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Jobstatistik</p>
-          <h3>Deine OPShards und Redcoins. Und dein bester Lohn.</h3>
-          <p>Die Jobstatistik zeigt jetzt auch, wie viele OPShards und Redcoins du hast und woher sie kommen.</p>
-          <ul>
-            <li><b>Kontostand</b> von OPShards und Redcoins, auf Wunsch auch im HUD</li>
-            <li><b>Eingänge und Ausgänge</b> Tag für Tag und nach Quelle: Ankauf, Quests, Spezialisierung, Angeln, Shardhändler</li>
-            <li><b>Lohn-Rekorde</b>: dein höchster Lohn je Job und aller Zeiten, dazu eine Liste der letzten Löhne</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/opshards-redcoins.jpg" alt="Jobstatistik, Reiter OPShards: Kontostand 141.945,62, Eingang +38.024, Ausgang -7.500, Saldo; darunter ein Balkendiagramm der Woche mit der Linie des Kontostands und die Eingänge nach Quelle: Ankauf, Sonstiges, Quests, Spezialisierung, Angeln" width="1188" height="656" loading="lazy"></div></div>
-      </div>
     </div>
   </section>
 
@@ -782,44 +926,42 @@
         </div>
         <div class="media"><div class="shot"><img src="/assets/chronokit/gokart-rennen.jpg" alt="Gokart-Rennen mit acht Fahrern: Platzierung oben rechts, Runde und Zeit oben links" width="1280" height="720" loading="lazy"></div></div>
       </div>
-      <div class="duo">
-        <div class="shot"><img src="/assets/chronokit/gokart-items.jpg" alt="Ein Kart fährt durch ein Itemfeld aus Amethyst mit schwebenden Itemboxen, unten rechts das gezogene Item: Funkenrakete, Linksklick" width="1200" height="675" loading="lazy"></div>
-        <div class="shot"><img src="/assets/chronokit/gokart-lobby.jpg" alt="Die Lobby eines Rennens: acht Fahrer, alle bereit, Code zum Teilen, Start-Knopf" width="896" height="590" loading="lazy"></div>
-      </div>
-      <div class="row" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Auf der Strecke</p>
-          <h3>Schanzen, Items und ein Hauch Chaos</h3>
-          <p>Seelaternen werden zur Sprungschanze mit Gleiter, Amethyst zu Itemboxen, Smaragdblöcke zu Smaragden. Wer weiter hinten liegt, bekommt die stärkeren Items.</p>
-          <ul class="items">
-            <li>Funkenrakete</li><li>Bienenschwarm</li><li>Schleimfalle</li><li>Spinnennetz</li>
-            <li>Zucker-Turbo</li><li>Totem-Schild</li><li>Enderperle</li><li>Frostatem</li>
-          </ul>
-        </div>
-        <div class="text">
-          <ul>
-            <li><b>Drift-Turbo in drei Stufen</b>: blau, orange, lila, je länger du driftest</li>
-            <li><b>Tricks</b> beim Absprung bringen Schub bei der Landung</li>
-            <li><b>Hilfsgeist</b>: fällst du runter oder drückst <code>R</code>, bringt er dich zurück auf die Strecke</li>
-            <li><b>Regenrennen</b> mit weniger Grip, <b>Fotofinish</b> und Mimis, die im Ziel jubeln</li>
-          </ul>
-          <p class="note" style="margin-top:14px">Gefahren wird nur in deinem Spiel: Die Strecke und die Karts sieht nur, wer mitfährt. Auf dem Server ändert sich kein Block.</p>
-        </div>
+      <div class="tiles" data-raster="gokart">
+        <!-- Neue Kacheln hier -->
+        <article class="tile" id="gokart-zuschauen">
+          <div class="text">
+            <p class="label">Zuschauen</p>
+            <h3>Rennen live verfolgen</h3>
+            <p>Stehst du neben einer gebauten Strecke, siehst du die laufenden Rennen live in der Welt. Bist du ausgestiegen oder nur zu Besuch, schaust du einfach weiter zu.</p>
+            <ul>
+              <li><b>„Zuschauen“</b> in der Lobby, auch wenn das Rennen schon läuft</li>
+              <li><b>Drei Kameras</b>: hinter dem Führenden, hinter einem Fahrer deiner Wahl oder von oben</li>
+              <li><b>Rangliste und Rundenzeiten</b> live, am Ende der Endstand</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/gokart-zuschauen.jpg" alt="Zuschauen auf der Ovalbahn: die Kamera hinter dem führenden Kart, oben links Runde 3 von 3 und die Zeit, oben rechts die Rangliste und die Rundenzeiten des Führenden" width="1188" height="668" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="gokart-strecke">
+          <div class="text">
+            <p class="label">Auf der Strecke</p>
+            <h3>Schanzen, Items und ein Hauch Chaos</h3>
+            <p>Seelaternen werden zur Sprungschanze mit Gleiter, Amethyst zu Itemboxen, Smaragdblöcke zu Smaragden. Wer weiter hinten liegt, bekommt die stärkeren Items.</p>
+            <ul class="items">
+              <li>Funkenrakete</li><li>Bienenschwarm</li><li>Schleimfalle</li><li>Spinnennetz</li>
+              <li>Zucker-Turbo</li><li>Totem-Schild</li><li>Enderperle</li><li>Frostatem</li>
+            </ul>
+            <ul>
+              <li><b>Drift-Turbo in drei Stufen</b>: blau, orange, lila, je länger du driftest</li>
+              <li><b>Tricks</b> beim Absprung bringen Schub bei der Landung</li>
+              <li><b>Hilfsgeist</b>: fällst du runter oder drückst <code>R</code>, bringt er dich zurück auf die Strecke</li>
+              <li><b>Regenrennen</b> mit weniger Grip, <b>Fotofinish</b> und Mimis, die im Ziel jubeln</li>
+            </ul>
+            <p class="note">Gefahren wird nur in deinem Spiel: Die Strecke und die Karts sieht nur, wer mitfährt. Auf dem Server ändert sich kein Block.</p>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/gokart-items.jpg" alt="Ein Kart fährt durch ein Itemfeld aus Amethyst mit schwebenden Itemboxen, unten rechts das gezogene Item: Funkenrakete, Linksklick" width="1200" height="675" loading="lazy"></div><div class="shot"><img src="/assets/chronokit/gokart-lobby.jpg" alt="Die Lobby eines Rennens: acht Fahrer, alle bereit, Code zum Teilen, Start-Knopf" width="896" height="590" loading="lazy"></div></div>
+        </article>
       </div>
 
-      <div class="row flip" id="gokart-zuschauen" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Zuschauen</p>
-          <h3>Rennen live verfolgen</h3>
-          <p>Stehst du neben einer gebauten Strecke, siehst du die laufenden Rennen live in der Welt. Bist du ausgestiegen oder nur zu Besuch, schaust du einfach weiter zu.</p>
-          <ul>
-            <li><b>„Zuschauen“</b> in der Lobby, auch wenn das Rennen schon läuft</li>
-            <li><b>Drei Kameras</b>: hinter dem Führenden, hinter einem Fahrer deiner Wahl oder von oben</li>
-            <li><b>Rangliste und Rundenzeiten</b> live, am Ende der Endstand</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/gokart-zuschauen.jpg" alt="Zuschauen auf der Ovalbahn: die Kamera hinter dem führenden Kart, oben links Runde 3 von 3 und die Zeit, oben rechts die Rangliste und die Rundenzeiten des Führenden" width="1188" height="668" loading="lazy"></div></div>
-      </div>
     </div>
   </section>
 
@@ -844,131 +986,129 @@
         </div>
       </div>
 
-      <div class="row" id="mimi-szenen" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimis</p>
-          <h3>Bis zu 100 Mimis, vier Sets und kleine Szenen</h3>
-          <p>Deine Mimis machen jetzt Dinge zusammen: Sie picknicken, stellen sich zum Gruppenfoto auf, spielen Orchester oder bauen einen Turm. Wer reitet, steigt dafür kurz ab.</p>
-          <ul>
-            <li><b>40 Mimis gratis</b>, bis zu <b>100</b> mit Plätzen aus dem Sternen-Laden, und <b>vier Sets</b>, etwa „Alltag“ und „Party“, jedes mit eigenen Mimis, mit einem Klick gewechselt</li>
-            <li><b>13 Szenen</b>: Picknick, Seifenblasen, Turmbau, Keks teilen, Flüstern, Regenschirm (nur bei Regen), Schabernack, Orchester, Polonaise, Gruppenfoto, Akrobatik, Papierflieger und eine Geschichte</li>
-            <li><b>Vier neue Arten</b>: am Allay hängend, auf einem fliegenden Zauberbuch, auf einem Axolotl und auf dem Kürbiskopf eines Schneemanns</li>
-            <li>Jede Karte zeigt dein Mimi <b>in 3D mit seiner Art</b></li>
-            <li><b>Abstand zu dir</b> stellst du selbst ein, und stehen viele Spieler beisammen, gibt es eine <b>Grenze für fremde Mimis</b>, die der nächsten Spieler zuerst</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-sets.jpg" alt="Mimi-Seite: die Sets Alltag mit 10, Party mit 3 und ein leeres Set; darunter die Mimi-Karten in 3D: Luna am Allay, Paul mit Hexenhut auf dem Zauberbuch, Mira auf dem Axolotl, Ben auf dem Schneemann, Kiki mit Krone auf dem Flugteppich, Ole auf dem Drachen, Fips am Ballon, Nala am Regenschirm, Bruno auf dem Schwein und Tilda auf der Biene" width="1188" height="641" loading="lazy"></div></div>
+      <div class="tiles-kopf"><h3>Mehr zu Mimis und Spielen</h3></div>
+      <div class="tiles" data-raster="mimis">
+        <!-- Neue Kacheln hier -->
+        <article class="tile" id="spiele-seite" data-neu="2.0.85">
+          <div class="text">
+            <p class="label">Spiele</p>
+            <h3>Eine eigene Seite für alle Spiele, dazu fünf neue</h3>
+            <p>Im Menü gibt es jetzt die Seite <b>Spiele</b>. Oben steht das Mimi-Gokart, darunter jedes Mimi-Spiel als Kachel. Ein Klick zeigt die Wahlmöglichkeiten, „Allein spielen“ und die Spieler in deiner Nähe zum Einladen.</p>
+            <ul>
+              <li><b>Mimi-Schach</b>: normal oder Mini 6×6, wahlweise mit Schachuhr. Deine Mimis stehen draußen auf einem echten Brett, dazu drei Computer-Stufen</li>
+              <li><b>Mimi-Seeschlacht</b>: Holzboote mit Mimi-Besatzung, nach einem Treffer schießt du noch einmal</li>
+              <li><b>Minenfeld</b>: Rasenblöcke über schlafenden Creepern, drei Stufen, ein Tagesfeld und Bestzeiten, zu zweit gewinnt der Schnellere</li>
+              <li><b>Heimwärts</b>: das Würfel-Brettspiel für 2 bis 4, freie Plätze spielen Computer-Mimis</li>
+              <li><b>Eisschollen</b>: ein Eisfeld über Wasser, das unter den Füßen bricht, für bis zu 8 Spieler</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/spiele-seite.jpg" alt="Die Seite Spiele im ChronoKit-Menü: oben das Banner Mimi-Gokart mit Rennstrecke und sechs Knöpfen wie Allein fahren, Kopf an Kopf und Bestzeiten, darunter die Spiele als Kacheln, Mimi-Schach, Mimi-Seeschlacht, Minenfeld, Heimwärts und Eisschollen jeweils mit NEU, dazu Vier in Reihe" width="1188" height="653" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimi-seite">
+          <div class="text">
+            <p class="label">Mimis</p>
+            <h3>Die neue Mimi-Seite: alles auf einen Blick</h3>
+            <p>Auch mit vielen Mimis behältst du den Überblick. Links stehen alle als kleine Kacheln, rechts bearbeitest du das gewählte, ohne die Seite zu wechseln. Alle Menüs haben dazu einen ruhigeren, klareren Stil bekommen.</p>
+            <ul>
+              <li><b>Kleine Kacheln</b>: bis zu 40 Mimis ohne Scrollen</li>
+              <li><b>Rechts die Vorschau</b> zum Drehen mit der Maus, darunter Name, Aussehen, Art und Verhalten</li>
+              <li><b>Suche</b> nach Name oder Art, <b>Filter</b> für Boden, Luft, Auf dir und Tiere, dazu Sortieren</li>
+              <li><b>Ziehen zum Umstellen</b>, und ein Klick auf das aktive Set benennt es um</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-seite.jpg" alt="Die neue Mimi-Seite im ChronoKit-Menü: links 30 Mimis als kleine Kacheln mit den Set-Reitern Alltag, Party und Set 3 und den Filtern Alle, Boden, Luft und Auf dir, rechts groß der Mitläufer zum Drehen mit Duplizieren und Löschen, darunter Name, Skin, Größe und Kommt mit" width="1188" height="642" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="tierfreunde">
+          <div class="text">
+            <p class="label">Mimis</p>
+            <h3>Tierfreunde: Hunde, Katzen und mehr</h3>
+            <p>20 Tiere, die selbst neben dir herlaufen, ganz ohne Reiter. Jedes mit Fell-Vorlagen, eigener Augenfarbe und fünf Farbbereichen für deine eigenen Farben.</p>
+            <ul>
+              <li><b>Husky</b> in sechs Fellen, Augen auch eisblau oder zweifarbig: heult bei Sonnenuntergang, wälzt sich im Schnee und buddelt</li>
+              <li><b>Schlittenhunde</b>: Fährt dein Mimi Schlitten, ziehen ihn bis zu sechs Huskys</li>
+              <li><b>Hunde</b>: Golden Retriever, Schäferhund, Corgi, Mops, Dackel, Border Collie und Dalmatiner holen Stöckchen und wedeln</li>
+              <li><b>Katzen</b>: Tigerkatze, schwarze Katze, Siam und Maine Coon putzen sich und jagen Schmetterlinge</li>
+              <li><b>Klein und besonders</b>: Hase, Meerschweinchen, Igel, Frettchen, Roter Panda, Pinguin, Waschbär und Otter</li>
+              <li>Husky, Golden Retriever, Tigerkatze und Hase gibt es gratis, die anderen im Sternen-Laden</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/tierfreunde.jpg" alt="Die 20 Tierfreunde einzeln auf einer Wiese: acht Hunde mit dem Husky vorn, vier Katzen, Hase, Meerschweinchen, Igel, Frettchen, Roter Panda, Pinguin, Waschbär und Otter" width="1188" height="734" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimi-reittiere">
+          <div class="text">
+            <p class="label">Mimis</p>
+            <h3>Mimis auf Mini-Reittieren</h3>
+            <p>14 neue Arten: ein Steckenpferd und kleine Tiere und Monster, auf denen dein Mimi reitet. Alle im Kleinformat, alle in deinen eigenen Farben.</p>
+            <ul>
+              <li><b>Steckenpferd</b>: galoppiert neben dir her und bäumt sich auf, wenn du stehen bleibst</li>
+              <li><b>Tiere</b>: Kuh mit Pilzkuh, Schaf in Wunschfarbe, Esel mit Kisten und ein Hoglin-Ferkel</li>
+              <li><b>Monster in klein</b>: Creeper, der zischt und nur „Puff“ macht, Spinne, Skelettpferdchen, Endermännchen, Eisengolem mit Mohnblume, Magmawürfel, Lohe, Wärterchen und Breeze</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimis-reittiere.jpg" alt="Mimis auf ihren neuen Mini-Reittieren nebeneinander: Magmawürfel, Pilzkuh, Lohe, Creeper, Schaf, Eisengolem, Steckenpferd, Endermännchen, Spinne, Wärterchen, Esel, Hoglin, Breeze und Skelettpferdchen" width="1188" height="669" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimis-am-koerper">
+          <div class="text">
+            <p class="label">Mimis</p>
+            <h3>Mimis, die an dir hängen</h3>
+            <p>Acht neue Arten: Sechs wohnen direkt an dir, in der Bauchtasche, am Gürtel, um den Hals, am Bein, huckepack oder in der Kapuze. Zwei hüpfen und rollen neben dir.</p>
+            <ul>
+              <li><b>Bauchtasche</b>: knabbert einen Keks und schaut danach umher</li>
+              <li><b>Mimi-Anhänger</b> am Gürtel: pendelt bei jedem Schritt und schwingt beim Anhalten aus</li>
+              <li><b>Halskette</b>: ein goldenes Amulett, in dem dein Mimi steht und winkt</li>
+              <li><b>Beinklammer, Huckepack und Kapuze</b>: klammern, schauen über die Schulter oder aus dem Nacken</li>
+              <li><b>Pogo-Stick und Einrad</b>: hüpfen und balancieren neben dir her</li>
+              <li>Der Rucksack hat jetzt <b>Träger</b>, der Regenschirm steckt in der Hand, und bei Emotes gehen die Mimis an dir mit</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimis-am-koerper.jpg" alt="Spieler von schräg vorn: ein Mimi schaut aus der orangen Bauchtasche, ein zweites klammert am Bein, daneben fahren Mimis auf Einrad und Pogo-Stick" width="1188" height="669" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimi-spiele">
+          <div class="text">
+            <p class="label">Mimi-Spiele</p>
+            <h3>Tanzen mit Stufen, spielen mit Publikum</h3>
+            <p>Die Mimi-Spiele sind schöner geworden, und der Tanz ist jetzt ein richtiges Rhythmusspiel.</p>
+            <ul>
+              <li><b>Tanz mit 13 eigenen Liedern</b> aus freier Klassik und Volksliedern, in <b>vier Stufen</b> von Leicht bis Experte</li>
+              <li><b>Bewertungen, Combo und Haltenoten</b>, dazu <b>„Dein Lied“</b> zu deiner eigenen Musik</li>
+              <li><b>Neu: eigene Tasten</b>, zum Beispiel D F J K, und wahlweise <b>5 Linien</b> mit einer Mitte. Im Battle tanzt jeder mit seiner Wahl, die Pfeile kommen für beide zur selben Zeit</li>
+              <li><b>Schere-Stein-Papier</b> deckt beide Züge auf, <b>Vier gewinnt</b> läuft auf einem echten Brett, <b>Fußball</b> hat Platz und Tore</li>
+              <li><b>Fans</b> schauen zu, und am Ende gibt es ein <b>Siegerbild</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-spiele.jpg" alt="Links der Tanz mit Pfeilen in vier Bahnen, Combo 5 und Perfekt. Rechts oben Schere-Stein-Papier: Papier schlägt Stein, daneben die aufgedeckten Züge über den Mimis. Rechts unten die Tanzfläche mit Mimis als Fans" width="1188" height="560" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimi-ohren">
+          <div class="text">
+            <p class="label">Mimi-Aussehen</p>
+            <h3>Ohren für deine Mimis. Und alles mit Bild.</h3>
+            <p>Die zehn Tier-Ohren gibt es jetzt auch für deine Mimis. Hüte, Ohren und Flügel suchst du dir in Bild-Kacheln aus, die zeigen, wie dein Mimi damit aussieht.</p>
+            <ul>
+              <li><b>Zehn Paar Ohren</b> in ihren fertigen Farben, zum Beispiel Polarfuchs oder Panda</li>
+              <li><b>„Wie meine Ohren“</b>: dein Mimi trägt immer die gleichen Ohren wie du, in deinen Farben</li>
+              <li>Die Ohren <b>zucken</b> und <b>schaukeln</b> wie bei dir</li>
+              <li>Die Mimi-Karten zeigen jetzt Hut und Ohren</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-ohren.jpg" alt="Mimi-Seite, Aussehen: die zehn Ohren und „Wie meine“ als Bild-Kacheln, darunter die Farben der Fuchsohren" width="1188" height="640" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="mimi-szenen">
+          <div class="text">
+            <p class="label">Mimis</p>
+            <h3>Bis zu 100 Mimis, vier Sets und kleine Szenen</h3>
+            <p>Deine Mimis machen jetzt Dinge zusammen: Sie picknicken, stellen sich zum Gruppenfoto auf, spielen Orchester oder bauen einen Turm. Wer reitet, steigt dafür kurz ab.</p>
+            <ul>
+              <li><b>40 Mimis gratis</b>, bis zu <b>100</b> mit Plätzen aus dem Sternen-Laden, und <b>vier Sets</b>, etwa „Alltag“ und „Party“, jedes mit eigenen Mimis, mit einem Klick gewechselt</li>
+              <li><b>13 Szenen</b>: Picknick, Seifenblasen, Turmbau, Keks teilen, Flüstern, Regenschirm (nur bei Regen), Schabernack, Orchester, Polonaise, Gruppenfoto, Akrobatik, Papierflieger und eine Geschichte</li>
+              <li><b>Vier neue Arten</b>: am Allay hängend, auf einem fliegenden Zauberbuch, auf einem Axolotl und auf dem Kürbiskopf eines Schneemanns</li>
+              <li>Jede Karte zeigt dein Mimi <b>in 3D mit seiner Art</b></li>
+              <li><b>Abstand zu dir</b> stellst du selbst ein, und stehen viele Spieler beisammen, gibt es eine <b>Grenze für fremde Mimis</b>, die der nächsten Spieler zuerst</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-sets.jpg" alt="Mimi-Seite: die Sets Alltag mit 10, Party mit 3 und ein leeres Set; darunter die Mimi-Karten in 3D: Luna am Allay, Paul mit Hexenhut auf dem Zauberbuch, Mira auf dem Axolotl, Ben auf dem Schneemann, Kiki mit Krone auf dem Flugteppich, Ole auf dem Drachen, Fips am Ballon, Nala am Regenschirm, Bruno auf dem Schwein und Tilda auf der Biene" width="1188" height="641" loading="lazy"></div></div>
+        </article>
       </div>
 
-      <div class="row flip" id="mimi-ohren" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimi-Aussehen</p>
-          <h3>Ohren für deine Mimis. Und alles mit Bild.</h3>
-          <p>Die zehn Tier-Ohren gibt es jetzt auch für deine Mimis. Hüte, Ohren und Flügel suchst du dir in Bild-Kacheln aus, die zeigen, wie dein Mimi damit aussieht.</p>
-          <ul>
-            <li><b>Zehn Paar Ohren</b> in ihren fertigen Farben, zum Beispiel Polarfuchs oder Panda</li>
-            <li><b>„Wie meine Ohren“</b>: dein Mimi trägt immer die gleichen Ohren wie du, in deinen Farben</li>
-            <li>Die Ohren <b>zucken</b> und <b>schaukeln</b> wie bei dir</li>
-            <li>Die Mimi-Karten zeigen jetzt Hut und Ohren</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-ohren.jpg" alt="Mimi-Seite, Aussehen: die zehn Ohren und „Wie meine“ als Bild-Kacheln, darunter die Farben der Fuchsohren" width="1188" height="640" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="mimi-spiele" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimi-Spiele</p>
-          <h3>Tanzen mit Stufen, spielen mit Publikum</h3>
-          <p>Die Mimi-Spiele sind schöner geworden, und der Tanz ist jetzt ein richtiges Rhythmusspiel.</p>
-          <ul>
-            <li><b>Tanz mit 13 eigenen Liedern</b> aus freier Klassik und Volksliedern, in <b>vier Stufen</b> von Leicht bis Experte</li>
-            <li><b>Bewertungen, Combo und Haltenoten</b>, dazu <b>„Dein Lied“</b> zu deiner eigenen Musik</li>
-            <li><b>Neu: eigene Tasten</b>, zum Beispiel D F J K, und wahlweise <b>5 Linien</b> mit einer Mitte. Im Battle tanzt jeder mit seiner Wahl, die Pfeile kommen für beide zur selben Zeit</li>
-            <li><b>Schere-Stein-Papier</b> deckt beide Züge auf, <b>Vier gewinnt</b> läuft auf einem echten Brett, <b>Fußball</b> hat Platz und Tore</li>
-            <li><b>Fans</b> schauen zu, und am Ende gibt es ein <b>Siegerbild</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-spiele.jpg" alt="Links der Tanz mit Pfeilen in vier Bahnen, Combo 5 und Perfekt. Rechts oben Schere-Stein-Papier: Papier schlägt Stein, daneben die aufgedeckten Züge über den Mimis. Rechts unten die Tanzfläche mit Mimis als Fans" width="1188" height="560" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="mimis-am-koerper" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimis</p>
-          <h3>Mimis, die an dir hängen</h3>
-          <p>Acht neue Arten: Sechs wohnen direkt an dir, in der Bauchtasche, am Gürtel, um den Hals, am Bein, huckepack oder in der Kapuze. Zwei hüpfen und rollen neben dir.</p>
-          <ul>
-            <li><b>Bauchtasche</b>: knabbert einen Keks und schaut danach umher</li>
-            <li><b>Mimi-Anhänger</b> am Gürtel: pendelt bei jedem Schritt und schwingt beim Anhalten aus</li>
-            <li><b>Halskette</b>: ein goldenes Amulett, in dem dein Mimi steht und winkt</li>
-            <li><b>Beinklammer, Huckepack und Kapuze</b>: klammern, schauen über die Schulter oder aus dem Nacken</li>
-            <li><b>Pogo-Stick und Einrad</b>: hüpfen und balancieren neben dir her</li>
-            <li>Der Rucksack hat jetzt <b>Träger</b>, der Regenschirm steckt in der Hand, und bei Emotes gehen die Mimis an dir mit</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimis-am-koerper.jpg" alt="Spieler von schräg vorn: ein Mimi schaut aus der orangen Bauchtasche, ein zweites klammert am Bein, daneben fahren Mimis auf Einrad und Pogo-Stick" width="1188" height="669" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="mimi-reittiere" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimis</p>
-          <h3>Mimis auf Mini-Reittieren</h3>
-          <p>14 neue Arten: ein Steckenpferd und kleine Tiere und Monster, auf denen dein Mimi reitet. Alle im Kleinformat, alle in deinen eigenen Farben.</p>
-          <ul>
-            <li><b>Steckenpferd</b>: galoppiert neben dir her und bäumt sich auf, wenn du stehen bleibst</li>
-            <li><b>Tiere</b>: Kuh mit Pilzkuh, Schaf in Wunschfarbe, Esel mit Kisten und ein Hoglin-Ferkel</li>
-            <li><b>Monster in klein</b>: Creeper, der zischt und nur „Puff“ macht, Spinne, Skelettpferdchen, Endermännchen, Eisengolem mit Mohnblume, Magmawürfel, Lohe, Wärterchen und Breeze</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimis-reittiere.jpg" alt="Mimis auf ihren neuen Mini-Reittieren nebeneinander: Magmawürfel, Pilzkuh, Lohe, Creeper, Schaf, Eisengolem, Steckenpferd, Endermännchen, Spinne, Wärterchen, Esel, Hoglin, Breeze und Skelettpferdchen" width="1188" height="669" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="tierfreunde" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimis</p>
-          <h3>Tierfreunde: Hunde, Katzen und mehr</h3>
-          <p>20 Tiere, die selbst neben dir herlaufen, ganz ohne Reiter. Jedes mit Fell-Vorlagen, eigener Augenfarbe und fünf Farbbereichen für deine eigenen Farben.</p>
-          <ul>
-            <li><b>Husky</b> in sechs Fellen, Augen auch eisblau oder zweifarbig: heult bei Sonnenuntergang, wälzt sich im Schnee und buddelt</li>
-            <li><b>Schlittenhunde</b>: Fährt dein Mimi Schlitten, ziehen ihn bis zu sechs Huskys</li>
-            <li><b>Hunde</b>: Golden Retriever, Schäferhund, Corgi, Mops, Dackel, Border Collie und Dalmatiner holen Stöckchen und wedeln</li>
-            <li><b>Katzen</b>: Tigerkatze, schwarze Katze, Siam und Maine Coon putzen sich und jagen Schmetterlinge</li>
-            <li><b>Klein und besonders</b>: Hase, Meerschweinchen, Igel, Frettchen, Roter Panda, Pinguin, Waschbär und Otter</li>
-            <li>Husky, Golden Retriever, Tigerkatze und Hase gibt es gratis, die anderen im Sternen-Laden</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/tierfreunde.jpg" alt="Die 20 Tierfreunde einzeln auf einer Wiese: acht Hunde mit dem Husky vorn, vier Katzen, Hase, Meerschweinchen, Igel, Frettchen, Roter Panda, Pinguin, Waschbär und Otter" width="1188" height="734" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="mimi-seite" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Mimis</p>
-          <h3>Die neue Mimi-Seite: alles auf einen Blick</h3>
-          <p>Auch mit vielen Mimis behältst du den Überblick. Links stehen alle als kleine Kacheln, rechts bearbeitest du das gewählte, ohne die Seite zu wechseln. Alle Menüs haben dazu einen ruhigeren, klareren Stil bekommen.</p>
-          <ul>
-            <li><b>Kleine Kacheln</b>: bis zu 40 Mimis ohne Scrollen</li>
-            <li><b>Rechts die Vorschau</b> zum Drehen mit der Maus, darunter Name, Aussehen, Art und Verhalten</li>
-            <li><b>Suche</b> nach Name oder Art, <b>Filter</b> für Boden, Luft, Auf dir und Tiere, dazu Sortieren</li>
-            <li><b>Ziehen zum Umstellen</b>, und ein Klick auf das aktive Set benennt es um</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/mimi-seite.jpg" alt="Die neue Mimi-Seite im ChronoKit-Menü: links 30 Mimis als kleine Kacheln mit den Set-Reitern Alltag, Party und Set 3 und den Filtern Alle, Boden, Luft und Auf dir, rechts groß der Mitläufer zum Drehen mit Duplizieren und Löschen, darunter Name, Skin, Größe und Kommt mit" width="1188" height="642" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="spiele-seite" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Spiele</p>
-          <h3>Eine eigene Seite für alle Spiele, dazu fünf neue</h3>
-          <p>Im Menü gibt es jetzt die Seite <b>Spiele</b>. Oben steht das Mimi-Gokart, darunter jedes Mimi-Spiel als Kachel. Ein Klick zeigt die Wahlmöglichkeiten, „Allein spielen“ und die Spieler in deiner Nähe zum Einladen.</p>
-          <ul>
-            <li><b>Mimi-Schach</b>: normal oder Mini 6×6, wahlweise mit Schachuhr. Deine Mimis stehen draußen auf einem echten Brett, dazu drei Computer-Stufen</li>
-            <li><b>Mimi-Seeschlacht</b>: Holzboote mit Mimi-Besatzung, nach einem Treffer schießt du noch einmal</li>
-            <li><b>Minenfeld</b>: Rasenblöcke über schlafenden Creepern, drei Stufen, ein Tagesfeld und Bestzeiten, zu zweit gewinnt der Schnellere</li>
-            <li><b>Heimwärts</b>: das Würfel-Brettspiel für 2 bis 4, freie Plätze spielen Computer-Mimis</li>
-            <li><b>Eisschollen</b>: ein Eisfeld über Wasser, das unter den Füßen bricht, für bis zu 8 Spieler</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/spiele-seite.jpg" alt="Die Seite Spiele im ChronoKit-Menü: oben das Banner Mimi-Gokart mit Rennstrecke und sechs Knöpfen wie Allein fahren, Kopf an Kopf und Bestzeiten, darunter die Spiele als Kacheln, Mimi-Schach, Mimi-Seeschlacht, Minenfeld, Heimwärts und Eisschollen jeweils mit NEU, dazu Vier in Reihe" width="1188" height="653" loading="lazy"></div></div>
-      </div>
     </div>
   </section>
 
@@ -992,324 +1132,309 @@
         <div class="media"><div class="shot"><img src="/assets/chronokit/cosmetics.jpg" alt="Cosmetics-Seite: Drachenschwingen in Glut und die Chrono-Krone angelegt, rechts die drehbare Vorschau" width="1274" height="829" loading="lazy"></div></div>
       </div>
 
-      <div class="row flip" id="ohren">
-        <div class="text">
-          <p class="label">Neu · Tier-Ohren</p>
-          <h3>Zehn Paar Ohren, in deinen Farben</h3>
-          <p>Hasen-, Schlapp-, Katzen-, Fuchs-, Wolfs-, Hunde-, Bären-, Maus-, Kuh- und Rentierohren. Grob gepixelt wie Minecraft selbst.</p>
-          <ul>
-            <li><b>Fertige Farben</b> je Paar, zum Beispiel Rotfuchs, Panda oder Grau getigert</li>
-            <li><b>Eigene Farben</b>: Fell, Spitzen, Innenseite, Muster und Schmuck einzeln einstellen</li>
-            <li>Stehende Ohren <b>zucken</b> ab und zu, Schlappohren <b>schaukeln</b> beim Gehen</li>
-            <li>Unter einem Helm sind sie versteckt</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/cosmetics-ohren.jpg" alt="Cosmetics-Seite, Reiter Kopf: Fuchsohren in Rotfuchs angelegt, darunter die Farbteile Fell, Fellspitzen, Ohr innen, Muster und Schmuck" width="1188" height="640" loading="lazy"></div></div>
+      <div class="tiles-kopf"><h3>Alle Cosmetics</h3><div class="filter" role="group" aria-label="Cosmetics filtern"><button type="button" data-filter="alle" aria-pressed="true">Alle</button><button type="button" data-filter="reittier" aria-pressed="false">Reittiere</button><button type="button" data-filter="set" aria-pressed="false">Sets</button><button type="button" data-filter="kostuem" aria-pressed="false">Kostüme</button><button type="button" data-filter="kopf" aria-pressed="false">Kopf &amp; Hand</button><button type="button" data-filter="aura" aria-pressed="false">Auren</button><button type="button" data-filter="farben" aria-pressed="false">Farben &amp; Menü</button></div></div>
+      <div class="tiles" data-raster="cosmetics">
+        <!-- Neue Kacheln hier -->
+        <article class="tile" id="frostschleife" data-kat="set" data-neu="2.0.92">
+          <div class="text">
+            <p class="label">Winter-Set</p>
+            <h3>Das Frostschleife-Set.</h3>
+            <p>Ein Winter-Outfit in Pflaumensamt und weißem Plüsch, mit drei passenden Teilen. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Kleid</b> mit rosa Schleifen, Schneeflocken auf dem Rock, Rüschen-Unterrock, Handschuhen und Plüschstiefeln</li>
+              <li><b>Haarschleife</b> mit Karo, Schneeflocke, schwingenden Bändern und Kristallanhänger, oder <b>Ohrenschützer</b> aus weißem Plüsch</li>
+              <li><b>Karo-Schal</b>, vorne geknotet, die Fransen schwingen beim Gehen</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/frostschleife.jpg" alt="Links eine Figur von vorn im pflaumenfarbenen Frostschleife-Kleid mit weißem Plüsch, rosa Schleifen und Schneeflocken, dazu weiße Ohrenschützer und ein Karo-Schal. Rechts dieselbe Figur von hinten mit der großen karierten Haarschleife" width="1188" height="669" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="formel-renner" data-kat="reittier" data-neu="2.0.92">
+          <div class="text">
+            <p class="label">Reittier im Sternen-Laden</p>
+            <h3>Der Formel-Renner.</h3>
+            <p>Das vierte Reittier: ein offener Rennwagen in klassischem Rennrot, mit Halo, Front- und Heckflügel. Leg ihn in der Garderobe unter <b>Reittier</b> an und setz dich ins Cockpit. Wer ChronoKit hat, sieht dich fahren. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li>Die <b>Vorderräder lenken mit</b>, das Lenkrad dreht sich, und deine Hände bleiben dran</li>
+              <li>Im Sprint legen sich die <b>Flügel flach</b>, in scharfen Kurven <b>qualmt der Hinterreifen</b>, beim Landen sprühen <b>Funken</b> unter dem Boden</li>
+              <li>Beim Schleichen geht es in die <b>Boxengasse</b> mit blinkendem Regenlicht, im Flug kommt eine <b>blaue Flamme</b> aus dem Auspuff</li>
+              <li><b>Fünf Vorlagen</b> und <b>eigene Farben</b> in 5 Bereichen, <b>legendär</b> im Sternen-Laden</li>
+              <li>Neu für alle Reittiere: Gegenstände auf dem Kopf und in der Zweithand werden beim Reiten <b>ausgeblendet</b>, OPSUCHT-Fahrzeuge und Rucksäcke verdecken dein Reittier nicht mehr (Cosmetics → Anzeige)</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/formel-renner.jpg" alt="Links der rote Formel-Renner bei Tag schräg von vorn: Fahrer im Cockpit unter dem Halo, weißer Streifen über der Nase, eingeschlagene Vorderräder mit gelbem Reifenstreifen. Rechts derselbe Wagen bei Nacht im Flug, aus dem Auspuff kommt eine blaue Flamme" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="lotus-aura" data-kat="aura" data-neu="2.0.87">
+          <div class="text">
+            <p class="label">Kostenlos für alle</p>
+            <h3>Die Lotus-Aura.</h3>
+            <p>Fünf leuchtende Lotusblüten reiten auf zwei Lichtschleiern um dich herum, dazu fallende Blütenblätter und Funken. Nicht im Sternen-Laden: Sie ist für alle frei.</p>
+            <ul>
+              <li><b>10 Farbschemata</b> von Kirschblüte über Jade und Lavendel bis Nordlicht, dazu eigene Farben für alle fünf Bereiche</li>
+              <li>Die Blüten weichen vor deinem Gesicht aus und passen sich beim Schleichen, Gleiten und Reiten an</li>
+              <li>Blätter und Funken folgen deiner Partikel-Einstellung</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/lotus-aura.jpg" alt="Drei Bilder der Lotus-Aura: links bei Nacht in Kirschblüte mit rosa Blüten und rosa Lichtschleiern, in der Mitte in Jade mit mintgrünen Blüten und goldenem Schleier, rechts bei Tag in Nordlicht mit grünem Schleier und violetten Blüten" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="wandler-set" data-kat="set" data-neu="2.0.86">
+          <div class="text">
+            <p class="label">Set im Sternen-Laden</p>
+            <h3>Das Wandler-Set. Aus dir wird ein Auto. Fast.</h3>
+            <p>Mit dem Emote <b>Verwandlung</b> klappen rote Teile aus Armen und Rücken, ein Sportwagen setzt sich zusammen, und dann steht da eine Rostlaube. Wie sie endet, ist jedes Mal eine Überraschung.</p>
+            <ul>
+              <li><b>Emotes</b>: Verwandlung, Rostlauben-Fahrt und Boxenstopp</li>
+              <li><b>Teile</b>: Kühlergrill-Helm mit Scheinwerfern, Spiegel-Ohren mit Antenne, Rad-Schultern, Türflügel, Auspuff-Jetpack, Mini-Auto-Begleiter und Wackeldackel</li>
+              <li><b>Effekte</b>: Reifenspur, Funkenflug und Tacho-Ring</li>
+              <li>Alles im <b>Sternen-Laden</b>, mit Lacken von Rennrot bis Rostlaube und eigenen Farben</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/wandler-set.jpg" alt="Drei Bilder: links eine Figur mit rotem Kühlergrill-Helm, gelben Scheinwerfer-Augen und roten Rädern auf den Schultern; in der Mitte die mintgrüne Rostlaube mit Rostflecken, Koffer auf dem Dach und schiefer grauer Tür; rechts von hinten das rote Auspuff-Jetpack mit zwei Chromrohren" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="glasur-set" data-kat="set" data-neu="2.0.86">
+          <div class="text">
+            <p class="label">Set im Sternen-Laden</p>
+            <h3>Das Glasur-Set. Zum Anbeißen.</h3>
+            <p>Zehn süße Teile und zwei Emotes, alles im Sternen-Laden und in eigenen Farben. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Kopf</b>: Glasurkrone mit Kirschen, Cupcake-Haube mit brennender Kerze, schwebender Donut-Heiligenschein und wackelnde Gummibär-Ohren</li>
+              <li><b>Rücken</b>: Waffelflügel und durchscheinende Bonbonglas-Flügel, dazu der Macaron-Begleiter auf deiner Schulter</li>
+              <li><b>Effekte</b>: Streusel-Regen, Zuckerwatte-Wolke im Flug und eine Glasurspur beim Laufen</li>
+              <li><b>Emotes</b>: Kerzen auspusten mit Torte und Streusel-Konfetti, und der Gummibär-Ritt</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/glasur-set.jpg" alt="Drei Bilder: links eine Figur mit rosa Glasurkrone, Kirschen und einem lächelnden Macaron auf der Schulter; in der Mitte von hinten die bunten Bonbonglas-Flügel und ein schwebender Donut über dem Kopf; rechts eine Figur, die auf einem großen roten Gummibären reitet" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="himmelswal" data-kat="reittier" data-neu="2.0.85">
+          <div class="text">
+            <p class="label">Reittier im Sternen-Laden</p>
+            <h3>Der Himmelswal.</h3>
+            <p>Das dritte Reittier: ein leuchtender Buckelwal mit Sternband, der mit dir durch den Himmel zieht. Leg ihn in der Garderobe unter <b>Reittier</b> an und nimm im Sattel Platz. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li>Er <b>springt beim Abheben</b> wie aus dem Wasser, gleitet, rollt im schnellen Flug einmal herum und landet mit einem <b>Flukenschlag</b> in einer Wolke</li>
+              <li><b>Singt</b> mit Lichtringen, bläst eine Fontäne und hat einen Schwarm <b>leuchtender Begleitfische</b> und eine Wolkenspur</li>
+              <li>Nachts leuchten Sternband, Diadem und Laternen, und im Stand <b>dreht er sich mit deinem Blick</b>, so wie jetzt auch Glutdrache und Kitsune</li>
+              <li><b>Vier Vorlagen</b> und <b>eigene Farben</b> in 12 Bereichen, <b>legendär</b> im Sternen-Laden</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/himmelswal.jpg" alt="Links der Himmelswal bei Tag von der Seite: ein dunkelblauer Buckelwal mit türkisem Sternband, goldenen Sternen und Diadem, oben ein Sattel mit Reiter, Wimpel und Laterne, daneben leuchtende Fische. Rechts derselbe Wal bei Nacht, Sternband und Laternen leuchten" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="zauberwelle" data-kat="set" data-neu="2.0.84">
+          <div class="text">
+            <p class="label">Kostenlos · Fünf Sets</p>
+            <h3>Lichterzauber, Nachtzauber, Arkan, Chrono und Alchemie.</h3>
+            <p>Fünf neue Sets mit Auren, Rückenteilen und Effekten. Alle sind kostenlos und ohne Sternen-Laden, jedes Teil gibt es auch in eigenen Farben.</p>
+            <ul>
+              <li><b>Auren</b>: Schwebende Kerzen, Arkane Glyphen, Chrono-Zahnräder mit der echten Uhrzeit, Bücherseiten und Elementkugeln, dazu aus dem Nachtzauber Geisterschmetterlinge, Mondsicheln, Schattenranken und die Sternenkuppel</li>
+              <li><b>Rücken</b>: Geisterlaternen-Kette, Schwebende Schriftrolle, Feenflügel und der Sternenumhang mit einer Galaxie, die sich innen langsam dreht</li>
+              <li><b>Kopf und Hüfte</b>: Kerzenkrone mit acht brennenden Kerzen und Trank-Gürtel mit blubbernden Fläschchen</li>
+              <li><b>Effekte</b>: Runen-Landung nach einem tiefen Fall, Nachbilder beim Sprinten, Nebel beim Schleichen und Traumwolken</li>
+              <li><b>Job-Aufstieg</b>: eine Lichtsäule mit Funken, wenn dein OPSUCHT-Job ein Level aufsteigt</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/zauberwelle.jpg" alt="Fünf Figuren: links die Kerzenkrone mit brennenden Kerzen, darüber schwebende Kerzen; daneben die Sternenkuppel als durchsichtiger Nachthimmel mit Sternen über der Figur; in der Mitte von hinten durchsichtige Feenflügel in Regenbogenfarben; daneben der nachtblaue Sternenumhang mit Goldkante und funkelnden Sternen; rechts die Elementkugeln, Feuer, Wasser und Erde kreisen um die Figur" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="in-der-hand" data-kat="kopf" data-neu="2.0.84">
+          <div class="text">
+            <p class="label">Kostenlos · In der Hand</p>
+            <h3>Etwas in der Hand.</h3>
+            <p>Die Garderobe hat einen neuen Platz: <b>Hand</b>. Was du dort anlegst, trägst du in der Hand mit dir herum. Alles neu und kostenlos, ohne Sternen-Laden. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Laterne</b>, dazu Sturm-, Geister- und Kürbislaterne: Sie pendelt beim Gehen nach und leuchtet nachts warm um dich</li>
+              <li><b>Kerze</b>: Wachs tropft, die Flamme neigt sich beim Rennen, unter Wasser geht sie aus</li>
+              <li><b>Zauberstab</b>: zieht beim Schwingen Funken nach, beim Schlagen gibt es einen Funkenstoß</li>
+              <li><b>Chrono-Sanduhr</b>: Leuchtender Sand rieselt, jede volle Minute dreht sie sich von selbst um</li>
+              <li><b>Kristallkugel</b>, <b>Glühwürmchen-Glas</b> und <b>Wanderstab mit Laterne</b>, alle in eigenen Farben</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/in-der-hand.jpg" alt="Vier Figuren mit etwas in der Hand: eine bronzene Laterne mit Kerze, ein Zauberstab mit leuchtend blauem Kristall, eine goldene Sanduhr mit türkisem Sand und eine Kristallkugel mit violettem Nebel auf einem Messing-Halter" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="kitsune" data-kat="reittier" data-neu="2.0.78">
+          <div class="text">
+            <p class="label">Reittier im Sternen-Laden</p>
+            <h3>Der Kristall-Kitsune.</h3>
+            <p>Das zweite Reittier: ein weißer Fuchs mit neun lila Schweifen, türkisen Pfoten und Amethysten. Leg ihn in der Garderobe unter <b>Reittier</b> an und nimm die Zügel. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li>Er <b>trabt, galoppiert, springt und schleicht</b> mit dir, und beim Fliegen läuft er durch den Himmel. Jeder Schweif schwingt für sich</li>
+              <li>Die Schweife fächern sich zur Seite auf, so <b>siehst du dich auch von hinten</b> (F5) weiter im Sattel</li>
+              <li><b>Acht Vorlagen</b>: Kristall, Mondnacht, Sakura, Fuchsfeuer, Eisfuchs, Schattenfuchs, Waldgeist und Polarlicht, dazu <b>eigene Farben</b> in 16 Bereichen</li>
+              <li>Auch als <b>Tierfreund</b>, der neben dir trabt, und als <b>Mimi-Reittier</b> für deine Mimis. Alles <b>legendär</b> im Sternen-Laden</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/kitsune.jpg" alt="Links ein Spieler im Sattel des stehenden Kristall-Kitsune: weißes Fell, spitze Ohren mit violetter Innenseite, Amethyst-Kristalle an Schultern und Beinen, türkise Pfoten und neun lila Schweife mit türkisen Spitzen, die sich hinter ihm auffächern. Rechts derselbe Kitsune im Galopp, die Beine weit gestreckt, die Schweife wehen nach hinten, der Reiter hält die Zügel" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="glutdrache" data-kat="reittier">
+          <div class="text">
+            <p class="label">Reittier im Sternen-Laden</p>
+            <h3>Der Glutdrache trägt dich.</h3>
+            <p>Das erste Reittier: ein großer schwarz-roter Drache mit glühenden Flügeln. Leg ihn in der Garderobe unter <b>Reittier</b> an, dann sitzt du im Sattel, wohin du auch gehst. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li>Er <b>läuft, springt, fliegt und landet</b> mit dir: Flügel auf beim Abheben, ausgefahrene Beine und Einfedern bei der Landung</li>
+              <li>Beim Kommen und Gehen eine <b>Staubwolke</b> mit Funken, im Wasser verschwindet er in Dampf</li>
+              <li><b>Neu geformt</b>: eingeklappte Flügel liegen flach an, dazu ein kräftigerer Hals, kurze Hörner und Platten statt Stacheln</li>
+              <li><b>Fünf Vorlagen</b>: Glut, Frost, Smaragd, Schatten und Gold, dazu <b>eigene Farben</b> in 14 Bereichen</li>
+              <li><b>Legendär</b> im Sternen-Laden. Reittiere anderer kannst du unter <b>Cosmetics → Anzeige &amp; Teilen</b> ausblenden</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/glutdrache-2.jpg" alt="Links ein Spieler im Sattel des stehenden Glutdrachen: violett-dunkler Schuppenpanzer mit roten Platten, kurze helle Hörner, flach angelegte Flügel und eine violette Kristallspitze am Schweif. Rechts derselbe Drache in der Luft mit ausgebreiteten Flügeln, die Flughaut leuchtend rot" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="eiskrieger-maid" data-kat="kostuem">
+          <div class="text">
+            <p class="label">Eiskrieger &amp; Maid</p>
+            <h3>Zwei neue Kostüme, frei für alle</h3>
+            <p>Zwei ganze Outfits über deinem Skin, ohne Sterne und ohne Truhe: einfach anlegen. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Eiskrieger</b>: marineblaue Plattenrüstung mit Silberkanten, Fellkragen und leuchtenden Eiskristallen an Schultern und Armen</li>
+              <li>Dazu der <b>Eisumhang</b> mit Kristallfächer und Eisrunen, der beim Gehen mitschwingt, und die <b>Kristallkrone</b></li>
+              <li><b>Maid</b>: schwarzes Kleid mit Rüschenschürze, Bubikragen und Brosche, der Rock in Lagen und die große Schleife schwingen mit</li>
+              <li>Dazu das <b>Maid-Haarband</b> mit Rüschen und Schleife</li>
+              <li>Die Maid in <b>fünf Farben</b>, alle Teile auch in <b>deinen eigenen Farben</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/eiskrieger-maid.jpg" alt="Links der Eiskrieger von vorne und hinten: marineblaue Rüstung mit Silberkanten, Kristallkrone mit leuchtenden Eiskristallen und der lange Eisumhang mit Kristallfächer und Eisrunen. Rechts die Maid von vorne und hinten: schwarzes Kleid mit weißer Rüschenschürze, Rüschen-Haarband und großer Schleife" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="sternenmagier-durin" data-kat="kostuem">
+          <div class="text">
+            <p class="label">Sternenmagier &amp; Durin</p>
+            <h3>Zwei neue Kostüme, die sich bewegen</h3>
+            <p>Zwei ganze Outfits über deinem Skin, jedes mit Teilen, die leben. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Sternenmagier</b>: lange violette Robe mit Gold, Sternamulett und leuchtenden Steinen</li>
+              <li>Dazu die <b>Geisterhand</b>: ein Armschal mit leuchtender Hand, die mitschwingt, Gesten macht, dir zuwinkt und bei Emotes mitmacht</li>
+              <li><b>Durin</b>: schwarz-violetter Mantel mit Federkragen, Herz-Stein und Silberstulpen, dazu <b>Durinschwingen</b> und <b>Durinhörner</b></li>
+              <li>Der <b>Durinschweif</b> pendelt beim Gehen hin und her und schwingt im Flug nach</li>
+              <li>Der Sternenmagier in <b>fünf Farben</b>, alle Teile auch in <b>deinen eigenen Farben</b>, Bereich für Bereich</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/sternenmagier-durin.jpg" alt="Links Durin von vorne und hinten: Mantel mit Federkragen und Herz-Stein, gebogene Hörner, Fledermausflügel und der Schweif mit Pikspitze. Rechts der Sternenmagier von vorne mit winkender Geisterhand und von hinten mit Robe und Armschal" width="1188" height="432" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="babydrache" data-kat="kopf">
+          <div class="text">
+            <p class="label">Babydrache</p>
+            <h3>Ein kleiner Drache auf deinem Kopf</h3>
+            <p>Er sitzt mit seinen Pfoten oben auf deinem Kopf und lebt: Er atmet, blinzelt, schaut sich ab und zu um und bewegt langsam den Schwanz. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li>Ab und zu <b>streckt er die Flügel</b> mit zwei kleinen Schlägen</li>
+              <li>Schaust du nach unten, <b>lehnt er sich zurück</b> und hält sich fest</li>
+              <li>Fliegst du, <b>breitet er die Flügel aus</b>. Schleichst du, legt er sie an</li>
+              <li>In <b>Smaragd, Glut, Eis, Nacht und Zuckerwatte</b> oder in <b>deinen eigenen Farben</b>: Schuppen, Zeichnung, Hörner &amp; Krallen, Flügelhaut und Augen</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/babydrache.jpg" alt="Oben der Babydrache in den fünf Farben Smaragd, Glut, Eis, Nacht und Zuckerwatte auf einem Kopf. Unten die Cosmetics-Seite mit dem angelegten Babydrachen, seinen Farben und Farbbereichen" width="1188" height="819" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="outfits" data-kat="kostuem">
+          <div class="text">
+            <p class="label">Outfits</p>
+            <h3>Höllenriff und Schwarz × Pink</h3>
+            <p>Ein neuer Platz für ganze Outfits über deinem Skin. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
+            <ul>
+              <li><b>Höllenriff</b>: Rocker mit Lederjacke, Stahl, Kette und schweren Stiefeln</li>
+              <li>Dazu die <b>Glutgitarre</b> auf dem Rücken und die <b>Gluthörner</b> auf dem Kopf, mit Glut und Feuer</li>
+              <li><b>Schwarz × Pink</b>: Oberteil mit Maskottchen, gestreifte Ärmel, Faltenrock mit pinkem Saum und hohe Stiefel. Der Rock geht beim Laufen, Schwimmen und Gleiten mit</li>
+              <li>Beide auch in <b>deinen eigenen Farben</b>, Bereich für Bereich</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/outfits.jpg" alt="Oben das Höllenriff-Set von vorne und hinten: Lederjacke mit Stahlrevers, Gluthörner mit Flammen und die schwarze Glutgitarre auf dem Rücken. Unten Schwarz × Pink von vorne und schräg: Oberteil mit Maskottchen, gestreifte Ärmel, Faltenrock und hohe Stiefel, dazu Astralschwingen und Katzenohren" width="1188" height="820" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="sternenwaechter" data-kat="set">
+          <div class="text">
+            <p class="label">Sternenwächter</p>
+            <h3>Astralreif und Astralstrom</h3>
+            <p>Das Set zu den Astralschwingen ist komplett: ein schwebender Reif für den Kopf und eine Aura aus Sternenenergie.</p>
+            <ul>
+              <li><b>Astralreif</b>: ein blassgoldener Reif mit zwei leuchtenden Umlaufbahnen, Planeten, drei Sternen und fünf Anhängern</li>
+              <li><b>Astralstrom</b>: violette Sternenenergie fließt um deine Beine bis zur Hüfte, dazu ein silberner Gegenstrom, Funken und Nebel</li>
+              <li>Mit den <b>Astralschwingen</b> ein ganzes Set, alles auch in deinen eigenen Farben</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/sternenwaechter-set.jpg" alt="Das Sternenwächter-Set bei Nacht von vorne, schräg und von hinten: goldener Reif mit violetten Bahnen über dem Kopf, große Indigo-Schwingen und eine violette Energieströmung um die Beine" width="1188" height="273" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="farbbereiche" data-kat="farben">
+          <div class="text">
+            <p class="label">Farbbereiche &amp; neues Menü</p>
+            <h3>Jedes Teil in Bereichen einfärben</h3>
+            <p>Jedes Cosmetic hat jetzt benannte Farbbereiche, und jeden davon färbst du für sich. Das Cosmetics-Menü ist dafür neu gebaut.</p>
+            <ul>
+              <li><b>Farbbereiche mit Namen</b>, zum Beispiel beim Azurphönix Federn, Schatten, Flammen und Silber; Licht und Schatten bleiben</li>
+              <li><b>Kacheln mit Schalter</b>: an- und ablegen mit einem Klick, nach Flügeln, Rücken, Kopf und Aura geordnet, mit Suche</li>
+              <li>Das gewählte Teil steht <b>neben dir zur Probe</b>, auch bevor du es anlegst</li>
+              <li><b>Meine Farben</b>: bis zu 12 Lieblingsfarben merken und überall wieder benutzen</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/farbbereiche-menu.jpg" alt="Neues Cosmetics-Menü: links die Kacheln mit Schaltern, rechts die Vorschau mit den Seelenfeuerschwingen in Rot und Gold, darunter die Farbbereiche Federn, Schatten und Flammen mit dem Farbwähler" width="1188" height="642" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="silvesternacht" data-kat="set">
+          <div class="text">
+            <p class="label">Silvesternacht &amp; zwei neue Flügel</p>
+            <h3>Feuerwerk für den Rücken</h3>
+            <p>Ein Set für die Silvesternacht und zwei große Flügelpaare, alle auch in deinen eigenen Farben.</p>
+            <ul>
+              <li><b>Wunderkerzenkrone</b>: ein goldener Reif mit Wunderkerzen als Zacken, die Spitzen sprühen Funken</li>
+              <li><b>Feuerwerksschwingen</b> aus Feuerwerksstrahlen, die verglühen und neu zünden, dazu die <b>Riesenrakete</b> auf dem Rücken</li>
+              <li><b>Mini-Raketen</b> als Aura: kleine Raketen steigen um dich auf</li>
+              <li><b>Seelenfeuerschwingen</b> in Azurblau und <b>Astralschwingen</b> in Violett mit Sternen</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/silvesternacht.jpg" alt="Drei Vorschauen: die Silvesternacht mit Wunderkerzenkrone, Feuerwerksschwingen, Riesenrakete und Mini-Raketen, daneben die azurblauen Seelenfeuerschwingen und die violetten Astralschwingen, beide geöffnet" width="1188" height="406" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="eigene-farben" data-kat="farben">
+          <div class="text">
+            <p class="label">Eigene Farben &amp; mehrere Teile</p>
+            <h3>Jedes Teil in deinen Farben, bis zu drei pro Platz</h3>
+            <p>Mach jedes Cosmetic zu deinem eigenen und trag mehrere gleichzeitig.</p>
+            <ul>
+              <li><b>Eigene Farben für jedes Teil</b>: Krone, Flügel, Saison-Sets, Glühwürmchen, Runenkreis und alle anderen</li>
+              <li>Jedes Teil hat <b>benannte Farbbereiche</b>, die du einzeln einfärbst; <b>Licht und Schatten bleiben</b></li>
+              <li><b>Bis zu drei Teile pro Platz</b>: mehrere Auren gleichzeitig, Flügel und Sense auf dem Rücken, Krone und Ohren auf dem Kopf</li>
+              <li>Die Vorschau dreht sich beim Ziehen jetzt auch <b>hoch und runter</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/eigene-farben-mehrere.jpg" alt="Cosmetics-Seite, Reiter Aura: Seelenflug in Pink, Glühwürmchen und Runenkreis in Orange gleichzeitig angelegt, rechts die Vorschau leicht von oben mit pinker Krone und zwei Flügelpaaren" width="1188" height="685" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="nachtreaper-sonnengott" data-kat="set">
+          <div class="text">
+            <p class="label">NachtReaper &amp; SonnenGott</p>
+            <h3>Mondsichel oder Sonnenkrone</h3>
+            <p>Zwei neue Sets mit je drei Teilen: kühles Seelenlicht für die Nacht, poliertes Gold für den Tag.</p>
+            <ul>
+              <li><b>Schattenkapuze</b> mit Seelenlicht-Kante und Knochen-Mondsichel</li>
+              <li><b>Seelensense</b>: eine große Sense auf dem Rücken, die Schneide leuchtet wie der Mond</li>
+              <li><b>Seelenflug</b>: Geisterseelen mit Lichtschweifen kreisen um dich, am Boden brennt Seelenfeuer</li>
+              <li><b>Strahlenkranz</b>, <b>Sonnenschwingen</b> aus Goldfedern und der <b>Sonnenlauf</b> aus Lichtbahnen</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/nachtreaper-sonnengott.jpg" alt="Links das Set NachtReaper bei Nacht: Kapuze, große Sense mit türkis leuchtender Schneide, kreisende Geisterseelen. Rechts das Set SonnenGott von hinten: goldener Strahlenkranz und Flügel aus Goldfedern" width="1188" height="406" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="weihnachtswichtel" data-kat="set">
+          <div class="text">
+            <p class="label">Weihnachtswichtel</p>
+            <h3>Pünktlich zum Dezember</h3>
+            <p>Das neue Saison-Set in warmem Samtrot, Fellweiß und Glöckchengold. Dazu die Frostschwingen für den Winterkönig und drei ruhige Pixel-Auren.</p>
+            <ul>
+              <li><b>Wichtelmütze</b> mit umgeklappter Spitze und Glöckchen, die beim Gehen schaukelt</li>
+              <li><b>Schleifenschwingen</b>: eine große Geschenkschleife als Flügel</li>
+              <li><b>Lichterreigen</b>: eine Lichterkette mit kleinen Päckchen um dich herum</li>
+              <li><b>Frostschwingen</b>: Eiskristall-Flügel, bei jedem Flügelschlag rieselt Schnee</li>
+              <li><b>Glühwürmchen, Kirschblüten, Runenkreis</b>: Auren aus einzelnen Pixeln, wie Minecrafts eigene Partikel</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/weihnachtswichtel.jpg" alt="Cosmetics-Seite: das Weihnachtswichtel-Set angelegt – Wichtelmütze, Schleifenschwingen und die Lichterkette mit Päckchen, links die Flügel-Liste mit den neuen Frostschwingen" width="1188" height="669" loading="lazy"></div></div>
+        </article>
+        <article class="tile" id="ohren" data-kat="kopf">
+          <div class="text">
+            <p class="label">Tier-Ohren</p>
+            <h3>Zehn Paar Ohren, in deinen Farben</h3>
+            <p>Hasen-, Schlapp-, Katzen-, Fuchs-, Wolfs-, Hunde-, Bären-, Maus-, Kuh- und Rentierohren. Grob gepixelt wie Minecraft selbst.</p>
+            <ul>
+              <li><b>Fertige Farben</b> je Paar, zum Beispiel Rotfuchs, Panda oder Grau getigert</li>
+              <li><b>Eigene Farben</b>: Fell, Spitzen, Innenseite, Muster und Schmuck einzeln einstellen</li>
+              <li>Stehende Ohren <b>zucken</b> ab und zu, Schlappohren <b>schaukeln</b> beim Gehen</li>
+              <li>Unter einem Helm sind sie versteckt</li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/cosmetics-ohren.jpg" alt="Cosmetics-Seite, Reiter Kopf: Fuchsohren in Rotfuchs angelegt, darunter die Farbteile Fell, Fellspitzen, Ohr innen, Muster und Schmuck" width="1188" height="640" loading="lazy"></div></div>
+        </article>
       </div>
 
-      <div class="row" id="weihnachtswichtel">
-        <div class="text">
-          <p class="label">Neu · Weihnachtswichtel</p>
-          <h3>Pünktlich zum Dezember</h3>
-          <p>Das neue Saison-Set in warmem Samtrot, Fellweiß und Glöckchengold. Dazu die Frostschwingen für den Winterkönig und drei ruhige Pixel-Auren.</p>
-          <ul>
-            <li><b>Wichtelmütze</b> mit umgeklappter Spitze und Glöckchen, die beim Gehen schaukelt</li>
-            <li><b>Schleifenschwingen</b>: eine große Geschenkschleife als Flügel</li>
-            <li><b>Lichterreigen</b>: eine Lichterkette mit kleinen Päckchen um dich herum</li>
-            <li><b>Frostschwingen</b>: Eiskristall-Flügel, bei jedem Flügelschlag rieselt Schnee</li>
-            <li><b>Glühwürmchen, Kirschblüten, Runenkreis</b>: Auren aus einzelnen Pixeln, wie Minecrafts eigene Partikel</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/weihnachtswichtel.jpg" alt="Cosmetics-Seite: das Weihnachtswichtel-Set angelegt – Wichtelmütze, Schleifenschwingen und die Lichterkette mit Päckchen, links die Flügel-Liste mit den neuen Frostschwingen" width="1188" height="669" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="nachtreaper-sonnengott">
-        <div class="text">
-          <p class="label">Neu · NachtReaper &amp; SonnenGott</p>
-          <h3>Mondsichel oder Sonnenkrone</h3>
-          <p>Zwei neue Sets mit je drei Teilen: kühles Seelenlicht für die Nacht, poliertes Gold für den Tag.</p>
-          <ul>
-            <li><b>Schattenkapuze</b> mit Seelenlicht-Kante und Knochen-Mondsichel</li>
-            <li><b>Seelensense</b>: eine große Sense auf dem Rücken, die Schneide leuchtet wie der Mond</li>
-            <li><b>Seelenflug</b>: Geisterseelen mit Lichtschweifen kreisen um dich, am Boden brennt Seelenfeuer</li>
-            <li><b>Strahlenkranz</b>, <b>Sonnenschwingen</b> aus Goldfedern und der <b>Sonnenlauf</b> aus Lichtbahnen</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/nachtreaper-sonnengott.jpg" alt="Links das Set NachtReaper bei Nacht: Kapuze, große Sense mit türkis leuchtender Schneide, kreisende Geisterseelen. Rechts das Set SonnenGott von hinten: goldener Strahlenkranz und Flügel aus Goldfedern" width="1188" height="406" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="eigene-farben">
-        <div class="text">
-          <p class="label">Neu · Eigene Farben &amp; mehrere Teile</p>
-          <h3>Jedes Teil in deinen Farben, bis zu drei pro Platz</h3>
-          <p>Mach jedes Cosmetic zu deinem eigenen und trag mehrere gleichzeitig.</p>
-          <ul>
-            <li><b>Eigene Farben für jedes Teil</b>: Krone, Flügel, Saison-Sets, Glühwürmchen, Runenkreis und alle anderen</li>
-            <li>Jedes Teil hat <b>benannte Farbbereiche</b>, die du einzeln einfärbst; <b>Licht und Schatten bleiben</b></li>
-            <li><b>Bis zu drei Teile pro Platz</b>: mehrere Auren gleichzeitig, Flügel und Sense auf dem Rücken, Krone und Ohren auf dem Kopf</li>
-            <li>Die Vorschau dreht sich beim Ziehen jetzt auch <b>hoch und runter</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/eigene-farben-mehrere.jpg" alt="Cosmetics-Seite, Reiter Aura: Seelenflug in Pink, Glühwürmchen und Runenkreis in Orange gleichzeitig angelegt, rechts die Vorschau leicht von oben mit pinker Krone und zwei Flügelpaaren" width="1188" height="685" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="silvesternacht">
-        <div class="text">
-          <p class="label">Neu · Silvesternacht &amp; zwei neue Flügel</p>
-          <h3>Feuerwerk für den Rücken</h3>
-          <p>Ein Set für die Silvesternacht und zwei große Flügelpaare, alle auch in deinen eigenen Farben.</p>
-          <ul>
-            <li><b>Wunderkerzenkrone</b>: ein goldener Reif mit Wunderkerzen als Zacken, die Spitzen sprühen Funken</li>
-            <li><b>Feuerwerksschwingen</b> aus Feuerwerksstrahlen, die verglühen und neu zünden, dazu die <b>Riesenrakete</b> auf dem Rücken</li>
-            <li><b>Mini-Raketen</b> als Aura: kleine Raketen steigen um dich auf</li>
-            <li><b>Seelenfeuerschwingen</b> in Azurblau und <b>Astralschwingen</b> in Violett mit Sternen</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/silvesternacht.jpg" alt="Drei Vorschauen: die Silvesternacht mit Wunderkerzenkrone, Feuerwerksschwingen, Riesenrakete und Mini-Raketen, daneben die azurblauen Seelenfeuerschwingen und die violetten Astralschwingen, beide geöffnet" width="1188" height="406" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="farbbereiche">
-        <div class="text">
-          <p class="label">Neu · Farbbereiche &amp; neues Menü</p>
-          <h3>Jedes Teil in Bereichen einfärben</h3>
-          <p>Jedes Cosmetic hat jetzt benannte Farbbereiche, und jeden davon färbst du für sich. Das Cosmetics-Menü ist dafür neu gebaut.</p>
-          <ul>
-            <li><b>Farbbereiche mit Namen</b>, zum Beispiel beim Azurphönix Federn, Schatten, Flammen und Silber; Licht und Schatten bleiben</li>
-            <li><b>Kacheln mit Schalter</b>: an- und ablegen mit einem Klick, nach Flügeln, Rücken, Kopf und Aura geordnet, mit Suche</li>
-            <li>Das gewählte Teil steht <b>neben dir zur Probe</b>, auch bevor du es anlegst</li>
-            <li><b>Meine Farben</b>: bis zu 12 Lieblingsfarben merken und überall wieder benutzen</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/farbbereiche-menu.jpg" alt="Neues Cosmetics-Menü: links die Kacheln mit Schaltern, rechts die Vorschau mit den Seelenfeuerschwingen in Rot und Gold, darunter die Farbbereiche Federn, Schatten und Flammen mit dem Farbwähler" width="1188" height="642" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="sternenwaechter">
-        <div class="text">
-          <p class="label">Neu · Sternenwächter</p>
-          <h3>Astralreif und Astralstrom</h3>
-          <p>Das Set zu den Astralschwingen ist komplett: ein schwebender Reif für den Kopf und eine Aura aus Sternenenergie.</p>
-          <ul>
-            <li><b>Astralreif</b>: ein blassgoldener Reif mit zwei leuchtenden Umlaufbahnen, Planeten, drei Sternen und fünf Anhängern</li>
-            <li><b>Astralstrom</b>: violette Sternenenergie fließt um deine Beine bis zur Hüfte, dazu ein silberner Gegenstrom, Funken und Nebel</li>
-            <li>Mit den <b>Astralschwingen</b> ein ganzes Set, alles auch in deinen eigenen Farben</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/sternenwaechter-set.jpg" alt="Das Sternenwächter-Set bei Nacht von vorne, schräg und von hinten: goldener Reif mit violetten Bahnen über dem Kopf, große Indigo-Schwingen und eine violette Energieströmung um die Beine" width="1188" height="273" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="outfits">
-        <div class="text">
-          <p class="label">Neu · Outfits</p>
-          <h3>Höllenriff und Schwarz × Pink</h3>
-          <p>Ein neuer Platz für ganze Outfits über deinem Skin. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Höllenriff</b>: Rocker mit Lederjacke, Stahl, Kette und schweren Stiefeln</li>
-            <li>Dazu die <b>Glutgitarre</b> auf dem Rücken und die <b>Gluthörner</b> auf dem Kopf, mit Glut und Feuer</li>
-            <li><b>Schwarz × Pink</b>: Oberteil mit Maskottchen, gestreifte Ärmel, Faltenrock mit pinkem Saum und hohe Stiefel. Der Rock geht beim Laufen, Schwimmen und Gleiten mit</li>
-            <li>Beide auch in <b>deinen eigenen Farben</b>, Bereich für Bereich</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/outfits.jpg" alt="Oben das Höllenriff-Set von vorne und hinten: Lederjacke mit Stahlrevers, Gluthörner mit Flammen und die schwarze Glutgitarre auf dem Rücken. Unten Schwarz × Pink von vorne und schräg: Oberteil mit Maskottchen, gestreifte Ärmel, Faltenrock und hohe Stiefel, dazu Astralschwingen und Katzenohren" width="1188" height="820" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="babydrache">
-        <div class="text">
-          <p class="label">Neu · Babydrache</p>
-          <h3>Ein kleiner Drache auf deinem Kopf</h3>
-          <p>Er sitzt mit seinen Pfoten oben auf deinem Kopf und lebt: Er atmet, blinzelt, schaut sich ab und zu um und bewegt langsam den Schwanz. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li>Ab und zu <b>streckt er die Flügel</b> mit zwei kleinen Schlägen</li>
-            <li>Schaust du nach unten, <b>lehnt er sich zurück</b> und hält sich fest</li>
-            <li>Fliegst du, <b>breitet er die Flügel aus</b>. Schleichst du, legt er sie an</li>
-            <li>In <b>Smaragd, Glut, Eis, Nacht und Zuckerwatte</b> oder in <b>deinen eigenen Farben</b>: Schuppen, Zeichnung, Hörner &amp; Krallen, Flügelhaut und Augen</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/babydrache.jpg" alt="Oben der Babydrache in den fünf Farben Smaragd, Glut, Eis, Nacht und Zuckerwatte auf einem Kopf. Unten die Cosmetics-Seite mit dem angelegten Babydrachen, seinen Farben und Farbbereichen" width="1188" height="819" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="sternenmagier-durin">
-        <div class="text">
-          <p class="label">Neu · Sternenmagier &amp; Durin</p>
-          <h3>Zwei neue Kostüme, die sich bewegen</h3>
-          <p>Zwei ganze Outfits über deinem Skin, jedes mit Teilen, die leben. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Sternenmagier</b>: lange violette Robe mit Gold, Sternamulett und leuchtenden Steinen</li>
-            <li>Dazu die <b>Geisterhand</b>: ein Armschal mit leuchtender Hand, die mitschwingt, Gesten macht, dir zuwinkt und bei Emotes mitmacht</li>
-            <li><b>Durin</b>: schwarz-violetter Mantel mit Federkragen, Herz-Stein und Silberstulpen, dazu <b>Durinschwingen</b> und <b>Durinhörner</b></li>
-            <li>Der <b>Durinschweif</b> pendelt beim Gehen hin und her und schwingt im Flug nach</li>
-            <li>Der Sternenmagier in <b>fünf Farben</b>, alle Teile auch in <b>deinen eigenen Farben</b>, Bereich für Bereich</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/sternenmagier-durin.jpg" alt="Links Durin von vorne und hinten: Mantel mit Federkragen und Herz-Stein, gebogene Hörner, Fledermausflügel und der Schweif mit Pikspitze. Rechts der Sternenmagier von vorne mit winkender Geisterhand und von hinten mit Robe und Armschal" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="eiskrieger-maid">
-        <div class="text">
-          <p class="label">Neu · Eiskrieger &amp; Maid</p>
-          <h3>Zwei neue Kostüme, frei für alle</h3>
-          <p>Zwei ganze Outfits über deinem Skin, ohne Sterne und ohne Truhe: einfach anlegen. Gesicht und Hände bleiben deine. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Eiskrieger</b>: marineblaue Plattenrüstung mit Silberkanten, Fellkragen und leuchtenden Eiskristallen an Schultern und Armen</li>
-            <li>Dazu der <b>Eisumhang</b> mit Kristallfächer und Eisrunen, der beim Gehen mitschwingt, und die <b>Kristallkrone</b></li>
-            <li><b>Maid</b>: schwarzes Kleid mit Rüschenschürze, Bubikragen und Brosche, der Rock in Lagen und die große Schleife schwingen mit</li>
-            <li>Dazu das <b>Maid-Haarband</b> mit Rüschen und Schleife</li>
-            <li>Die Maid in <b>fünf Farben</b>, alle Teile auch in <b>deinen eigenen Farben</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/eiskrieger-maid.jpg" alt="Links der Eiskrieger von vorne und hinten: marineblaue Rüstung mit Silberkanten, Kristallkrone mit leuchtenden Eiskristallen und der lange Eisumhang mit Kristallfächer und Eisrunen. Rechts die Maid von vorne und hinten: schwarzes Kleid mit weißer Rüschenschürze, Rüschen-Haarband und großer Schleife" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="glutdrache">
-        <div class="text">
-          <p class="label">Neu · Reittier im Sternen-Laden</p>
-          <h3>Der Glutdrache trägt dich.</h3>
-          <p>Das erste Reittier: ein großer schwarz-roter Drache mit glühenden Flügeln. Leg ihn in der Garderobe unter <b>Reittier</b> an, dann sitzt du im Sattel, wohin du auch gehst. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li>Er <b>läuft, springt, fliegt und landet</b> mit dir: Flügel auf beim Abheben, ausgefahrene Beine und Einfedern bei der Landung</li>
-            <li>Beim Kommen und Gehen eine <b>Staubwolke</b> mit Funken, im Wasser verschwindet er in Dampf</li>
-            <li><b>Neu geformt</b>: eingeklappte Flügel liegen flach an, dazu ein kräftigerer Hals, kurze Hörner und Platten statt Stacheln</li>
-            <li><b>Fünf Vorlagen</b>: Glut, Frost, Smaragd, Schatten und Gold, dazu <b>eigene Farben</b> in 14 Bereichen</li>
-            <li><b>Legendär</b> im Sternen-Laden. Reittiere anderer kannst du unter <b>Cosmetics → Anzeige &amp; Teilen</b> ausblenden</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/glutdrache-2.jpg" alt="Links ein Spieler im Sattel des stehenden Glutdrachen: violett-dunkler Schuppenpanzer mit roten Platten, kurze helle Hörner, flach angelegte Flügel und eine violette Kristallspitze am Schweif. Rechts derselbe Drache in der Luft mit ausgebreiteten Flügeln, die Flughaut leuchtend rot" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="kitsune">
-        <div class="text">
-          <p class="label">Neu · Reittier im Sternen-Laden</p>
-          <h3>Der Kristall-Kitsune.</h3>
-          <p>Das zweite Reittier: ein weißer Fuchs mit neun lila Schweifen, türkisen Pfoten und Amethysten. Leg ihn in der Garderobe unter <b>Reittier</b> an und nimm die Zügel. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li>Er <b>trabt, galoppiert, springt und schleicht</b> mit dir, und beim Fliegen läuft er durch den Himmel. Jeder Schweif schwingt für sich</li>
-            <li>Die Schweife fächern sich zur Seite auf, so <b>siehst du dich auch von hinten</b> (F5) weiter im Sattel</li>
-            <li><b>Acht Vorlagen</b>: Kristall, Mondnacht, Sakura, Fuchsfeuer, Eisfuchs, Schattenfuchs, Waldgeist und Polarlicht, dazu <b>eigene Farben</b> in 16 Bereichen</li>
-            <li>Auch als <b>Tierfreund</b>, der neben dir trabt, und als <b>Mimi-Reittier</b> für deine Mimis. Alles <b>legendär</b> im Sternen-Laden</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/kitsune.jpg" alt="Links ein Spieler im Sattel des stehenden Kristall-Kitsune: weißes Fell, spitze Ohren mit violetter Innenseite, Amethyst-Kristalle an Schultern und Beinen, türkise Pfoten und neun lila Schweife mit türkisen Spitzen, die sich hinter ihm auffächern. Rechts derselbe Kitsune im Galopp, die Beine weit gestreckt, die Schweife wehen nach hinten, der Reiter hält die Zügel" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="in-der-hand">
-        <div class="text">
-          <p class="label">Neu und kostenlos · In der Hand</p>
-          <h3>Etwas in der Hand.</h3>
-          <p>Die Garderobe hat einen neuen Platz: <b>Hand</b>. Was du dort anlegst, trägst du in der Hand mit dir herum. Alles neu und kostenlos, ohne Sternen-Laden. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Laterne</b>, dazu Sturm-, Geister- und Kürbislaterne: Sie pendelt beim Gehen nach und leuchtet nachts warm um dich</li>
-            <li><b>Kerze</b>: Wachs tropft, die Flamme neigt sich beim Rennen, unter Wasser geht sie aus</li>
-            <li><b>Zauberstab</b>: zieht beim Schwingen Funken nach, beim Schlagen gibt es einen Funkenstoß</li>
-            <li><b>Chrono-Sanduhr</b>: Leuchtender Sand rieselt, jede volle Minute dreht sie sich von selbst um</li>
-            <li><b>Kristallkugel</b>, <b>Glühwürmchen-Glas</b> und <b>Wanderstab mit Laterne</b>, alle in eigenen Farben</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/in-der-hand.jpg" alt="Vier Figuren mit etwas in der Hand: eine bronzene Laterne mit Kerze, ein Zauberstab mit leuchtend blauem Kristall, eine goldene Sanduhr mit türkisem Sand und eine Kristallkugel mit violettem Nebel auf einem Messing-Halter" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="zauberwelle">
-        <div class="text">
-          <p class="label">Neu und kostenlos · Fünf Sets</p>
-          <h3>Lichterzauber, Nachtzauber, Arkan, Chrono und Alchemie.</h3>
-          <p>Fünf neue Sets mit Auren, Rückenteilen und Effekten. Alle sind kostenlos und ohne Sternen-Laden, jedes Teil gibt es auch in eigenen Farben.</p>
-          <ul>
-            <li><b>Auren</b>: Schwebende Kerzen, Arkane Glyphen, Chrono-Zahnräder mit der echten Uhrzeit, Bücherseiten und Elementkugeln, dazu aus dem Nachtzauber Geisterschmetterlinge, Mondsicheln, Schattenranken und die Sternenkuppel</li>
-            <li><b>Rücken</b>: Geisterlaternen-Kette, Schwebende Schriftrolle, Feenflügel und der Sternenumhang mit einer Galaxie, die sich innen langsam dreht</li>
-            <li><b>Kopf und Hüfte</b>: Kerzenkrone mit acht brennenden Kerzen und Trank-Gürtel mit blubbernden Fläschchen</li>
-            <li><b>Effekte</b>: Runen-Landung nach einem tiefen Fall, Nachbilder beim Sprinten, Nebel beim Schleichen und Traumwolken</li>
-            <li><b>Job-Aufstieg</b>: eine Lichtsäule mit Funken, wenn dein OPSUCHT-Job ein Level aufsteigt</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/zauberwelle.jpg" alt="Fünf Figuren: links die Kerzenkrone mit brennenden Kerzen, darüber schwebende Kerzen; daneben die Sternenkuppel als durchsichtiger Nachthimmel mit Sternen über der Figur; in der Mitte von hinten durchsichtige Feenflügel in Regenbogenfarben; daneben der nachtblaue Sternenumhang mit Goldkante und funkelnden Sternen; rechts die Elementkugeln, Feuer, Wasser und Erde kreisen um die Figur" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="himmelswal">
-        <div class="text">
-          <p class="label">Neu · Reittier im Sternen-Laden</p>
-          <h3>Der Himmelswal.</h3>
-          <p>Das dritte Reittier: ein leuchtender Buckelwal mit Sternband, der mit dir durch den Himmel zieht. Leg ihn in der Garderobe unter <b>Reittier</b> an und nimm im Sattel Platz. Wer ChronoKit hat, sieht dich reiten. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li>Er <b>springt beim Abheben</b> wie aus dem Wasser, gleitet, rollt im schnellen Flug einmal herum und landet mit einem <b>Flukenschlag</b> in einer Wolke</li>
-            <li><b>Singt</b> mit Lichtringen, bläst eine Fontäne und hat einen Schwarm <b>leuchtender Begleitfische</b> und eine Wolkenspur</li>
-            <li>Nachts leuchten Sternband, Diadem und Laternen, und im Stand <b>dreht er sich mit deinem Blick</b>, so wie jetzt auch Glutdrache und Kitsune</li>
-            <li><b>Vier Vorlagen</b> und <b>eigene Farben</b> in 12 Bereichen, <b>legendär</b> im Sternen-Laden</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/himmelswal.jpg" alt="Links der Himmelswal bei Tag von der Seite: ein dunkelblauer Buckelwal mit türkisem Sternband, goldenen Sternen und Diadem, oben ein Sattel mit Reiter, Wimpel und Laterne, daneben leuchtende Fische. Rechts derselbe Wal bei Nacht, Sternband und Laternen leuchten" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="formel-renner">
-        <div class="text">
-          <p class="label">Neu · Reittier im Sternen-Laden</p>
-          <h3>Der Formel-Renner.</h3>
-          <p>Das vierte Reittier: ein offener Rennwagen in klassischem Rennrot, mit Halo, Front- und Heckflügel. Leg ihn in der Garderobe unter <b>Reittier</b> an und setz dich ins Cockpit. Wer ChronoKit hat, sieht dich fahren. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li>Die <b>Vorderräder lenken mit</b>, das Lenkrad dreht sich, und deine Hände bleiben dran</li>
-            <li>Im Sprint legen sich die <b>Flügel flach</b>, in scharfen Kurven <b>qualmt der Hinterreifen</b>, beim Landen sprühen <b>Funken</b> unter dem Boden</li>
-            <li>Beim Schleichen geht es in die <b>Boxengasse</b> mit blinkendem Regenlicht, im Flug kommt eine <b>blaue Flamme</b> aus dem Auspuff</li>
-            <li><b>Fünf Vorlagen</b> und <b>eigene Farben</b> in 5 Bereichen, <b>legendär</b> im Sternen-Laden</li>
-            <li>Neu für alle Reittiere: Gegenstände auf dem Kopf und in der Zweithand werden beim Reiten <b>ausgeblendet</b>, OPSUCHT-Fahrzeuge und Rucksäcke verdecken dein Reittier nicht mehr (Cosmetics → Anzeige)</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/formel-renner.jpg" alt="Links der rote Formel-Renner bei Tag schräg von vorn: Fahrer im Cockpit unter dem Halo, weißer Streifen über der Nase, eingeschlagene Vorderräder mit gelbem Reifenstreifen. Rechts derselbe Wagen bei Nacht im Flug, aus dem Auspuff kommt eine blaue Flamme" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="frostschleife">
-        <div class="text">
-          <p class="label">Neu · Winter-Set</p>
-          <h3>Das Frostschleife-Set.</h3>
-          <p>Ein Winter-Outfit in Pflaumensamt und weißem Plüsch, mit drei passenden Teilen. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Kleid</b> mit rosa Schleifen, Schneeflocken auf dem Rock, Rüschen-Unterrock, Handschuhen und Plüschstiefeln</li>
-            <li><b>Haarschleife</b> mit Karo, Schneeflocke, schwingenden Bändern und Kristallanhänger, oder <b>Ohrenschützer</b> aus weißem Plüsch</li>
-            <li><b>Karo-Schal</b>, vorne geknotet, die Fransen schwingen beim Gehen</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/frostschleife.jpg" alt="Links eine Figur von vorn im pflaumenfarbenen Frostschleife-Kleid mit weißem Plüsch, rosa Schleifen und Schneeflocken, dazu weiße Ohrenschützer und ein Karo-Schal. Rechts dieselbe Figur von hinten mit der großen karierten Haarschleife" width="1188" height="669" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="glasur-set">
-        <div class="text">
-          <p class="label">Neu · Set im Sternen-Laden</p>
-          <h3>Das Glasur-Set. Zum Anbeißen.</h3>
-          <p>Zehn süße Teile und zwei Emotes, alles im Sternen-Laden und in eigenen Farben. Nur Optik, kein Vorteil.</p>
-          <ul>
-            <li><b>Kopf</b>: Glasurkrone mit Kirschen, Cupcake-Haube mit brennender Kerze, schwebender Donut-Heiligenschein und wackelnde Gummibär-Ohren</li>
-            <li><b>Rücken</b>: Waffelflügel und durchscheinende Bonbonglas-Flügel, dazu der Macaron-Begleiter auf deiner Schulter</li>
-            <li><b>Effekte</b>: Streusel-Regen, Zuckerwatte-Wolke im Flug und eine Glasurspur beim Laufen</li>
-            <li><b>Emotes</b>: Kerzen auspusten mit Torte und Streusel-Konfetti, und der Gummibär-Ritt</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/glasur-set.jpg" alt="Drei Bilder: links eine Figur mit rosa Glasurkrone, Kirschen und einem lächelnden Macaron auf der Schulter; in der Mitte von hinten die bunten Bonbonglas-Flügel und ein schwebender Donut über dem Kopf; rechts eine Figur, die auf einem großen roten Gummibären reitet" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row" id="wandler-set">
-        <div class="text">
-          <p class="label">Neu · Set im Sternen-Laden</p>
-          <h3>Das Wandler-Set. Aus dir wird ein Auto. Fast.</h3>
-          <p>Mit dem Emote <b>Verwandlung</b> klappen rote Teile aus Armen und Rücken, ein Sportwagen setzt sich zusammen, und dann steht da eine Rostlaube. Wie sie endet, ist jedes Mal eine Überraschung.</p>
-          <ul>
-            <li><b>Emotes</b>: Verwandlung, Rostlauben-Fahrt und Boxenstopp</li>
-            <li><b>Teile</b>: Kühlergrill-Helm mit Scheinwerfern, Spiegel-Ohren mit Antenne, Rad-Schultern, Türflügel, Auspuff-Jetpack, Mini-Auto-Begleiter und Wackeldackel</li>
-            <li><b>Effekte</b>: Reifenspur, Funkenflug und Tacho-Ring</li>
-            <li>Alles im <b>Sternen-Laden</b>, mit Lacken von Rennrot bis Rostlaube und eigenen Farben</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/wandler-set.jpg" alt="Drei Bilder: links eine Figur mit rotem Kühlergrill-Helm, gelben Scheinwerfer-Augen und roten Rädern auf den Schultern; in der Mitte die mintgrüne Rostlaube mit Rostflecken, Koffer auf dem Dach und schiefer grauer Tür; rechts von hinten das rote Auspuff-Jetpack mit zwei Chromrohren" width="1188" height="432" loading="lazy"></div></div>
-      </div>
-
-      <div class="row flip" id="lotus-aura">
-        <div class="text">
-          <p class="label">Neu · Kostenlos für alle</p>
-          <h3>Die Lotus-Aura.</h3>
-          <p>Fünf leuchtende Lotusblüten reiten auf zwei Lichtschleiern um dich herum, dazu fallende Blütenblätter und Funken. Nicht im Sternen-Laden: Sie ist für alle frei.</p>
-          <ul>
-            <li><b>10 Farbschemata</b> von Kirschblüte über Jade und Lavendel bis Nordlicht, dazu eigene Farben für alle fünf Bereiche</li>
-            <li>Die Blüten weichen vor deinem Gesicht aus und passen sich beim Schleichen, Gleiten und Reiten an</li>
-            <li>Blätter und Funken folgen deiner Partikel-Einstellung</li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/lotus-aura.jpg" alt="Drei Bilder der Lotus-Aura: links bei Nacht in Kirschblüte mit rosa Blüten und rosa Lichtschleiern, in der Mitte in Jade mit mintgrünen Blüten und goldenem Schleier, rechts bei Tag in Nordlicht mit grünem Schleier und violetten Blüten" width="1188" height="432" loading="lazy"></div></div>
-      </div>
     </div>
   </section>
 
@@ -1326,20 +1451,24 @@
         <figure class="shot"><img src="/assets/chronokit/show-eiszeit.jpg" alt="Show Eiszeit: der Boden friert, Eissäulen wachsen" width="1936" height="960" loading="lazy"><figcaption>Eiszeit</figcaption></figure>
         <figure class="shot"><img src="/assets/chronokit/show-leviathan.jpg" alt="Show Leviathan: die Welt taucht unter Wasser" width="1936" height="960" loading="lazy"><figcaption>Leviathan</figcaption></figure>
       </div>
-      <div class="row" id="klingenhimmel" style="margin-top:48px">
-        <div class="text">
-          <p class="label">Neu · Zieh-Show</p>
-          <h3>Klingenhimmel.</h3>
-          <p>Zieh dein Werkzeug, und über dir öffnet sich der Himmel. Die neue Show dauert rund 14 Sekunden und arbeitet mit dem Werkzeug, das du gerade in der Hand hast.</p>
-          <ul>
-            <li>Ein <b>Lichtstrahl</b> aus der Hand öffnet eine große Pforte und 18 kleine in drei Reihen</li>
-            <li><b>Drei Salven</b>: erst links, dann rechts, dann alle zugleich regnen Klingen herab</li>
-            <li>Eine <b>Riesenkopie deines Werkzeugs</b> fährt aus der Mittelpforte und schlägt mit einem Lichtstern ein, dann fegt eine Welle die Klingen weg</li>
-            <li><b>Eigene Farben</b> für Pforten und Klingen auf der Seite <b>Animationen</b> unter <b>Shows</b></li>
-          </ul>
-        </div>
-        <div class="media"><div class="shot"><img src="/assets/chronokit/klingenhimmel.jpg" alt="Links goldene Pforten am Himmel, aus denen Schwerter in einer Salve schräg zu Boden fliegen und dort steckenbleiben. Rechts schlägt eine riesige Kopie des Diamantschwerts aus der großen Mittelpforte in den Boden, um die Einschlagstelle leuchtet ein goldener Kreis" width="1188" height="432" loading="lazy"></div></div>
+      <div class="tiles" data-raster="animationen">
+        <!-- Neue Kacheln hier -->
+        <article class="tile" id="klingenhimmel" data-neu="2.0.78">
+          <div class="text">
+            <p class="label">Zieh-Show</p>
+            <h3>Klingenhimmel.</h3>
+            <p>Zieh dein Werkzeug, und über dir öffnet sich der Himmel. Die neue Show dauert rund 14 Sekunden und arbeitet mit dem Werkzeug, das du gerade in der Hand hast.</p>
+            <ul>
+              <li>Ein <b>Lichtstrahl</b> aus der Hand öffnet eine große Pforte und 18 kleine in drei Reihen</li>
+              <li><b>Drei Salven</b>: erst links, dann rechts, dann alle zugleich regnen Klingen herab</li>
+              <li>Eine <b>Riesenkopie deines Werkzeugs</b> fährt aus der Mittelpforte und schlägt mit einem Lichtstern ein, dann fegt eine Welle die Klingen weg</li>
+              <li><b>Eigene Farben</b> für Pforten und Klingen auf der Seite <b>Animationen</b> unter <b>Shows</b></li>
+            </ul>
+          </div>
+          <div class="media"><div class="shot"><img src="/assets/chronokit/klingenhimmel.jpg" alt="Links goldene Pforten am Himmel, aus denen Schwerter in einer Salve schräg zu Boden fliegen und dort steckenbleiben. Rechts schlägt eine riesige Kopie des Diamantschwerts aus der großen Mittelpforte in den Boden, um die Einschlagstelle leuchtet ein goldener Kreis" width="1188" height="432" loading="lazy"></div></div>
+        </article>
       </div>
+
     </div>
   </section>
 
@@ -1437,6 +1566,13 @@
         </div>
         <p class="meta" style="margin:16px auto 0;font-size:14px"><span data-version>Immer die neueste Version</span></p>
       </div>
+      <div class="support" id="unterstuetzen">
+        <div>
+          <h3>ChronoKit unterstützen</h3>
+          <p>ChronoKit ist und bleibt kostenlos. Wer mag, kann freiwillig etwas dazugeben. Dafür gibt es keine Vorteile im Spiel, alle Funktionen bleiben für alle frei.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.paypal.biz/chronokora" target="_blank" rel="noopener">Über PayPal unterstützen</a>
+      </div>
     </div>
   </section>
 </main>
@@ -1458,10 +1594,158 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 ChronoKora · ChronoKit · Alle Rechte vorbehalten · <a href="/chronokit/erlaubnis">Lizenz &amp; Erlaubnis prüfen</a> · <a href="https://chronokit-mimis.vercel.app/pruefsummen/">Prüfsummen</a></span>
+    <span>© 2026 ChronoKora · ChronoKit · Alle Rechte vorbehalten · <a href="/chronokit/erlaubnis">Lizenz &amp; Erlaubnis prüfen</a> · <a href="https://chronokit-mimis.vercel.app/pruefsummen/">Prüfsummen</a> · <a href="#unterstuetzen">Unterstützen</a></span>
     <span>Kein offizielles Produkt von OPSUCHT oder Mojang.</span>
   </div>
 </footer>
+
+<dialog class="detail" aria-label="Details">
+  <div class="detail-kopf"><button class="detail-zu" type="button" aria-label="Schließen">×</button></div>
+  <div class="detail-inhalt"></div>
+</dialog>
+
+<script>
+  // Tiles: a click (or a link to #id) opens everything about one feature in a window. Each grid
+  // shows two rows, the rest behind "Alle … zeigen". The strip "Neu in ChronoKit" is built from
+  // the tiles with the newest data-neu, so a release only adds one tile.
+  (() => {
+    const tiles = [...document.querySelectorAll('.tile')];
+    const dlg = document.querySelector('.detail');
+    const inhalt = dlg.querySelector('.detail-inhalt');
+    let vorher = null;
+
+    function oeffnen(tile, ausLink) {
+      const media = tile.querySelector('.media');
+      inhalt.replaceChildren();
+      if (media) inhalt.append(media.cloneNode(true));
+      inhalt.append(tile.querySelector('.text').cloneNode(true));
+      inhalt.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+      dlg.setAttribute('aria-label', tile.querySelector('h3').textContent);
+      if (!dlg.open) { vorher = document.activeElement; dlg.showModal(); }
+      dlg.scrollTop = 0;
+      if (!ausLink) history.replaceState(null, '', location.pathname + location.search + '#' + tile.id);
+    }
+    function aufraeumen() {
+      if (dlg.open) return;
+      if (tiles.some((t) => '#' + t.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    }
+    function schliessen() { dlg.close(); aufraeumen(); }
+    dlg.addEventListener('close', () => {
+      aufraeumen();
+      if (vorher && vorher.focus) vorher.focus({ preventScroll: true });
+    });
+    dlg.querySelector('.detail-zu').addEventListener('click', schliessen);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) schliessen(); });
+
+    tiles.forEach((t) => {
+      t.tabIndex = 0;
+      t.setAttribute('aria-haspopup', 'dialog');
+      t.addEventListener('click', () => oeffnen(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.target === t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); oeffnen(t); }
+      });
+    });
+
+    // two rows per grid, the filter of the cosmetics
+    const raster = [...document.querySelectorAll('.tiles')];
+    function ordnen(r) {
+      const filter = r.dataset.filter || 'alle';
+      const sicht = [...r.querySelectorAll('.tile')].filter((t) => {
+        const passt = filter === 'alle' || t.dataset.kat === filter;
+        t.classList.toggle('weg', !passt);
+        return passt;
+      });
+      const spalten = getComputedStyle(r).gridTemplateColumns.split(' ').length;
+      const grenze = spalten === 1 ? 5 : spalten * 2;
+      const offen = r.dataset.offen === 'ja';
+      sicht.forEach((t, i) => t.classList.toggle('zu', !offen && i >= grenze));
+      const knopf = r.nextElementSibling;
+      knopf.hidden = sicht.length <= grenze;
+      knopf.firstElementChild.textContent = offen ? 'Weniger zeigen' : 'Alle ' + sicht.length + ' zeigen';
+    }
+    raster.forEach((r) => {
+      r.insertAdjacentHTML('afterend', '<div class="mehr-zeigen"><button type="button"></button></div>');
+      r.nextElementSibling.firstElementChild.addEventListener('click', () => {
+        const auf = r.dataset.offen !== 'ja';
+        r.dataset.offen = auf ? 'ja' : '';
+        ordnen(r);
+        if (!auf && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' });
+      });
+      ordnen(r);
+    });
+    document.querySelectorAll('.filter button').forEach((b) => b.addEventListener('click', () => {
+      const r = b.closest('.tiles-kopf').nextElementSibling;
+      b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      r.dataset.filter = b.dataset.filter;
+      r.dataset.offen = '';
+      ordnen(r);
+    }));
+    let warten = 0;
+    addEventListener('resize', () => {
+      cancelAnimationFrame(warten);
+      warten = requestAnimationFrame(() => raster.forEach(ordnen));
+    });
+
+    // the strip with the newest tiles
+    const zahl = (v) => v.split('.').map(Number);
+    const neuer = (a, b) => {
+      const x = zahl(a), y = zahl(b);
+      for (let i = 0; i < Math.max(x.length, y.length); i++) if ((y[i] || 0) !== (x[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+      return 0;
+    };
+    const neue = tiles.filter((t) => t.dataset.neu)
+      .map((t, i) => ({ t, i }))
+      .sort((a, b) => neuer(a.t.dataset.neu, b.t.dataset.neu) || a.i - b.i)
+      .slice(0, 10).map((x) => x.t);
+    const band = document.querySelector('.neu-band');
+    neue.forEach((t) => {
+      const a = document.createElement('a');
+      a.className = 'neu-karte';
+      a.href = '#' + t.id;
+      a.innerHTML = '<div class="neu-bild"><img alt="" loading="lazy"><span class="neu-version"></span></div>'
+        + '<div class="neu-text"><p class="label"></p><h3></h3></div>';
+      const bild = t.querySelector('.media img');
+      const img = a.querySelector('img');
+      img.src = bild.getAttribute('src');
+      img.width = bild.width || 1188; img.height = bild.height || 668;
+      a.querySelector('.neu-version').textContent = t.dataset.neu;
+      a.querySelector('.label').textContent = t.querySelector('.label').textContent;
+      a.querySelector('h3').textContent = t.querySelector('h3').textContent;
+      a.addEventListener('click', (e) => { e.preventDefault(); oeffnen(t); });
+      band.append(a);
+    });
+    if (neue.length) document.getElementById('neu').hidden = false;
+    const pfeile = document.querySelectorAll('.neu-pfeile button');
+    pfeile.forEach((b) => b.addEventListener('click', () => {
+      band.scrollBy({ left: Number(b.dataset.schritt) * band.clientWidth, behavior: 'smooth' });
+    }));
+    function pfeilePruefen() {
+      pfeile[0].disabled = band.scrollLeft < 4;
+      pfeile[1].disabled = band.scrollLeft + band.clientWidth > band.scrollWidth - 4;
+    }
+    band.addEventListener('scroll', pfeilePruefen, { passive: true });
+    addEventListener('resize', pfeilePruefen);
+    pfeilePruefen();
+
+    // a link to a tile (#formel-renner) opens it
+    function ausAdresse(laden) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const t = id && document.getElementById(id);
+      if (!t || !t.classList.contains('tile')) return;
+      const r = t.closest('.tiles');
+      if (t.classList.contains('weg') || t.classList.contains('zu')) {
+        const f = r.previousElementSibling.querySelector('.filter [data-filter="alle"]');
+        if (f) f.click();
+        r.dataset.offen = 'ja';
+        ordnen(r);
+      }
+      if (laden) t.scrollIntoView({ block: 'center' });
+      oeffnen(t, true);
+    }
+    addEventListener('hashchange', () => ausAdresse(false));
+    ausAdresse(true);
+  })();
+</script>
 
 </body>
 </html>
